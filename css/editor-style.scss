@@ -1,0 +1,27 @@
+@use "sassy/content/common-blocks";
+@use "sassy/content/content-elements";
+@use "sassy/components/modifiers";
+@use "sassy/variables/colors";
+@use "sassy/components/media-qs";
+
+//@use "sass/non-blocking-elements/tardigrada-blocks";
+//@use "sass/non-blocking-elements/tardigrade-components";
+//@use "sass/non-blocking-elements/tardigrade-colors";
+
+html .mceContentBody {
+	font-size: 100%;
+	padding: 5px;
+	margin-left: 23px;
+	margin-right: 23px;
+	max-width: 800px;
+	margin-top: 35px;
+	color: black;
+	box-sizing: content-box;
+
+}
+
+body {
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;;
+	vertical-align: baseline;
+	background-color: white !important;
+}

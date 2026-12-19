@@ -1,0 +1,664 @@
+:root {
+	--tar-theme-color: #04293d;
+	--psm51cyan: #0190e6;
+	--psm51blue: #00477a;
+	--psm51loblue: #2c5878;
+	--psm51yellow: #e5a21e;
+	--psm51violet: #472b60;
+	--psm51pink: #ab3d80;
+	--psm51green: #00793c;
+	--off-white: #f1f1f1;
+	--off-bwhite: #e3f3fc;
+	--cnbl: #012130;
+	--max-width: 1300px;
+	--top-nh: 4rem;
+	--slider-height: 400px;
+	--site-font: "Aptos", system-ui, -apple-system, "Noto Sans", "Segoe UI Variable", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+	--site-font-alt: "Century Gothic", CenturyGothic, AppleGothic, sans-serif;
+	--site-font-size-base: 1rem;
+	--site-line-height-base: 1.5rem;
+	--form-font: system-ui, -apple-system, Segoe UI, Roboto, Inter, Arial, sans-serif;
+	--form-size: 0.95rem;
+	--form-padding-y: 0.6rem;
+	--form-padding-x: 0.75rem;
+	--form-radius: 6px;
+	--form-border: #c9ced6;
+	--form-border-focus: #4f46e5;
+	--form-bg: #ffffff;
+	--form-fg: #111827;
+	--form-placeholder: #6b7280;
+	--ring: rgba(79, 70, 229, 0.35);
+	--accent: var(--form-border-focus);
+	interpolate-size: allow-keywords;
+}
+
+
+
+html {
+	//	-ms-text-size-adjust: 100%;
+	//	-webkit-text-size-adjust: 100%; /* 2 */
+	-ms-overflow-style: scrollbar;
+	-webkit-tap-highlight-color: transparent;
+	scroll-padding-top: 6.5rem;
+	scroll-behavior: smooth;
+}
+
+
+body {
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+	overflow-x: hidden;
+	color: #303030;
+	font-family: var(--site-font);
+	font-size: var(--site-font-size-base);
+	line-height: min(var(--site-line-height-base));
+	letter-spacing: 1pt;
+	background-color: white
+}
+
+h1, .h1,
+h2, .h2,
+h3, .h3,
+h4, .h4,
+h5, .h5,
+h6, .h6 {
+	margin-top: 0;
+	margin-bottom: 0.5rem;
+	font-weight: 300;
+	line-height: 1.5;
+	font-family: var(--site-font-alt);
+	clear: both;
+}
+
+h1, .h1 {
+	font-size: clamp(2.8rem, calc(1.375rem + 1.5vw), 2.8rem);
+}
+
+h2, .h2 {
+	font-size: clamp(1.325rem, calc(1.325rem + 0.9vw), 2rem);
+}
+
+h3, .h3 {
+	font-size: clamp(1.3rem, calc(1.3rem + 0.6vw), 1.75rem);
+}
+
+h4, .h4 {
+	font-size: clamp(1.275rem, calc(1.275rem + 0.3vw), 1.5rem);
+}
+
+h5, .h5 {
+	font-size: 1.25rem;
+}
+
+h6, .h6 {
+	font-size: 1rem;
+}
+
+p {
+	margin-top: 0;
+	margin-bottom: 1rem;
+}
+
+svg:not(:root) {
+	overflow: hidden
+}
+
+
+canvas {
+	display: inline-block
+}
+
+[tabindex="-1"]:focus {
+	outline: none !important
+}
+
+
+ol, ul, dl {
+	margin-top: 0;
+	margin-bottom: 1rem
+}
+
+ol ol,
+ul ul,
+ol ul,
+ul ol {
+	margin-bottom: 0
+}
+
+ul, ol {
+	margin: 0 0 15px 0;
+	display: block;
+	padding-left: 25px
+}
+
+ul {
+	list-style: inherit
+}
+
+ol {
+	list-style: decimal
+}
+
+li > ul,
+li > ol {
+	margin-bottom: 0;
+	margin-left: 0
+}
+
+dt {
+ font-weight: bold
+}
+
+dd {
+ margin-bottom: .5rem;
+ margin-left: 0
+}
+
+blockquote {
+	margin: 0 0 1rem
+}
+
+pre {
+	margin-top: 0;
+	margin-bottom: 1rem;
+	overflow: auto
+}
+
+figure {
+	margin: 0 0 1rem
+}
+
+img {
+	vertical-align: middle;
+	height: auto;
+	max-width: 100%;
+	shape-margin: 1rem;
+	background-size: cover;
+	background-repeat: no-repeat;
+	font-style: italic;
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1' height='1'%3E%3Crect width='1' height='1' fill='black' fill-opacity='0'/%3E%3C/svg%3E");
+
+}
+
+
+table {
+	border-collapse: collapse;
+	background-color: transparent;
+	margin: 0 0 1.5em;
+	width: 100%
+}
+
+
+table, th, td {
+	border: 0.5px solid rgba(51, 51, 51, 0.1)
+}
+
+caption {
+	padding-top: 0.75rem;
+	padding-bottom: 0.75rem;
+	color: #636c72;
+	text-align: left;
+	caption-side: bottom
+}
+
+th {
+	text-align: left
+}
+
+
+td {
+	border-width: 0 1px 1px 0
+}
+
+th,
+td {
+	padding: .4rem 1rem;
+}
+
+label {
+	display: inline-block;
+	margin-bottom: .5rem
+}
+
+select {
+	padding: .5rem;
+	border-color: aliceblue;
+	font-family: inherit !important;
+}
+
+[hidden] {
+	display: none !important
+}
+
+
+hr {
+	background-color: #ccc;
+	border: 0;
+	height: 1px;
+	margin-bottom: 1.5rem
+}
+
+embed, iframe, object {
+	max-width: 100%
+}
+
+a {
+	color: #3e566e;
+	text-decoration: none !important;
+
+	&:visited {
+		color: #204b70;
+	}
+
+	&:hover {
+		color: #01579e
+	}
+
+	&:focus {
+		color: firebrick;
+		outline: thin dotted firebrick;
+	}
+
+	&:active {
+		color: #012d52;
+	}
+}
+
+/* Document
+ * ========================================================================== */
+
+/**
+ * 1. Add border box sizing in all browsers (opinionated).
+ * 2. Backgrounds do not repeat by default (opinionated).
+ */
+
+*,
+::before,
+::after {
+	box-sizing: border-box;
+	/* 1 */
+	background-repeat: no-repeat;
+	/* 2 */
+}
+
+/**
+ * 1. Add text decoration inheritance in all browsers (opinionated).
+ * 2. Add vertical alignment inheritance in all browsers (opinionated).
+ */
+
+::before,
+::after {
+	text-decoration: inherit;
+	/* 1 */
+	vertical-align: inherit;
+	/* 2 */
+}
+
+/**
+ * 1. Use the default cursor in all browsers (opinionated).
+ * 2. Change the line height in all browsers (opinionated).
+ * 3. Breaks words to prevent overflow in all browsers (opinionated).
+ * 4. Use a 4-space tab width in all browsers (opinionated).
+ * 5. Remove the grey highlight on links in iOS (opinionated).
+ * 6. Prevent adjustments of font size after orientation changes in iOS.
+ */
+
+:where(:root) {
+	cursor: default;
+	/* 1 */
+	// line-height: min(1.5rem);
+	/* 2 */
+	overflow-wrap: break-word;
+	/* 3 */
+	-moz-tab-size: 4;
+	/* 4 */
+	tab-size: 4;
+	/* 4 */
+	-webkit-tap-highlight-color: transparent;
+	/* 5 */
+	-webkit-text-size-adjust: 100%;
+	/* 6 */
+}
+
+/* Sections
+ * ========================================================================== */
+
+/**
+ * Remove the margin in all browsers (opinionated).
+ */
+
+:where(body) {
+	margin: 0;
+}
+
+/**
+ * Correct the font size and margin on `h1` elements within `section` and
+ * `article` contexts in Chrome, Edge, Firefox, and Safari.
+ */
+
+:where(h1) {
+	font-size: 2em;
+	margin: 0.67em 0;
+}
+
+/* Grouping content
+ * ========================================================================== */
+
+/**
+ * Remove the margin on nested lists in Chrome, Edge, and Safari.
+ */
+
+:where(dl, ol, ul) :where(dl, ol, ul) {
+	margin: 0;
+}
+
+/**
+ * 1. Correct the inheritance of border color in Firefox.
+ * 2. Add the correct box sizing in Firefox.
+ */
+
+:where(hr) {
+	color: inherit;
+	/* 1 */
+	height: 0;
+	/* 2 */
+}
+
+/**
+ * Remove the list style on navigation lists in all browsers (opinionated).
+ */
+
+:where(nav) :where(ol, ul) {
+	list-style-type: none;
+	padding: 0;
+}
+
+/**
+ * Prevent VoiceOver from ignoring list semantics in Safari (opinionated).
+ */
+
+:where(nav li)::before {
+	content: "\200B";
+	float: left;
+}
+
+/**
+ * 1. Correct the inheritance and scaling of font size in all browsers.
+ * 2. Correct the odd `em` font sizing in all browsers.
+ * 3. Prevent overflow of the container in all browsers (opinionated).
+ */
+
+:where(pre) {
+	font-family: monospace, monospace;
+	/* 1 */
+	font-size: 1em;
+	/* 2 */
+	overflow: auto;
+	/* 3 */
+}
+
+/* Text-level semantics
+ * ========================================================================== */
+
+/**
+ * Add the correct text decoration in Safari.
+ */
+
+:where(abbr[title]) {
+	text-decoration: underline;
+	text-decoration: underline dotted;
+}
+
+/**
+ * Add the correct font weight in Chrome, Edge, and Safari.
+ */
+
+:where(b, strong) {
+	font-weight: bolder;
+}
+
+/**
+ * 1. Correct the inheritance and scaling of font size in all browsers.
+ * 2. Correct the odd `em` font sizing in all browsers.
+ */
+
+:where(code, kbd, samp) {
+	font-family: monospace, monospace;
+	/* 1 */
+	font-size: 1em;
+	/* 2 */
+}
+
+/**
+ * Add the correct font size in all browsers.
+ */
+
+:where(small) {
+	font-size: 80%;
+}
+
+/* Embedded content
+ * ========================================================================== */
+
+/*
+ * Change the alignment on media elements in all browsers (opinionated).
+ */
+
+:where(audio, canvas, iframe, img, svg, video) {
+	vertical-align: middle;
+}
+
+/**
+ * Remove the border on iframes in all browsers (opinionated).
+ */
+
+:where(iframe) {
+	border-style: none;
+}
+
+/**
+ * Change the fill color to match the text color in all browsers (opinionated).
+ */
+
+:where(svg:not([fill])) {
+	fill: currentColor;
+}
+
+/* Tabular data
+ * ========================================================================== */
+
+/**
+ * 1. Collapse border spacing in all browsers (opinionated).
+ * 2. Correct table border color inheritance in all Chrome, Edge, and Safari.
+ * 3. Remove text indentation from table contents in Chrome, Edge, and Safari.
+ */
+
+:where(table) {
+	border-collapse: collapse;
+	/* 1 */
+	border-color: inherit;
+	/* 2 */
+	text-indent: 0;
+	/* 3 */
+}
+
+/* Forms
+ * ========================================================================== */
+
+/**
+ * Remove the margin on controls in Safari.
+ */
+
+:where(button, input, select) {
+	margin: 0;
+}
+
+/**
+ * Correct the inability to style buttons in iOS and Safari.
+ */
+
+:where(button, [type="button" i], [type="reset" i], [type="submit" i]) {
+	appearance: button;
+}
+
+/**
+ * Change the inconsistent appearance in all browsers (opinionated).
+ */
+
+:where(fieldset) {
+	border: 1px solid #a0a0a0;
+}
+
+/**
+ * Add the correct vertical alignment in Chrome, Edge, and Firefox.
+ */
+
+:where(progress) {
+	vertical-align: baseline;
+}
+
+/**
+ * 1. Remove the margin in Firefox and Safari.
+ * 3. Change the resize direction in all browsers (opinionated).
+ */
+
+:where(textarea) {
+	margin: 0;
+	/* 1 */
+	resize: vertical;
+	/* 3 */
+}
+
+/**
+ * 1. Correct the odd appearance in Chrome, Edge, and Safari.
+ * 2. Correct the outline style in Safari.
+ */
+
+:where([type="search" i]) {
+	appearance: textfield;
+	/* 1 */
+	outline-offset: -2px;
+	/* 2 */
+}
+
+/**
+ * Correct the cursor style of increment and decrement buttons in Safari.
+ */
+
+::-webkit-inner-spin-button,
+::-webkit-outer-spin-button {
+	height: auto;
+}
+
+/**
+ * Correct the text style of placeholders in Chrome, Edge, and Safari.
+ */
+
+::-webkit-input-placeholder {
+	color: inherit;
+	opacity: 0.54;
+}
+
+/**
+ * Remove the inner padding in Chrome, Edge, and Safari on macOS.
+ */
+
+::-webkit-search-decoration {
+	-webkit-appearance: none;
+}
+
+/**
+ * 1. Correct the inability to style upload buttons in iOS and Safari.
+ * 2. Change font properties to `inherit` in Safari.
+ */
+
+::-webkit-file-upload-button {
+	-webkit-appearance: button;
+	/* 1 */
+	font: inherit;
+	/* 2 */
+}
+
+/* Interactive
+ * ========================================================================== */
+
+/*
+ * Add the correct styles in Safari.
+ */
+
+:where(dialog) {
+	background-color: white;
+	border: solid;
+	color: black;
+	height: -moz-fit-content;
+	height: fit-content;
+	left: 0;
+	margin: auto;
+	padding: 1em;
+	position: fixed;
+	right: 0;
+	width: -moz-fit-content;
+	width: fit-content;
+}
+
+dialog:-internal-dialog-in-top-layer::backdrop {
+	background-color: rgba(0, 0, 0, 0.5);
+}
+
+body:has(dialog[open]) {
+	overflow: visible;
+}
+
+:where(dialog:not([open])) {
+	display: none;
+}
+
+/*
+ * Add the correct display in Safari.
+ */
+
+:where(details > summary:first-of-type) {
+	display: list-item;
+}
+
+/* Accessibility
+ * ========================================================================== */
+
+/**
+ * Change the cursor on busy elements in all browsers (opinionated).
+ */
+
+:where([aria-busy="true" i]) {
+	cursor: progress;
+}
+
+/*
+ * Change the cursor on control elements in all browsers (opinionated).
+ */
+
+:where([aria-controls]) {
+	cursor: pointer;
+}
+
+/*
+ * Change the cursor on disabled, not-editable, or otherwise
+ * inoperable elements in all browsers (opinionated).
+ */
+
+:where([aria-disabled="true" i], [disabled]) {
+	cursor: not-allowed;
+}
+
+/*
+ * Change the display on visually hidden accessible elements
+ * in all browsers (opinionated).
+ */
+
+:where([aria-hidden="false" i][hidden]) {
+	display: initial;
+}
+
+:where([aria-hidden="false" i][hidden]:not(:focus)) {
+	clip: rect(0, 0, 0, 0);
+	position: absolute;
+}

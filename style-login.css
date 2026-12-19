@@ -1,0 +1,133 @@
+html, body.login {
+  background-color: #607D8B !important;
+}
+body.login div#login {
+}
+body.login div#login h1 {
+}
+body.login div#login h1 a {
+  background-image: url("add-ons/psm-logo-og-resize-to-stretch.svg");
+  background-color: #FFF;
+  background-size: 90px auto;
+  background-position: center;
+  width: 100px;
+  height: 100px;
+  float: left;
+  -webkit-border-radius: 50px;
+  border-radius: 50px;
+  -webkit-box-shadow: 0 0 0 10px #546E7A;
+  box-shadow: 0 0 0 10px #546E7A;
+}
+
+body.login div#login h1::after {
+  display: block;
+  font-family: "Open Sans", "Helvetica Neue", sans-serif;
+  content: "PSM Network";
+  line-height: 100px;
+  background-color: #37474F;
+  color: #FFF;
+  -webkit-border-radius: 51px;
+  border-radius: 51px;
+}
+
+body.login div#login form#loginform, .login form {
+  background: #263238;
+  color: wheat !important;
+  -webkit-box-shadow: none;
+  box-shadow: none;
+  border-radius: 20px;
+  clear: both;
+}
+
+body.login div#login form#loginform p {
+}
+body.login div#login form#loginform p:nth-child(1)::before {
+  font-family: 'dashicons', sans-serif;
+  font-size: 2em;
+  content: "\f110";
+  color: #fff;
+  position: relative;
+  top: 42px;
+  left: 5px
+}
+body.login div#login form#loginform p:nth-child(2)::before {
+  font-family: 'dashicons', sans-serif;
+  font-size: 2em;
+  content: "\f112";
+  color: #fff;
+  position: relative;
+  top: 42px;
+  left: 5px
+}
+body.login div#login form#loginform p label {
+  color: white
+}
+body.login div#login form#loginform p label[for="user_login"] {
+  margin-left: -5px
+}
+body.login div#login form#loginform p label[for="user_pass"] {
+  margin-left: -5px
+}
+body.login div#login form#loginform input {
+  -webkit-box-shadow: none;
+  box-shadow: none;
+  border: none;
+}
+
+body.login div#login form#loginform input#user_login {
+  padding-left: 5px;
+  -webkit-border-radius: 30px;
+  border-radius: 30px;
+  border-left: solid 35px #607D8B
+}
+body.login div#login form#loginform input#user_pass {
+  padding-left: 5px;
+  -webkit-border-radius: 30px;
+  border-radius: 30px;
+  border-left: solid 35px #607D8B
+}
+body.login div#login form#loginform p.forgetmenot {
+}
+body.login div#login form#loginform p.forgetmenot input#rememberme {
+}
+body.login div#login form#loginform p.submit {
+}
+body.login div#login form#loginform p.submit input#wp-submit {
+  background: #FF5722;
+  text-shadow: none;
+  border: none;
+  border-radius: 20px;
+}
+body.login div#login form#loginform p.submit input#wp-submit:hover {
+  background: #D84315;
+}
+body.login div#login p#nav {
+}
+body.login div#login p#nav a {
+}
+body.login div#login p#backtoblog {
+}
+body.login div#login p#backtoblog a {
+}
+#login_error, .login .message {
+  margin-left: 0;
+  padding: 12px;
+  margin-top: 20px;
+  box-shadow: none;
+  background-color: #78909C;
+  border-radius: 20px;
+  color: white;
+  border-left: none;
+}
+.login #login_error {
+  border-left: none;
+  background: #E57373;
+  -webkit-box-shadow: 0 1px 1px 0 rgba(0, 0, 0, .1);
+  box-shadow: 0 1px 1px 0 rgba(0, 0, 0, .1);
+}
+.login #backtoblog a, .login #nav a {
+  color: #fff;
+}
+.login #backtoblog a:hover, .login #nav a:hover {
+  color: #263238;
+}

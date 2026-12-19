@@ -1,0 +1,60 @@
+.list-ur {
+  list-style: upper-roman
+}
+
+.list-lr {
+  list-style: lower-roman
+}
+
+.list-de {
+  list-style: decimal
+}
+
+.list-do {
+  list-style: decimal-leading-zero
+}
+
+.list-la {
+  list-style: lower-alpha
+}
+
+.list-ua {
+  list-style: upper-alpha
+}
+
+.list-right {
+  font-size: 1.2rem;
+  text-shadow: 1px 2px 3px #333;
+  text-align: right;
+  list-style: none
+}
+
+.list-o {
+  list-style: none !important;
+  margin-left: 0 !important
+}
+
+.list-o li {
+  margin-left: 0 !important;
+  padding-bottom: 10px;
+  min-height: 3rem !important;
+  margin-bottom: 0 !important;
+  clear: both
+}
+
+.list-o li .il-circ {
+  color: #fff
+}
+
+.list{
+  margin: 0;
+  padding: 0;
+  li {
+    margin: 0 0 .5rem 1rem;
+    clear: both;
+  }
+}
+
+.tar-entry li {
+    margin-bottom: .5rem;
+}

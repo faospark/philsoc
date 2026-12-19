@@ -1,0 +1,93 @@
+@use "content-tables";
+@use "content-list";
+@use "../droplets/entry-meta";
+@use "../droplets/entry-bread-font-control-translate";
+@use "../droplets/entry-gallery";
+
+.sticky {
+  display: block
+}
+
+.hentry {
+  margin: 0 0 1.5em
+}
+
+.page-content, .entry-content, .entry-summary {
+  margin: 1.5em 0 0
+}
+
+.tar-entry {
+  width: 100%;
+  //font-size: .9rem;
+  margin: auto;
+  padding: 2rem;
+
+  .tar-page-title {
+    margin-bottom: 10px;
+    -webkit-box-shadow: 0 5px 0 #d7e4ed;
+    box-shadow: 0 5px 0 #d7e4ed;
+    padding-bottom: 5px;
+  }
+}
+
+.post-header {
+  // border-bottom: 5px solid #d7e4ed;
+  // padding-bottom: 10px
+}
+
+.first-letter {
+  font-size: 350%;
+  float: left;
+  vertical-align: top;
+  line-height: 3rem;
+  margin-right: 8px;
+}
+
+.page-header {
+  overflow: hidden;
+  padding: 2rem;
+
+  .page-title {
+    margin-left: 20px;
+    margin-right: 20px
+  }
+}
+
+
+.bc-newheader {
+  -webkit-box-shadow: 0 10px 0 0 #a6b9c7;
+  box-shadow: 0 10px 0 0 #a6b9c7;
+  position: relative;
+
+  .padding {
+    padding: 3.5rem 2rem 1rem;
+  }
+
+  > * {
+    z-index: 3;
+    position: relative;
+  }
+
+  .entry-title {
+    font-weight: 400;
+    display: inline-block;
+    background-color: rgba(255, 255, 255, 0.5);
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  &::after {
+    position: absolute;
+    top: 0;
+    left: 0;
+    content: "";
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    background: url(/x-container/themes/philsoc/add-ons/Liquid-Cheese.svg);
+    background-size: 175%;
+    background-position: 100% 100%;
+
+  }
+
+}

@@ -1,0 +1,200 @@
+body.darkmode {
+	//	--bg: #02151c;
+	//
+	//	--bg: #152a3f;
+	--bg: #04141f;
+	--fg: #e5e7eb;
+	--text-white: #fff;
+	--card-bg: #124472;
+	--fbox-border: #155691;
+	--form-bg: #06151d;
+	--form-fg: #e5e7eb;
+	--form-border: #2a2f36;
+	--form-border-focus: #04141f;
+	--form-placeholder: #9aa1ab;
+	--ring: rgba(138, 180, 248, 0.35);
+	--accent: #8ab4f8;
+	background: var(--bg);
+	color: var(--fg);
+
+	table, th, td {
+		border: 0.5px solid rgb(68 136 183 / 38%);
+	}
+
+	.share-title {
+		color: var(--text-white)
+	}
+
+	.t-sbar .tar-widget-title__contain::before {
+		background-color: var(--bg);
+	}
+
+	.t-sbar .widget-title {
+		background-color: #0b4992;
+		box-shadow: 0 0 0 5px var(--bg);
+	}
+
+	.psm-navicon,
+	.tar-header-main::before,
+	.tar-site-branding::before {
+		background-color: #04141f !important;
+	}
+
+	.fbox {
+		border-right-color: var(--fbox-border);
+		border-bottom-color: var(--fbox-border);
+	}
+
+	.message-block.balice {
+		color: var(--text-white);
+
+	}
+
+	.message-block[style*="background-image"] {
+		color: var(--form-bg);
+	}
+
+	.post-28844 {
+		.message-block {
+			color: #02151c !important;
+		}
+	}
+
+	.iconography .icon {
+		background-color: rgb(48 122 133 / 49%);
+	}
+
+	.psm51blue {
+		background-color: #0c6aad;
+	}
+
+	.tal-item-h,
+	.cnbl {
+		color: var(--text-white) !important
+	}
+
+	.bwhite {
+		background-color: var(--bg) !important;
+	}
+
+	.balice {
+		background-color: #0c2239;
+	}
+
+	.top-banner,
+	.bc-newheader::after {
+		filter: invert(1) hue-rotate(171deg) !important;
+	}
+
+	.bc-newheader {
+		box-shadow: 0 10px 0 0 #061b29;
+	}
+
+	.bsubtle {
+		background-color: #132e4a;
+		color: var(--text-white);
+	}
+
+	/* add a utility class and a link variant that will inherit the darkmode nesting */
+	/* override inline color declarations of #993300 inside .darkmode */
+	*[style*="color: #993300"],
+	*[style*="color:#993300"] {
+		color: #d57140 !important;
+		/* change to whatever darkmode color you want */
+	}
+	*[style*="color: #ff0000"],
+	*[style*="color:#ff0000"] {
+		color: #ff8b8b !important;
+		/* change to whatever darkmode color you want */
+	}
+
+
+
+
+	.bfade-blue {
+		background: #03172c;
+	}
+
+	.wp-caption {
+		background-color: #052d51;
+	}
+
+	#masthead {
+		box-shadow: 0 0 3px 3px #000000;
+	}
+
+	.site-header, .t-sbar, .tar-footer-sub, .home-select, .tar-main-navigation, .sub-menu {
+		background-color: #061b29 !important;
+	}
+
+	.entry-meta *, .entry-meta a {
+		color: #03A9F4 !important;
+	}
+
+	footer#colophon {
+		color: wheat !important;
+		background-color: #040e12;
+	}
+
+	a {
+		color: aliceblue !important;
+
+		&:hover, &:focus, &.focus, &:link {
+			color: rgb(249, 252, 255);
+		}
+
+	}
+
+	.bc-newheader .entry-title {
+		background-color: rgba(0, 0, 0, 0.5);
+		color: #fff;
+	}
+
+	hr, .vhr {
+		background-color: #004b6c;
+
+	}
+
+	.fbox, .tal-item-h, .tal-item .entry-archive {
+		background-color: var(--card-bg);
+	}
+
+	.tal-item-f::after {
+		border-top: 8px solid var(--card-bg);
+		border-left: 8px solid var(--card-bg);
+	}
+
+	.tal-item-f {
+		background-color: var(--card-bg);
+		color: var(--text-white);
+	}
+
+	.dshads:hover {
+		filter: drop-shadow(0 8px 16px rgba(119, 148, 274, 0.28)) !important;
+	}
+
+	.form-field .help-text,
+	.form-file .file-name {
+		color: #9aa1ab;
+	}
+
+	.input-group > .prefix,
+	.input-group > .suffix {
+		background: #0b1527;
+		color: #c7ccd6;
+	}
+
+	.button,
+	input[type="submit"],
+	input[type="button"],
+	input[type="reset"] {
+		color: #fff;
+		background-color: var(--form-border-focus);
+		border-color: var(--form-border-focus);
+	}
+
+	.tar-ftm {
+		background-color: rgb(0 0 0 / 30%);
+	}
+
+}

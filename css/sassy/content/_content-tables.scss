@@ -1,0 +1,82 @@
+
+.table-zeb tr:nth-child(even) {
+	background: #fbeffb
+}
+
+.table-zeb tr:nth-child(odd) {
+	background: #fff
+}
+
+.table-zeb td {
+	border-width: 0 0 1px 0;
+
+}
+.table-zeb-2{
+	padding-bottom: 1rem;
+	div{ padding: 2rem 1rem}
+	div:nth-child(even){
+		background: #fff
+	}
+	div:nth-child(odd):not(:first-child) {
+		background: #ECEFF1
+	}
+}
+.table-zeb-blue tr:nth-child(even) {
+	background: #fff
+}
+
+.table-zeb-blue tr:nth-child(odd) {
+	background: #ECEFF1
+}
+
+.table-zeb-blue td {
+	border-width: 0;
+	padding: 2rem 1rem
+}
+
+.table-zeb-bordo {
+	border: 0 !important
+}
+
+.table-zeb-bordo td {
+	border: 0
+}
+
+.table46 {
+	border-width: 0;
+	text-align: center;
+	color: #455A64
+}
+
+.table46 th, .table46 td {
+	padding: .4rem;
+	line-height: 3rem;
+	border-width: 0
+}
+
+.table46 tr:nth-child(even) {
+	background: #d2dde2
+}
+
+.table46 tr:nth-child(odd) {
+	background: #fff
+}
+
+.table-po{
+	min-width: 800px;
+	font-size: .8rem;
+	td , tr{
+		border-width: 0;
+		vertical-align: top;
+	}
+	td{ padding:.5rem}
+
+	tr td:nth-child(1) {
+		background: #d9e4f7;
+		text-align: right;
+		font-style: italic;
+	}
+	tr:nth-child(1) {
+		background: #d2dde2;
+	}
+}

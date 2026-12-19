@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <link rel="stylesheet" href="../../tar-ps-blankcanvas.css">
+    <style>
+        .speech-bubble {
+            position: relative;
+            background: rgba(50, 139, 186, 0.2784313725490196);
+            border-radius: .4em;
+            padding: 2rem;
+        }
+
+        .speech-bubbler {
+            position: relative;
+            background: rgba(50, 139, 186, 0.2784313725490196);
+            border-radius: .4em;
+            padding: 2rem;
+        }
+
+        .speech-bubble:after {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            width: 0;
+            height: 0;
+            border: 20px solid transparent;
+            border-right-color: #bbdaec;
+            border-left: 0;
+            margin-top: -20px;
+            margin-left: -20px;
+        }
+
+        .speech-bubbler:after {
+            content: '';
+            position: absolute;
+            right: 0;
+            top: 50%;
+            width: 0;
+            height: 0;
+            border: 20px solid transparent;
+            border-left-color: #bbdaec;
+            border-right: 0;
+            margin-top: -20px;
+            margin-right: -20px;
+        }
+
+        .psm-54 {
+            .tar-entry {
+                padding-bottom: 0;
+
+            }
+
+            .tar-post-zoom {
+                background-color: #e9ddc8 !important;
+            }
+        }
+
+        @media (min-width: 992px) {
+            .toph {
+                margin-bottom: 2rem;
+            }
+
+            .tbar {
+                border-radius: 10rem;
+                margin-bottom: 2rem;
+            }
+
+            .def-block .col-12.psm53green3 {
+                background-color: transparent !important;
+                border-radius: 0 2rem 2rem 0;
+            }
+
+            .order-1 {
+                border-radius: 2rem 0 0 2rem;
+            }
+
+            .btl {
+                border-top-left-radius: 2rem;
+            }
+
+            .btr {
+                border-top-right-radius: 2rem;
+            }
+
+            .bbl {
+                border-bottom-left-radius: 2rem;
+            }
+
+            .bbr {
+                border-bottom-right-radius: 2rem;
+            }
+
+            .lt {
+                font-size: 3rem;
+            }
+        }
+
+        .bbp {
+            background-color: #fbf0ff;
+        }
+
+
+        .psm55 {
+            .bgreen {
+                background-color: #6a4e9e;
+            }
+
+        }
+
+        .psm55 .psm53green3 {
+            background-color: #8d0e4a !important;
+        }
+
+        .psm55 .psm53green2 {
+            background-color: #5c1838 !important;
+        }
+
+        .psm55 .psm53green1 {
+            background-color: #480323 !important;
+        }
+
+        .psm55.psm53green0 {
+            background-color: #a9396d !important;
+        }
+    </style>
+</head>
+
+<body>
+<div class="psm55 tar-limits ">
+    <div class="flex-me top-banner cteal col full-me pads-bot pads-v-1 justify-content-end align-items-center bbl bbr bbp toph">
+        <div class="particle-container col-md-12 screen-reader-text">
+            <h2>Microbiology in the digital era : Science and power of data</h2>
+        </div>
+        <div class="col-lg-3 col-12"><a href="/x-container/uploads/2026/04/psm55logo-transparency-ne.png"><img src="/x-container/uploads/2026/04/psm55logo-transparency-ne.png" alt="" width="665" height="665" class="alignnone size-full" /></a></div>
+        <div class="col-12 col-lg-9 text-left">
+            <h4 class="wow slideInRight font-2 " style="text-shadow: aliceblue 1px 1px 1px; font-weight: 600; text-transform: uppercase; visibility: visible; animation-name: slideInRight;">Microbiolody : <br> Shaping the Future and Strengthening
+                Planetary Resilience </h4>
+                <div class="">
+                    <div class="col-12 col-md-auto text-left col-g-fix">
+                        <div class="" style="padding-right: .4rem;">
+                            <p class="mars-o"><svg class="icon icon-calendar  ">
+                                    <use xlink:href="#icon-calendar"></use>
+                                </svg> Convention July 15-17, 2026</p>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-auto text-left col-g-fix">
+                        <div class="mars-o" style="padding-right: 2rem;">
+                            <p><svg class="icon icon-location ">
+                                    <use xlink:href="#icon-location"></use>
+                                </svg> De La Salle University Laguna Campus
+                                Laguna Boulevard, LTI Spine Road,
+                                Barangays Biñan and Malamig,Biñan City, Laguna</p>
+                            <p></p>
+                        </div>
+                    </div>
+                    <div class="col-12 col-g-fix"><a class="inline-block-me dshads cwhite font-d8 " href="https://registration.psm.org.ph/"><span class="inline-block-me bgreen pads-b bw inline-radius-more pull-right waves-effect">Register to PSM 55</span></a></div>
+                </div>
+        </div>
+    </div>
+    <div class="flex-me psm53green3 justify-content-center tbar">
+        <div class="ft-2"><a class="bw nc-i cwhite hide-me  waves-effect" href="#item-2" data-scroll=""><i class="fa fa-tags fa-fw"></i><span class="screen-reader-text">Highlights</span></a><br>
+            <a class="bw nc-i cwhite hide-me  waves-effect" href="#item-3" data-scroll=""><i class="fa fa-map-marker fa-fw"></i><span class="screen-reader-text">Venue</span></a><br>
+            <a class="bw nc-i cwhite hide-me waves-effect" href="#item-4" data-scroll=""><i class="fa fa-calendar fa-fw"></i><span class="screen-reader-text">Schedule</span></a><br>
+            <a class="bw nc-i cwhite  waves-effect" href="#item-5" data-scroll=""><svg class="icon icon-bookmark font-i ">
+                    <use xlink:href="#icon-bookmark"></use>
+                </svg><span class="screen-reader-text">Rates</span></a><br>
+            <a class="bw nc-i cwhite hide-me waves-effect" href="#item-6" data-scroll=""><svg class="icon icon-  ">
+                    <use xlink:href="#icon-"></use>
+                </svg><span class="screen-reader-text">Registration</span></a><br>
+            <a class="bw nc-i cwhite  waves-effect" href="#item-7" data-scroll=""><svg class="icon icon-description font-i ">
+                    <use xlink:href="#icon-description"></use>
+                </svg><span class="screen-reader-text">Call for Papers</span></a><br>
+            <a class="bw nc-i cwhite  waves-effect" href="#item-8" data-scroll=""><svg class="icon icon-groups font-i ">
+                    <use xlink:href="#icon-groups"></use>
+                </svg><span class="screen-reader-text">Exclusives</span></a><br>
+            <a class="bw nc-i cwhite  waves-effect" href="#item-9" data-scroll=""><svg class="icon icon-verified font-i ">
+                    <use xlink:href="#icon-verified"></use>
+                </svg><span class="screen-reader-text">Awards</span></a><br>
+            <a class="bw nc-i cwhite  waves-effect" href="#item-10" data-scroll=""><svg class="icon icon-star-rate font-i ">
+                    <use xlink:href="#icon-star-rate"></use>
+                </svg><span class="screen-reader-text">Sponsors</span></a>
+        </div>
+    </div>
+    <div class="flex-me full-me">
+        <div class="col-md-12 col-lg-9 pads-2r cdarkteal order-2 bbp btr bbr last-block"><a href="/x-container/uploads/2026/04/addpsm54-wide.png"><img src="/x-container/uploads/2026/04/addpsm54-wide.png" alt="" width="1920" height="1080" class="alignnone last-block bords-pill size-full" /></a>
+            <h3 style="text-transform:uppercase hide-me">Microbiolody : Shaping the Future and Strengthening
+                Planetary Resilience</h3>
+            <p><span class="first-letter cblue">T</span>he Philippine Society for Microbiology, Inc. proudly announces the 9th Asia Pacific Biotechnology Congress and 55th PSM Annual Convention and Scientific Meeting, centered on the theme:
+                “Microbiology: Shaping the Future and Strengthening Planetary Resilience.”
+                This year’s joint international congress and annual scientific meeting highlights the transformative power of microbiology and biotechnology in addressing today’s most pressing global challenges. Bringing together leading scientists, researchers, industry experts, and policymakers from across the Asia-Pacific region and beyond, the event aims to showcase innovative research and collaborative solutions that reinforce planetary resilience.
+                Multiple scientific sessions will run simultaneously across different halls, featuring a dynamic mix of international and Filipino scientists. Participants may freely move between sessions and select topics aligned with their interests, creating a more personalized, flexible, and engaging convention experience.
+
+            </p>
+        </div>
+        <div class="order-1 col-md-12 col-lg-3 psm53green2 cwhite flex-pad bneo">
+            <div class="color-block fill ">
+                <div class="col-md-12 el-title">
+                    <h3 class="c48gold">Important Dates</h3>
+                </div>
+                <div class="col-xs-12 col-md-4 col-lg-12 el wow slideInRight" style="visibility: visible; animation-name: slideInRight;">
+                    <h5>April 27, 2026</h5>
+                    <p>Deadline for Best Paper Competition</p>
+                </div>
+                <div class="col-xs-12 col-md-4 col-lg-12 el wow slideInRight" style="visibility: visible; animation-name: slideInRight;">
+                    <h5>May 23, 2026</h5>
+                    <p>Deadline for Poster Paper and Technical Sesssion</p>
+                </div>
+                <div class="col-xs-12 col-md-4 col-lg-12 el wow slideInRight" style="visibility: visible; animation-name: slideInRight;">
+                    <h5>April 30, 2026</h5>
+                    <p>Deadline of Nominations</p>
+                </div>
+                <div class="col-xs-12 col-md-4 col-lg-12 el wow slideInRight" style="visibility: visible; animation-name: slideInRight;">
+                    <h5>June 1, 2026</h5>
+                    <p>Deadline of Esco Grant Application</p>
+                </div>                
+                <div class="col-xs-12 col-md-4 col-lg-12 el wow slideInRight hide-me animated" style="visibility: visible; animation-name: slideInRight;">
+                    <h5>May 31, 2026</h5>
+                    <p></p>
+                </div>
+                <div class="col-xs-12 col-md-4 col-lg-12 el wow slideInRight" style="visibility: hidden; animation-name: none;">
+                    <h5>June 14, 2026</h5>
+                    <p>Deadline For Sponsors</p>
+                </div>
+            </div>
+            <p>&nbsp;</p>
+        </div>
+        <p></p>
+    </div>
+    <div id="47-Highlights" class="def-block flex-me full-me hide-me">
+        <p class="screen-reader-text"><a id="item-2" class="screen-reader-text"></a><br>
+        </p>
+    </div>
+    <div id="47-Location" class="def-block flex-me full-me hide-me">
+        <p class="screen-reader-text"><a id="item-3" class="screen-reader-text"></a><br>
+        </p>
+        <div class="col-12 full-me pads-2r">&nbsp;</div>
+        <div class="col-md-12 col-lg-9 order-2 flex-me col-g-fix">
+            <div class="col-l2 col-lg-6 pads-2r psm53green3  cwhite pads-2r ovfh panel-effect min-300 bg-hotel48">
+                <p><a href="https://www.psm.org.ph/x-container/uploads/2023/03/0db38f38_z.webp"><img itemprop="image" data-src="/x-container/uploads/2023/03/0db38f38_z.webp" decoding="async" class="aligncenter size-full lozad animated fadeIn" alt="" width="1000" height="675"><noscript><img decoding="async" class="aligncenter size-full lozad animated fadeIn" src="https://www.psm.org.ph/x-container/uploads/2023/03/0db38f38_z.webp" alt="" width="1000" height="675" /></noscript></a></p>
+                <h2 class="hide-me">Venue</h2>
+                <h3 class="text-shads font-w-400">De La Salle University Laguna Campus
+Laguna Boulevard, LTI Spine Road,
+Barangays Biñan and Malamig,Biñan City, Laguna
+                    Philippines</h3>
+            </div>
+            <div class="col-l2 col-lg-6 bbp condteal pads-2r ovfh">
+                <p>The Laguna campus of De La Salle University sits on a secured 50-hectare site, envisioned as a hub for scientific and technological advancement while upholding the Lasallian tradition of integrating faith and service through knowledge generation. Its proximity to Laguna Technopark allows for potential collaborations with major manufacturing firms, while partnerships with international institutions open opportunities for projects addressing global challenges.</p>
+
+<p>Accessibility is another strength, with nearby commercial districts like Nuvali and Paseo de Santa Rosa, improved road networks, and public transport linking the campus to Metro Manila and Tagaytay. Free shuttle services from designated points in Manila further ease travel for students and faculty. With a comprehensive master plan for infrastructure development, the campus positions itself as a forward-looking environment for innovation and growth.</p>
+</div>
+                <h2 class="font-w-400">Directions</h2>
+                <div class="mb-3">
+            </div>
+            <div class="pads-2r cwhite bgreen col-12 col-lg-6 hide-me">
+                <h3>Event Platform Partner</h3>
+                <p><img itemprop="image" data-src="/x-container/uploads/2022/04/Trinity_University_of_Asia_seal-1.svg" decoding="async" class="lozad animated fadeIn full-me" alt=""><noscript><img decoding="async" class="lozad animated fadeIn full-me" src="https://www.psm.org.ph/x-container/uploads/2022/04/Trinity_University_of_Asia_seal-1.svg" alt="" /></noscript><br>
+                    Joining the event online is made possible by our Event Partner Trinity University of Asia so you can stream the event at the comfort of your home. Both PSM and TUA have dedicated information page regarding PSM 55. <a class="cwhite" style="text-decoration: underline !important;" href="https://tua-events.org/PSM52/">You may visit their website here</a>.</p>
+            </div>
+            <div class="pads-2r cwhite psm51loblue col-12 col-lg-6 grid center-g hide-me">
+                <h3>Program</h3>
+                <p><img itemprop="image" data-src="/x-container/uploads/2023/03/undraw_events_re_98ue.svg" loading="lazy" decoding="async" class="aligncenter size-full lozad animated fadeIn" alt="" width="801" height="614"><noscript><img loading="lazy" decoding="async" class="aligncenter size-full lozad animated fadeIn" src="https://www.psm.org.ph/x-container/uploads/2023/03/undraw_events_re_98ue.svg" alt="" width="801" height="614" /></noscript><br>
+                    <a class="pads-b cwhite cshads byellow bw inline-radius waves-effect" href="https://tua-events.org/PSM52/convention-program/">View The Program Here </a>
+                </p>
+            </div>
+            <div class="pads-2r col-12 hide-me">
+                <h2 class="text-center inline-block-me">Meet the Speakers</h2>
+                <hr>
+                <h3 class="text-center inline-block-me">Plenary Speakers</h3>
+                <div class="d-grid grid-12 g-3-columns gap-2">
+                    <div><img itemprop="image" data-src="/x-container/uploads/2023/07/Agrupis_photo-300x300.png" loading="lazy" decoding="async" class="alignleft size-medium lozad animated fadeIn" alt="" width="300" height="300"><noscript><img loading="lazy" decoding="async" class="alignleft size-medium lozad animated fadeIn" src="https://www.psm.org.ph/x-container/uploads/2023/07/Agrupis_photo-300x300.png" alt="" width="300" height="300" /></noscript><br>
+                        Dr. Shirley C. Agrupis<br>
+                        President, Mariano Marcos State University</div>
+                    <div><img itemprop="image" data-src="/x-container/uploads/2023/07/Dalisay_photo-300x300.png" loading="lazy" decoding="async" class="alignleft size-medium lozad animated fadeIn" alt="" width="300" height="300"><noscript><img loading="lazy" decoding="async" class="alignleft size-medium lozad animated fadeIn" src="https://www.psm.org.ph/x-container/uploads/2023/07/Dalisay_photo-300x300.png" alt="" width="300" height="300" /></noscript>Dr. Doralyn Dalisay<br>
+                        Director, University of San Agustin – Center for Chemical Biology and Biotechnology</div>
+                    <div><img itemprop="image" data-src="/x-container/uploads/2023/07/Ebora_photo-300x300.png" loading="lazy" decoding="async" class="alignleft size-medium lozad animated fadeIn" alt="" width="300" height="300"><noscript><img loading="lazy" decoding="async" class="alignleft size-medium lozad animated fadeIn" src="https://www.psm.org.ph/x-container/uploads/2023/07/Ebora_photo-300x300.png" alt="" width="300" height="300" /></noscript>Dr. Reynaldo V. Ebora<br>
+                        Executive Director, Philippine Council for Agriculture, Aquatic and Natural Resources Research and Development (DOST-PCAARRD)</div>
+                    <div><img itemprop="image" data-src="/x-container/uploads/2023/07/Grier_Photo-300x300.png" loading="lazy" decoding="async" class="alignleft size-medium lozad animated fadeIn" alt="" width="300" height="300"><noscript><img loading="lazy" decoding="async" class="alignleft size-medium lozad animated fadeIn" src="https://www.psm.org.ph/x-container/uploads/2023/07/Grier_Photo-300x300.png" alt="" width="300" height="300" /></noscript>Jennifer T. Grier, Ph.D<br>
+                        Associate Professor of Immunology, University of South Carolina – School of Medicine Greenville</div>
+                    <div><img itemprop="image" data-src="/x-container/uploads/2023/07/Figeys_photo-300x300.png" loading="lazy" decoding="async" class="alignleft size-medium lozad animated fadeIn" alt="" width="300" height="300"><noscript><img loading="lazy" decoding="async" class="alignleft size-medium lozad animated fadeIn" src="https://www.psm.org.ph/x-container/uploads/2023/07/Figeys_photo-300x300.png" alt="" width="300" height="300" /></noscript>Dr. Daniel Figeys<br>
+                        Founding Director and Professor, University of Ottawa – School of Pharmaceutical Sciences</div>
+                    <div><img itemprop="image" data-src="/x-container/uploads/2023/07/Pantua_photo-300x300.png" loading="lazy" decoding="async" class="alignleft size-medium lozad animated fadeIn" alt="" width="300" height="300"><noscript><img loading="lazy" decoding="async" class="alignleft size-medium lozad animated fadeIn" src="https://www.psm.org.ph/x-container/uploads/2023/07/Pantua_photo-300x300.png" alt="" width="300" height="300" /></noscript>Homer Pantua, DVM, PhD<br>
+                        Co-founder and President, BioAssets Corporation</div>
+                </div>
+            </div>
+        </div>
+        <div class="order-1 col-md-12 col-lg-3 psm53green2 cwhite pads-1r bneo min-47">
+            <div class="p-rel block-me clear full-me min-47">
+                <div class="title-47 wow fadeIn animated" style="visibility: visible; animation-name: fadeIn;">
+                    <h2 class="c48gold inline-block-me">Venue</h2>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="47-Schedule" class="def-block flex-me full-me hide-me">
+        <p class="screen-reader-text"><a id="item-4" class="screen-reader-text"></a><br>
+        </p>
+        <div class="col-12 full-me pads-2r bblue">&nbsp;</div>
+        <div class="order-1 col-md-12 col-lg-3 bblusky cwhite pads-1r bneo min-47">
+            <div class="p-rel block-me clear full-me min-47">
+                <div class="title-47 wow fadeIn animated" style="visibility: visible; animation-name: fadeIn;">
+                    <div class="o pads-1r b48gold2 inline-block-me"><i class="fas fa-calendar fa-fw  "></i></div>
+                    <h2 class="c48gold inline-block-me">Schedule</h2>
+                    <div class="clear">&nbsp;</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="47-Rates" class="def-block flex-me full-me">
+        <p class="screen-reader-text"><a id="item-5" class="screen-reader-text"></a><br>
+        </p>
+        <div class="col-12 full-me pads-2r psm53green3"></div>
+        <div class="col-md-12 col-lg-9 order-2 flex-me col-g-fix bbp btr bbr">
+            <div class="right-prime d-grid gap-2 grid-12">
+                <div class="fbox g-span-12 ovfh tall-me cnbl pads-2r bords" style="padding-bottom: 0 !important;">
+                    <div class="square psm51yellow cwhite o center-g pull-right pads-r"><svg class="icon icon-people font-i ">
+                            <use xlink:href="#icon-people"></use>
+                        </svg></div>
+                    <h3 class="inline-me black-me">Registration</h3>
+                    <div class="mb-1">Thank you for showing your interest in attending the upcoming PSM National Convention and Scientific Meeting. Signing up for PSM 55, or becoming a member, requires an online account with PSM. To help you through this process, we have curated two web documents which are included below. Please make sure to read them carefully, otherwise click the button below to proceed</div>
+                    <p><a class="inline-block-me dshads cwhite font-d8 " href="https://registration.psm.org.ph/"><span class="inline-block-me bgreen pads-b bw inline-radius-more pull-right waves-effect">Register to PSM 55</span></a><br>
+                    </p>
+                    <div class="clear"></div>
+                    <p></p>
+                </div>
+                <div class="fbox g-span-12 d-grid grid-12 gap-2 ovfh tall-me cnbl pads-2r bords" style="padding-top: 0 !important;">
+                    <div class="fbox g-span-6 mb-2 ovfh tall-me cwhite pads-2r bboffwhite bords psm53green2">
+                        <div class="square psm51yellow cwhite o center-g pull-right pads-r"><svg class="icon icon-people font-i ">
+                                <use xlink:href="#icon-people"></use>
+                            </svg></div>
+                        <h3 class="inline-me black-me">How to Attend Events</h3>
+                        <div class="mb-1">Want to attend a PSM Event?</div>
+                        <p><a class="inline-block-me dshads cwhite font-d8 " href="https://www.psm.org.ph/attend-a-psm-event/"><span class="inline-block-me psm51blue pads-b bw pbox waves-effect">Instructions</span></a></p>
+                    </div>
+                    <div class="fbox g-span-6 mb-2 ovfh tall-me cwhite pads-2r bboffwhite bords psm53green2">
+                        <div class="square psm51yellow cwhite o center-g pull-right pads-r"><svg class="icon icon-person font-i ">
+                                <use xlink:href="#icon-person"></use>
+                            </svg></div>
+                        <h3 class="inline-me black-me">How to become a Member</h3>
+                        <div class="mb-1">Want to Become a Member of PSM</div>
+                        <p><a class="inline-block-me dshads cwhite font-d8 " href="https://www.psm.org.ph/membership/"><span class="inline-block-me psm51blue pads-b bw pbox waves-effect">Here’s how</span></a></p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-l2 col-lg-12 pads-2r ccondteal pads-2r ovfh">
+                <div class=" d-grid grid-12 g-half-columns gap-2">
+                    <div class="">
+                        <h3 class="font-w-400 c48gold inline-me">Convention Rates</h3>
+                        <div>
+                            <p><u><b>Approved Rates for PSM 55 FY 2024-2026</b></u><i> </i></p>
+                            <table class="" style="border-collapse: collapse; width: 100%;">
+                                <thead>
+                                    <tr>
+                                        <th class="tg-0lax">category</th>
+                                        <th class="tg-0lax">Regular Registration</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td class="tg-0lax">Undergraduate students</td>
+                                        <td class="tg-0lax">PhP 5,000</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="tg-0lax">Member</td>
+                                        <td class="tg-0lax">PhP 8,000</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="tg-0lax">Non Member</td>
+                                        <td class="tg-0lax">PhP 10,000</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="tg-0lax">Foreign Participants</td>
+                                        <td class="tg-0lax">USD 300</td>
+                                    </tr>
+                                    <tr class="hide-me">
+                                        <td class="tg-0lax">Accompanying Person</td>
+                                        <td class="tg-0lax">PhP 4,500</td>
+                                        <td class="tg-0lax">PhP 6,000</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <p>&nbsp;</p>
+                            <hr>
+                            <p>&nbsp;</p>
+                        </div>
+                    </div>
+                    <div>
+                        <h3>Membership Fees</h3>
+                        <table width="377">
+                            <tbody>
+                                <tr>
+                                    <td width="187">Membership Application Fee</td>
+                                    <td width="190">PhP 800</td>
+                                </tr>
+                                <tr>
+                                    <td width="187">Annual Dues</td>
+                                    <td width="190">PhP 500</td>
+                                </tr>
+                                <tr>
+                                    <td width="187">Life Member**</td>
+                                    <td width="190">PhP 5000</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div>Please note that there is a limited number for on-site participants to observe health protocol requirements. A list of pre-registered participants will be generated and be given to the venue. Only those names will be allowed in premises.<br>
+                </div>
+                <hr class="vhrb b48gold">
+                <h2 class="font-w-400 c48gold inline-me">Payment Methods</h2>
+                <div class="card-body psm53green1 cwhite pads-2r mb4">
+                    <div class="text-white p-3">
+                        <h4>Payment via Applications</h4>
+                        <div class="panel-body">
+                            <p><img itemprop="image" data-src="/x-container/uploads/2022/11/apps-2-300x150.png" decoding="async" class="alignright size-medium lozad animated fadeIn" alt="" width="180"><noscript><img decoding="async" class="alignright size-medium lozad animated fadeIn" src="https://www.psm.org.ph/x-container/uploads/2022/11/apps-2-300x150.png" alt="" width="180" /></noscript></p>
+                            <p>You may send your Payments via GCash or Pay/Maya applications through the PSM Office Secretary Account</p>
+                            <p><b>Account name: <span class="font-weight-bolder">Regina Duque</span></b><br>
+                                <b>Account number: <span class="font-weight-bolder">0905 375 0535</span></b>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-body psm53green2 cwhite pads-2r">
+                    <div class="text-white p-3">
+                        <h4>Payment via PSM Bank Account</h4>
+                        <div class="panel-body"><img itemprop="image" data-src="/x-container/uploads/2022/11/bpi-logo-small-2.jpg" loading="lazy" decoding="async" class="alignright size-full lozad animated fadeIn" alt="" width="180" height="80"><noscript><img loading="lazy" decoding="async" class="alignright size-full lozad animated fadeIn" src="https://www.psm.org.ph/x-container/uploads/2022/11/bpi-logo-small-2.jpg" alt="" width="180" height="80" /></noscript>For Bank deposits, fund transfer via ATM or Online Bank transfer<br>
+                            You may directly send your payment to PSM’s BPI account:<b>Account name: <span class="font-weight-bolder">Philippine Society for Microbiology</span></b><br>
+                            <b>Account number: <span class="font-weight-bolder">0913-2425-48</span></b>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="order-1 col-md-12 col-lg-3 psm53green2 cwhite pads-1r bneo min-47">
+            <div class="p-rel block-me clear full-me min-47">
+                <div class="title-47 wow fadeIn" style="visibility: hidden; animation-name: none;">
+                    <h2 class="c48gold inline-block-me">Registration</h2>
+                    <div class="clear"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="47-Users" class="def-block flex-me full-me hide-me">
+        <p class="screen-reader-text"><a id="item-6" class="screen-reader-text"></a><br>
+        </p>
+        <div class="col-12 full-me pads-2r bblue">&nbsp;</div>
+        <div class="col-md-12 col-lg-9 order-2 flex-me col-g-fix">
+            <div class="col-l2 col-lg-12 ccondteal col-g-fix ovfh">
+                <div class="flex-me flex-me-wrap">
+                    <div class="col-md-6 pads-2r">
+                        <h3>Steps on How to Register</h3>
+                        <ul class="list list list-o">
+                            <li><span class="il-circ b48blue">1</span>Login/Create a Philsocmicro Online account @<br>
+                                registration.psm.org.ph</li>
+                            <li><span class="il-circ b48blue">2</span>Choose which Payment Channel you Prefer</li>
+                            <li><span class="il-circ b48blue">3</span>Settle the Amount on which Payment channel you<br>
+                                chose</li>
+                            <li><span class="il-circ b48blue">4</span>You will receive a Confirmation email about<br>
+                                your<br>
+                                transaction</li>
+                            <li><span class="il-circ b48blue">5</span>Done. See you on PSM 48</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-6 pads-2r c48blue">
+                        <h3>On-site Registration</h3>
+                        <p><img itemprop="image" data-src="/x-container/uploads/sites/4/2019/03/psm-48-registration-150x150.png" loading="lazy" decoding="async" class="alignright size-thumbnail wp-image-51 lozad animated fadeIn psm-circle" alt="" width="150" height="150" srcset="https://www.psm.org.ph/x-container/uploads/2019/03/psm-48-registration-150x150.png 150w, https://www.psm.org.ph/x-container/uploads/2019/03/psm-48-registration.png 300w" sizes="(max-width: 150px) 100vw, 150px"><noscript><img loading="lazy" decoding="async" class="alignright size-thumbnail wp-image-51 lozad animated fadeIn psm-circle" src="https://www.psm.org.ph/x-container/uploads/sites/4/2019/03/psm-48-registration-150x150.png" alt="" width="150" height="150" srcset="https://www.psm.org.ph/x-container/uploads/2019/03/psm-48-registration-150x150.png 150w, https://www.psm.org.ph/x-container/uploads/2019/03/psm-48-registration.png 300w" sizes="(max-width: 150px) 100vw, 150px" /></noscript><br>
+                            Pre-registration will close at midnight May 31, 2019. Thereafter the pre-registration will<br>
+                            not<br>
+                            be applicable<br>
+                            for any registrations online. Any delegates wishing to register after pre-registration has<br>
+                            closed can register upon arrival at the registration desk on July 19 or 20, 2019 at the even<br>
+                            venue. On-site registrations will be accepted, but Congress materials may be<br>
+                            limited. Delegates planning to register on-site are advised to arrive early. On-site<br>
+                            registration will proceed on a first-come, first-served manner. Please see the time schedule<br>
+                            for<br>
+                            registration hours.</p>
+                    </div>
+                </div>
+                <div class="col-md-12 cwhite flex-me col-g-fix text-shads b48gold2">
+                    <div class="col-md-8 b48gold pads-2r">
+                        <h3>Important</h3>
+                        <ol>
+                            <li>Early registrations fees are only available for those who register and make full<br>
+                                payment<br>
+                                before May 31, 2019. If you register and do not make payment by the said date, you<br>
+                                should make payment for the on-site registration fees.</li>
+                            <li><strong>Attendees are required to create or update their PSM Account to register.<br>
+                                    Visit<br>
+                                    PSM registration</strong> <a class="ccyan" href="https://www.registration.psm.org.ph/"><strong>http://registration.psm.org.ph</strong></a></li>
+                            <li>By signing up on the registration domain of PSM will give you your new PSM ID,<br>
+                                access to<br>
+                                our payment channels , exclusive downloads and will give you the capability to<br>
+                                submit<br>
+                                abstracts for the PSM convention</li>
+                            <li>For <b>Accompanying person</b>: Includes AM/PM snacks, lunch and cocktails;<br>
+                                non-attendance to plenary/parallel session and no kits will be provided</li>
+                            <li>Accompanying persons are not required to have a PSM Online account instead should be<br>
+                                registered by a Participant/Event Attendee via their PSM online Account</li>
+                        </ol>
+                    </div>
+                    <div class="col-md-4 b48gold2 pads-2r">
+                        <h3>Actions</h3>
+                        <p><a class="ctab b48gold cwhite mb-3" href="https://registration.psm.org.ph/sign-up.html"><br>
+                                Register now </a><br>
+                            <a class="cwhite" href="https://www.psm.org.ph/guides-notes-faqs/refund-cancellation-policy/">Cancellation<br>
+                                and<br>
+                                Refunds</a><br>
+                            <a class="cwhite" href="https://www.psm.org.ph/guides-notes-faqs/standard-psm-fees/">Standard<br>
+                                Registration Fees</a>
+                        </p>
+                        <div class="full-me pads-v-1 el wow slideInRight animated" style="visibility: visible; animation-name: slideInRight;">
+                            <h5>May 31, 2023</h5>
+                            <p>Deadline Online Pre-Registration</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="order-1 col-md-12 col-lg-3 psm51blue cwhite pads-1r bneo min-47">
+            <div class="p-rel block-me clear full-me min-47">
+                <div class="title-47 wow fadeIn animated" style="visibility: visible; animation-name: fadeIn;">
+                    <div class="o pads-1r b48gold2 inline-block-me"><i class="fas fa-user-plus fa-fw  "></i></div>
+                    <h2 class="c48gold inline-block-me">Registration</h2>
+                    <div class="clear">&nbsp;</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="47-Papers" class="def-block flex-me full-me">
+        <p class="screen-reader-text"><a id="item-7" class="screen-reader-text"></a><br>
+        </p>
+        <div class="col-12 full-me pads-2r psm53green3">&nbsp;</div>
+        <div class="col-md-12 col-lg-9 order-2 flex-me col-g-fix">
+            <div class="col-l2 col-lg-12 ccondteal col-g-fix ovfh btr bbr">
+                <div class="flex-me flex-me-wrap pads-2r bbp">
+                    <div class="col-md-6">
+                        <h4>HOW TO SUBMIT ABSTRACTS</h4>
+                        <ul class="list list list-o">
+                            <li><span class="il-circ b48blue">1</span>Prepare a copy of your abstract. Make sure to follow this format <a href="https://docs.google.com/document/d/1rjoZXUA0pGX9Icp8-cAdHUyvpqJyufN7/edit?usp=share_link&amp;ouid=105653066506375349902&amp;rtpof=true&amp;sd=true" target="_blank" rel="noopener noreferrer">click here to see abstract sample (2023 Edition)</a></li>
+                            <li><span class="il-circ b48blue">2</span>Sign-up/Login to registration.psm.org.ph</li>
+                            <li><span class="il-circ b48blue">3</span>Find and Click the word Abstract on the dashboard sidebar menu and click it</li>
+                            <li><span class="il-circ b48blue">4</span>Click the appropriate category you want to participate in. This will link you to a form you will need to fill up.</li>
+                            <li><span class="il-circ b48blue">5</span>Upload a copy of your Abstract (only .doc or docx files will be accepted)</li>
+                        </ul>
+                    </div>
+                    <div class=" col-md-6 bbp">
+                        <div class="hide-me"><img itemprop="image" data-src="/x-container/uploads/2019/03/psm-48-docs.png" loading="lazy" decoding="async" class="aligncenter size-full wp-image-49 lozad animated fadeIn" alt="" width="300" height="300" srcset="x-container/uploads/2019/03/psm-48-docs.png 300w, https://www.psm.org.ph/x-container/uploads/2019/03/psm-48-docs-150x150.png 150w" sizes="(max-width: 300px) 100vw, 300px"><noscript><img loading="lazy" decoding="async" class="aligncenter size-full wp-image-49 lozad animated fadeIn" src="https://www.psm.org.ph/x-container/uploads/sites/4/2019/03/psm-48-docs.png" alt="" width="300" height="300" srcset="https://www.psm.org.ph/x-container/uploads/2019/03/psm-48-docs.png 300w, https://www.psm.org.ph/x-container/uploads/2019/03/psm-48-docs-150x150.png 150w" sizes="(max-width: 300px) 100vw, 300px" /></noscript></div>
+                        <div class="pads-v-1 col-xs-12 col-md-4 col-lg-12 el wow slideInRight cpink" style="visibility: hidden; animation-name: none;">
+                            <h5>WARNING</h5>
+                            <p>Abstract submission DOES equate to CONVENTION REGISTRATION. If you do not register through registration.psm.org.ph, you are not considered as an attendee. Please register properly using our portal</p>
+                            <h5>June 1, 2026</h5>
+                            <p>Deadline for Abstract Submissions</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-12 col-g-fix pads-2r cwhite psm53green1 cshads text-shads">
+                    <a href="/x-container/uploads/2026/04/squarec1-ad1-papers-scaled.png"><img src="/x-container/uploads/2026/04/squarec1-ad1-papers-scaled.png" alt="" width="2560" height="1536" class="alignnone size-full bords-pill" /></a>
+                    <div class="flex-me row panel-effect hide-me">
+                        <div class="col-12 pads-b">All Papers submitted will be evaluated by a screening committee led by :</div>
+                        <div class="col-12 col-md-6 flex-me">
+                            <div class="col-auto"><a class="o font-1_5 pads-r cshads center-g cwhite b48blue wow rotateIn" style="margin-top: 0.5rem; max-width: 3rem; visibility: hidden; animation-name: none;" href="https://www.psm.org.ph/guides-notes-faqs/best-paper-competition/"><svg class="icon icon-description  ">
+                                        <use xlink:href="#icon-description"></use>
+                                    </svg></a></div>
+                            <div class="col-12 col-md-9 pads-o"><span class="font-1_5">Best Paper Competition</span><br>
+                                <b>Rhea G. Abisado-Duque</b><br>
+                                <i class="hide-me">Trinity University of Asia</i><span class="">rabisado@ateneo.edu</span>
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-6 flex-me">
+                            <div class="col-auto"><a class="o font-1_5 pads-r cshads center-g cwhite b48blue wow rotateIn" style="margin-top: 0.5rem; max-width: 3rem; visibility: hidden; animation-name: none;" href="https://www.psm.org.ph/guides-notes-faqs/convention-technical-sessions/"><svg class="icon icon-description  ">
+                                        <use xlink:href="#icon-description"></use>
+                                    </svg></a></div>
+                            <div class="col-12 col-md-9 pads-o"><span class="font-1_5">Technical Sessions</span><br>
+                                <b>Jaymee R. Encabo</b><br>
+                                <i class="hide-me">Trinity University of Asia</i><span class="">jrencabo@up.edu.ph</span>
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-6 flex-me">
+                            <div class="col-auto pads-1r col-g-fix"><a class="o font-1_5 pads-r cshads center-g cwhite b48blue wow rotateIn" style="margin-top: 0.5rem; max-width: 3rem; visibility: hidden; animation-name: none;" href="https://www.psm.org.ph/guides-notes-faqs/convention-poster-paper/"><svg class="icon icon-description  ">
+                                        <use xlink:href="#icon-description"></use>
+                                    </svg></a></div>
+                            <div class="col-12 col-md-9 pads-o"><span class="font-1_5">Poster Paper Competition</span><br>
+                                <b>Christian Jordan Dela Rosa</b><br>
+                                <i class="hide-me">Department of Biology, Ateneo de Manila University</i><span class="">cjodr.psm@gmail.com</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="order-1 col-md-12 col-lg-3 psm53green2 cwhite pads-1r bneo min-47">
+            <div class="p-rel block-me clear full-me min-47">
+                <div class="title-47 wow fadeIn" style="visibility: hidden; animation-name: none;">
+                    <h2 class="c48gold inline-block-me">Call for Papers</h2>
+                    <div class="clear">&nbsp;</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="47-Members" class="def-block flex-me full-me hide-me">
+        <p class="screen-reader-text"><a id="item-8" class="screen-reader-text"></a><br>
+        </p>
+        <div class="col-12 full-me pads-2r bblue">&nbsp;</div>
+        <div class="col-md-12 col-lg-9 order-2 flex-me col-g-fix">
+            <div class="col-l2 col-lg-6 b48blue cwhite pads-2r ovfh ">
+                <h4 class="cwhite text-shads">Membership</h4>
+                <p><img itemprop="image" data-src="/x-container/uploads/2017/12/TheManansala-357-min-1024x374.jpg" loading="lazy" decoding="async" class="alignnone size-large wp-image-5994 cshads mb-1 lozad animated fadeIn" alt="" width="800" height="292" srcset="https://www.psm.org.ph/x-container/uploads/2017/12/TheManansala-357-min-1024x374.jpg 1024w, https://www.psm.org.ph/x-container/uploads/2017/12/TheManansala-357-min-300x110.jpg 300w, https://www.psm.org.ph/x-container/uploads/2017/12/TheManansala-357-min-768x280.jpg 768w, https://www.psm.org.ph/x-container/uploads/2017/12/TheManansala-357-min.jpg 1224w" sizes="(max-width: 800px) 100vw, 800px"><noscript><img loading="lazy" decoding="async" class="alignnone size-large wp-image-5994 cshads mb-1 lozad animated fadeIn" src="https://www.psm.org.ph/x-container/uploads/2017/12/TheManansala-357-min-1024x374.jpg" alt="" width="800" height="292" srcset="https://www.psm.org.ph/x-container/uploads/2017/12/TheManansala-357-min-1024x374.jpg 1024w, https://www.psm.org.ph/x-container/uploads/2017/12/TheManansala-357-min-300x110.jpg 300w, https://www.psm.org.ph/x-container/uploads/2017/12/TheManansala-357-min-768x280.jpg 768w, https://www.psm.org.ph/x-container/uploads/2017/12/TheManansala-357-min.jpg 1224w" sizes="(max-width: 800px) 100vw, 800px" /></noscript></p>
+                <p>Aside from lower rates for PSM events, Members of the society have access to scholarship grants<br>
+                    given by the society yearly.</p>
+                <p>Thesis/Dissertation Reproduction Grant (TRG)<br>
+                    Thesis/Dissertation Subsidy Grant (TSG)<br>
+                    Young Researchers Grant (YRG)</p>
+                <div class="flex-me flex-me-wrap flex-justify-sb">
+                    <div class="col-md-5 col-g-fix">
+                        <h5 class="text-shads">Become a Member</h5>
+                        <div class="pads-v-1"><a class="pads-b bcyan cwhite bords-5" href="https://www.psm.org.ph/membership/"> Read More </a></div>
+                    </div>
+                    <div class="col-md-5 col-g-fix">
+                        <h5 class="text-shads">About Grants</h5>
+                        <div class="pads-v-1"><a class="pads-b bcyan cwhite bords-5" href="https://www.psm.org.ph/grants/"> Read More </a></div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-l2 col-lg-6 pads-2r bblusky cwhite pads-2r ovfh panel-effect">
+                <div class="pads-b cshads cshads b48blue cwhite block-me col-md-12">Esco-PSM Research Grants <sup class="b48gold3 cwhite pads-r inline-radius">New!</sup></div>
+                <p>&nbsp;</p>
+                <div class="flex-me flex-justify-sa col-g-fix pads-v-1">
+                    <div class="col-4"><a class="box48 bblue font-2 cwhite wow rotateIn animated" href="https://www.psm.org.ph/grants/tsg/" style="visibility: visible; animation-name: rotateIn;">TSG</a></div>
+                    <div class="col-4"><a class="box48 bblue font-2 cwhite wow rotateIn animated" href="https://www.psm.org.ph/grants/trg/" style="visibility: visible; animation-name: rotateIn;">TRG</a></div>
+                    <div class="col-4"><a class="box48 bblue font-2 cwhite wow rotateIn animated" href="https://www.psm.org.ph/grants/yrg/" style="visibility: visible; animation-name: rotateIn;">YRG</a></div>
+                </div>
+                <h3>PSM Grants</h3>
+                <div class="pads-1r">for more information , please contact<br>
+                    Angella Melisa Carlos, MSc<br>
+                    Institute of Biological Sciences, UP los Banos.<br>
+                    aacarlos@up.edu.ph</div>
+            </div>
+            <div class="col-12 full-me pads-2r bblue">&nbsp;</div>
+            <div class="col-l2 col-lg-4 bblusky cwhite pads-1r ovfh ">
+                <h5>Thesis Reproduction Grant</h5>
+                <table style="font-size: .8rem;">
+                    <tbody>
+                        <tr>
+                            <td>Php<br>
+                                5000<br>
+                                3 BS Students</td>
+                            <td>Php<br>
+                                7500<br>
+                                2 MS Students</td>
+                            <td>Php 10,000<br>
+                                1 Phd Student</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="col-l2 col-lg-4 bdeepblue cwhite pads-1r ovfh ">
+                <h5>Thesis Subsidy Grant</h5>
+                <table style="font-size: .8rem;">
+                    <tbody>
+                        <tr>
+                            <td>Php 10,000<br>
+                                3 BS Students</td>
+                            <td>Php 20,000<br>
+                                2 MS Students</td>
+                            <td>Php 40,000<br>
+                                1 Phd Student</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="col-l2 col-lg-4 bdarkteal cwhite pads-1r ovfh ">
+                <h5>ESCO Thesis Subsidy Grant</h5>
+                <table style="font-size: .8rem;">
+                    <tbody>
+                        <tr>
+                            <td>Php 10,000<br>
+                                1 BS Students</td>
+                            <td>Php 20,000<br>
+                                1 MS Students</td>
+                            <td>Php 40,000<br>
+                                1 Phd Student</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <div class="order-1 col-md-12 col-lg-3 psm51blue cwhite pads-1r bneo min-47">
+            <div class="p-rel block-me clear full-me min-47">
+                <div class="title-47 wow fadeIn animated" style="visibility: visible; animation-name: fadeIn;">
+                    <h2 class="c48gold inline-block-me">For Members</h2>
+                    <div class="clear">&nbsp;</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="47-awards" class="def-block flex-me full-me">
+        <p class="screen-reader-text"><a id="item-9" class="screen-reader-text"></a><br>
+        </p>
+        <div class="col-12 full-me pads-2r psm53green3 ovfh"></div>
+        <div class="col-md-12 col-lg-9 order-2 flex-me col-g-fix btr bbr ovfh">
+            <div class="col-l2 col-lg-6 pads-2r psm53green1 order-2 pads-2r ovfh">
+                <h4 class="c48gold box48 cwhite mb-2 ">Download Forms</h4>
+                <div><a class="pads-b psm53green3 cshads inline-radius byellow cshads cwhite block-me wow slideInRight " href="https://drive.google.com/file/d/0B5krq9FzAZ9MTURBNlg0d015Q0U/view?usp=sharing" target="_blank" rel="noopener noreferrer" style="visibility: hidden; animation-name: none;"> Outstanding Microbiologist Award </a><br>
+
+                    <a class="pads-b psm53green3 cshads inline-radius byellow cshads cwhite block-me wow slideInRight " href="https://drive.google.com/file/d/0B5krq9FzAZ9MbFB1ZTBDak9DbFE/view?usp=sharing" target="_blank" rel="noopener noreferrer" style="visibility: hidden; animation-name: none;"> Outstanding Service Award (individual) </a><br>
+
+                    <a class="pads-b psm53green3 cshads inline-radius byellow cshads cwhite block-me wow slideInRight " href="https://drive.google.com/file/d/0B5krq9FzAZ9MajI4Z2tnWlJaZ3c/view?usp=sharing" target="_blank" rel="noopener noreferrer" style="visibility: hidden; animation-name: none;"> Outstanding Service Award (institutional) </a><br>
+
+                    <a class="pads-b psm53green3 cshads inline-radius byellow cshads cwhite block-me wow slideInRight " href="https://drive.google.com/file/d/0B5krq9FzAZ9MQS0wOTM3MWppTG8/view?usp=sharing" target="_blank" rel="noopener noreferrer" style="visibility: hidden; animation-name: none;"> WLF Excellence in Teaching Microbiology Award</a>
+                </div>
+                <div class="pads-v-1 col-12 el wow slideInRight cwhite" style="visibility: hidden; animation-name: none;">
+                    <h4>Nominations</h4>
+                    <p>Nominations must be submitted via email to<br>
+                        Thaddeus Carvajal, PhD<br>
+                        Chair , PSM Awards Committee<br>
+                        tadscarvajal@gmail.com <br>
+                        with the Subject : PSM AWARDS 2024 : ( Category of Award)</p>
+                </div>
+            </div>
+            <div class="col-l2 col-lg-6 psm53green3 cwhite pads-2r ovfh panel-effect text-shads p-rel">
+                <h4 class="cwhite text-shads">Awards</h4>
+                <p>As a national society of microbiologists, the Philippine Society for Microbiology, Inc. (PSM, Inc.) is committed to enhancing and invigorating the field of microbiology. We aim to recognize and celebrate the contributions of microbiologists, honoring their body of work in this field. Our goal is to inspire others and provide them with the motivation to explore, refine, and share new scientific discoveries in microbiology.</p>
+                <p>To learn more about the various awards given by PSM:</p>
+                <div class="pads-v-1 text-right"><a class="pads-b byellow cshads cwhite p-rel prel" style="z-index:99" href="https://www.psm.org.ph/about-us/psm-awards-nomination/"> Learn more </a></div>
+                <h5>May 30, 2026</h5>
+                <p>Deadline of Nominations</p>
+            </div>
+        </div>
+        <div class="order-1 col-md-12 col-lg-3 psm53green2 cwhite pads-1r min-47">
+            <div class="p-rel block-me clear full-me min-47">
+                <div class="title-47 wow fadeIn" style="visibility: hidden; animation-name: none;">
+                    <h2 class="c48gold inline-block-me">PSM Awards</h2>
+                    <div class="clear">&nbsp;</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="47-sponsor" class="def-block last-block flex-me full-me ">
+        <p class="screen-reader-text"><a id="item-10" class="screen-reader-text"></a><br>
+        </p>
+        <div class="col-12 full-me pads-2r psm53green3 ovfh">&nbsp;</div>
+        <div class="col-md-12 col-lg-9 order-2 flex-me col-g-fix btr bbr ovfh">
+            <div class="col-l2 col-lg-6 pads-2r psm53green1 order-2 pads-2r ovfh text-shads cwhite">
+                <h4 class="c48gold box48 ">SPONSORSHIP OPPORTUNITIES</h4>
+                <p>Interested in becoming one of the sponsors for PSM 55?</p>
+                <p>For more information contact:<br>
+                    Ronilo Jose D. Flores, PhD, RMicro,<br>
+                    Business Manager<br>
+                    Email: rdflorespsmbusinessmgr@gmail.com</p>
+                <div class="pads-v-1 hide-me"><a class="pads-b byellow cshads cwhite" href="https://drive.google.com/file/d/1B8iZHcVcbIX_DdxyDSXeFhJ1MWt69UHF/view?usp=share_link">See Packages </a></div>
+                <div class="full-me pads-v-1 cwhite wow slideInRight" style="visibility: hidden; animation-name: none;">
+                    <h5>June 14, 2026</h5>
+                    <p>Deadline For Sponsors</p>
+                </div>
+            </div>
+            <div class="col-l2 col-lg-6 cwhite pads-2r ovfh text-shads bbp">
+                <h4 class="cgreen text-shads">Event Partners</h4>
+                <div class="ovfh flex-column align-items-center col-g-fix">
+                    <div class="ph-half col wow slideInLeft cwhite font-1 font-4 pads-1r" style="visibility: hidden; animation-name: none;"><img itemprop="image" data-src="/x-container/uploads/2019/10/2019-esco-logo-main.png" loading="lazy" decoding="async" alt="" width="922" height="295" class="aligncenter size-full lozad animated fadeIn"><noscript><img loading="lazy" decoding="async" src="https://www.psm.org.ph/x-container/uploads/2019/10/2019-esco-logo-main.png" alt="" width="922" height="295" class="aligncenter size-full lozad animated fadeIn" /></noscript></div>
+                    <div class="ph-half col wow slideInLeft cwhite font-1 font-4 pads-1r" style="visibility: hidden; animation-name: none;"><img itemprop="image" data-src="/x-container/uploads/2021/02/Defensil-logo.png" loading="lazy" decoding="async" alt="" width="924" height="508" class="aligncenter size-full lozad animated fadeIn"><noscript><img loading="lazy" decoding="async" src="https://www.psm.org.ph/x-container/uploads/2021/02/Defensil-logo.png" alt="" width="924" height="508" class="aligncenter size-full lozad animated fadeIn" /></noscript></div>
+                    <div class="ph-half col wow slideInUp cwhite font-1 font-3 pads-1r hide-me animated" style="visibility: visible; animation-name: slideInUp;"><img itemprop="image" data-src="/x-container/uploads/2023/03/biome-art-scale-2_00x.png" loading="lazy" decoding="async" class="aligncenter size-full lozad animated fadeIn" alt="" width="534" height="378"><noscript><img loading="lazy" decoding="async" class="aligncenter size-full lozad animated fadeIn" src="https://www.psm.org.ph/x-container/uploads/2023/03/biome-art-scale-2_00x.png" alt="" width="534" height="378" /></noscript></div>
+                    <div class="ph-half col hide-me wow slideInUp cwhite font-1 font-3 bwhite pads-1r animated" style="visibility: visible; animation-name: slideInUp;"><a href="https://www.psm.org.ph/x-container/uploads/2019/10/2019-3m-logo.png"><img itemprop="image" data-src="/x-container/uploads/2019/10/2019-3m-logo-300x158.png" loading="lazy" decoding="async" class="aligncenter size-medium lozad animated fadeIn" alt="" width="300" height="158"><noscript><img loading="lazy" decoding="async" class="aligncenter size-medium lozad animated fadeIn" src="https://www.psm.org.ph/x-container/uploads/2019/10/2019-3m-logo-300x158.png" alt="" width="300" height="158" /></noscript></a></div>
+                    <div class="ph-half col hide-me wow slideInRight cwhite font-1 font-3 balice pads-1r  animated" style="visibility: visible; animation-name: slideInRight;"><a href="https://www.psm.org.ph/x-container/uploads/2021/02/Defensil-logo.png"><img itemprop="image" data-src="/x-container/uploads/2021/02/Defensil-logo-300x165.png" loading="lazy" decoding="async" class="aligncenter size-medium lozad animated fadeIn" alt="" width="300" height="165"><noscript><img loading="lazy" decoding="async" class="aligncenter size-medium lozad animated fadeIn" src="https://www.psm.org.ph/x-container/uploads/2021/02/Defensil-logo-300x165.png" alt="" width="300" height="165" /></noscript></a></div>
+                </div>
+            </div>
+        </div>
+        <div class="order-1 col-md-12 col-lg-3 psm53green2 cwhite pads-1r bneo min-47">
+            <div class="p-rel block-me clear full-me min-47">
+                <div class="title-47 wow fadeIn" style="visibility: hidden; animation-name: none;">
+                    <div class="o pads-1r b48gold2 inline-block-me"><svg class="icon icon-star_rate font_2 ">
+                            <use xlink:href="#icon-star_rate"></use>
+                        </svg></div>
+                    <h2 class="c48gold inline-block-me">Sponsors</h2>
+                    <div class="clear">&nbsp;</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+
+</html>

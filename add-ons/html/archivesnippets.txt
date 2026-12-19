@@ -1,0 +1,50 @@
+ <button id="share-control" title="Share this" class="tar-icon bw share-anchor bshads tar-share-inline pads-5 ctrol-marg o text-center inline-block-me bcyan cwhite">
+        <span id="gshare" class="" tabindex="0"><?php echo do_shortcode('[ic icon="share" class="font-1_2"][/ic]'); ?></span>
+        <span class="screen-reader-text">Share Block</span>
+    </button>
+<div class="tar-options tar-share-showcase bcyan animated slideInUp fadeIn">
+        <div id="dis-share" onclick="dismissSocial()" class="cwhite p-abs fw bblue text-center" style="right: 0; top:0; width: 1.2rem;cursor: pointer">x</div>
+        <div class="tar-translate-container p-rel share-neo bwhite flex-me justify-content-between">
+            <a href="https://www.facebook.com/sharer/sharer.php?u=&t=" title="Share on Facebook" target="_blank" onclick="window.open('https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(document.URL) + '&t=' + encodeURIComponent(document.URL)); return false;" class="sh-block block-me cwhite sh-block-fb" rel="noopener noreferrer nofollow">
+                <?php echo do_shortcode('[ic icon="brand-facebook" class="font-1_5"][/ic]'); ?>
+            </a>
+            <a href="https://www.linkedin.com/sharing/share-offsite/?url=" title="Share on LinkedIn" target="_blank" onclick="window.open('https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(document.URL)); return false;" class="sh-block block-me cwhite sh-block-linkedin bdeepblue" rel="noopener noreferrer nofollow">
+                <?php echo do_shortcode('[ic icon="brand-linkedin" class="font-1_5"][/ic]'); ?>
+            </a>
+            <a href="https://www.threads.net/intent/post" title="Share on Threads" target="_blank" onclick="window.open('https://www.threads.net/intent/post?url=' + encodeURIComponent(document.URL) + '&text=' + encodeURIComponent(document.title)); return false;" class="sh-block block-me cwhite sh-block-threads bblue" rel="noopener noreferrer nofollow">
+                <?php echo do_shortcode('[ic icon="brand-threads" class="font-1_5"][/ic]'); ?>
+            </a>
+            <!-- <a href="https://twitter.com/intent/tweet?source=&text=:%20" target="_blank" title="Tweet" onclick="window.open('https://twitter.com/intent/tweet?text=' + encodeURIComponent(document.title) + ':%20'  + encodeURIComponent(document.URL)); return false;" class="sh-block block-me cwhite sh-block-tw" rel="noopener noreferrer nofollow">
+				<?php echo do_shortcode('[ic icon="brand-twitter" class="font-1_5"][/ic]'); ?>
+			</a> -->
+            <a href="mailto:?subject=&body=:%20" target="_blank" title="Send email" onclick="window.open('mailto:?subject=' + encodeURIComponent(document.title) + '&body=' +  encodeURIComponent(document.URL)); return false;" class="sh-block block-me cwhite sh-block-ml" rel="noopener">
+                <?php echo do_shortcode('[ic icon="email" class="font-1_5"][/ic]'); ?>
+            </a>
+        </div>
+    </div>
+
+
+    // ( function() {
+// 	var isIe = /(trident|msie)/i.test( navigator.userAgent );
+
+// 	if ( isIe && document.getElementById && window.addEventListener ) {
+// 		window.addEventListener( 'hashchange', function() {
+// 			var id = location.hash.substring( 1 ),
+// 				element;
+
+// 			if ( ! ( /^[A-z0-9_-]+$/.test( id ) ) ) {
+// 				return;
+// 			}
+
+// 			element = document.getElementById( id );
+
+// 			if ( element ) {
+// 				if ( ! ( /^(?:a|select|input|button|textarea)$/i.test( element.tagName ) ) ) {
+// 					element.tabIndex = -1;
+// 				}
+
+// 				element.focus();
+// 			}
+// 		}, false );
+// 	}
+// } )();

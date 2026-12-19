@@ -1,0 +1,165 @@
+.tar-header-main {
+	background-color: #04293d;
+	color: #cfcfcf;
+	position: relative;
+	//margin-top: -4rem;
+	height: var(--top-nh);
+	//-webkit-box-shadow:  0 0 0 5px #99adbe,0 3px 4px rgba(0, 0, 0, 0.3);
+	//box-shadow: 0 0 0 5px #99adbe,0 3px 4px rgba(0, 0, 0, 0.3) ;
+	z-index: 4;
+	//border-bottom: 5px solid #99adbe;
+}
+
+.tar-header-main a {
+	color: #bbdefb;
+}
+
+.tar-header-main::before {
+	content: "";
+	display: block;
+	height: 100%;
+	//	background-color: rgba(21, 101, 192, 1);
+	background-color: var(--psm51blue);
+	width: 100%;
+	position: absolute;
+	z-index: -1;
+
+}
+
+@media (min-width: 1000px) {
+	.tar-header-main::before {
+		right: calc(100% - 50%);
+		-webkit-transform: skewX(-45deg);
+		transform: skewX(-45deg);
+		translate: -30rem;
+		//inset: 0% 80% auto auto;
+	}
+}
+
+.t-s-title {
+	//padding: 5px 30px;
+	//margin: 10px 0 10px 3.2rem !important;
+	//min-width: 8rem;
+	//border-radius: 3rem;
+	letter-spacing: 2px;
+	z-index: 5;
+	transform: translateX(4.5rem)
+}
+
+.tar-big-logo {
+	// display: none;
+	// width: 80px;
+	// height: 80px;
+	// z-index: 25;
+	// border-radius: 50%;
+	// background-origin: content-box;
+	// background: #fff url(/x-container/themes/philsoc/add-ons/psm-logo-og-min.svg) no-repeat center center;
+	// background-size: 60px auto;
+	// box-shadow: 0 0 0 5px rgba(82, 116, 144, 0.59),
+	// 0 2px 5px rgba(0, 0, 0, 0.26);
+	// -webkit-transform: translateX(-1rem) translateY(0rem);
+	// transform: translateX(-1rem) translateY(0rem);
+	// display: none;
+}
+
+.philsoc-logo {
+	height: 5rem;
+	width: 5rem;
+	box-shadow: 0 0 0 5px rgba(82, 116, 144, 0.59),
+		0 2px 5px rgba(0, 0, 0, 0.26);
+	-webkit-transform: translateX(-1rem) translateY(0rem);
+	transform: translateX(-1rem) translateY(0rem);
+	background-color: white;
+	z-index: 9999;
+	padding: .5rem;
+	display: none;
+}
+
+.tar-site-branding::before {
+    content: "";
+    display: block;
+    width: 200px;
+    position: absolute;
+    left: 20px;
+    background-color: var(--psm51blue);
+    height: 100%;
+    /* transform: skewX(-45deg); */
+    clip-path: polygon(0 0, 100% 0%, calc(100% - 80px) 100%, 0% 100%);
+}
+
+.site {
+	overflow: hidden;
+}
+
+.site-content {
+	padding-top: var(--top-nh);
+}
+
+.flex-me {
+	display: flex;
+	flex-wrap: wrap
+}
+
+//.flex-me-wrap {
+//	flex-wrap: wrap
+//}
+
+.flex-align-center {
+	align-items: center
+}
+
+.flex-justify-c {
+	justify-content: center
+}
+
+//.flex-justify-end {
+//	justify-content: flex-end
+//}
+
+.flex-justify-sb {
+	justify-content: space-between
+}
+
+//.flex-justify-sa {
+//	justify-content: space-around
+//}
+
+.flex-pad {
+	padding-top: 2.7rem;
+	padding-bottom: 2.7rem
+}
+
+.tar-cc {
+	position: relative;
+	background: #fff
+}
+
+.search .page-content {
+	margin: 0 auto;
+	padding-bottom: 3rem
+}
+
+.error404 .page-content {
+	margin: 0 auto;
+	padding-bottom: 3rem
+}
+
+.col-g-fix {
+	padding-left: 0 !important;
+	padding-right: 0 !important
+}
+
+.col-g-h {
+	padding-top: 15px;
+	padding-bottom: 15px
+}
+
+.hb {
+	height: .1px;
+	width: 100%
+}
+// .icon-sun,.icon-moon, .icon-search{
+	// .o {
+		// box-shadow: 0 0 0 3px var(--cnbl);
+	// }
+// }

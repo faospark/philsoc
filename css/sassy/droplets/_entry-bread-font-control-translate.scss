@@ -1,0 +1,157 @@
+#breadcrumbs>span {
+  display: inline-block;
+  background-color: #f3f3f3;
+  padding: 10px;
+  font-size: .75rem
+}
+
+#font-control {
+  display: inline-block;
+  overflow: hidden;
+  padding: 0;
+  border: 0
+}
+
+.fc-toggle {
+  padding: .5rem;
+  width: 45px;
+  border: 0
+}
+
+.incfont {
+  padding-left: 5px;
+  text-align: right;
+  border-radius: 1rem 0 0 1rem
+}
+
+.incfont:hover,
+.incfont:focus {
+  background-color: #337cbb
+}
+
+.decfont {
+  padding-right: 5px;
+  text-align: left;
+  border-radius: 0 1rem 1rem 0;
+}
+
+.decfont:hover,
+.decfont:focus {
+  background-color: #ff4c4c
+}
+
+//#translate-control {
+//  font-size: .7rem
+//}
+//#share-control {
+//  font-size: .7rem
+//}
+
+.tar-icon {
+  color: #98acbd !important;
+  background-color: transparent;
+  padding: 0;
+  border: 0
+}
+
+.tar-translate {
+  display: none;
+  position: absolute;
+  right: 1rem;
+  padding: 25px 10px 10px;
+  z-index: 1
+}
+
+.skiptranslate .goog-te-banner-frame {
+  box-shadow: none;
+  border-bottom: 5px solid #2196F3
+}
+
+.goog-te-gadget {
+  font-family: inherit !important
+}
+
+.goog-te-gadget-simple {
+  width: 100%;
+
+  .goog-te-menu-value span {
+    text-decoration: none;
+    margin-right: 5px
+  }
+}
+
+.goog-te-gadget-simple .goog-te-menu-value {
+  color: #000 !important
+}
+
+.goog-te-gadget-simple::before {
+  display: block;
+  content: "";
+  background-image: url("https://www.gstatic.com/images/branding/product/1x/translate_24dp.png");
+  height: 24px;
+  width: 24px;
+  float: left
+}
+
+.goog-te-banner {
+  margin: 0;
+  background-color: #E3F2FD;
+  overflow: hidden;
+  background-image: none !important;
+  font-family: inherit
+}
+
+.goog-te-gadget img {
+  display: none
+}
+
+.share-neo {
+  margin: 0;
+  padding: 5px;
+}
+
+.sh-block {
+  padding: 5px 10px;
+  font-size: .8rem;
+  width: 3rem;
+  text-align: center;
+
+}
+
+.sh-block-fb {
+  background: #3b5998
+}
+
+//.sh-block-gp {background: #dd4b39}
+.sh-block-tw {
+  background: #1b95e0
+}
+
+.sh-block-ml {
+  background: #607D8B
+}
+
+.tar-share-showcase {
+  display: none;
+  position: absolute;
+  right: 1rem;
+  padding: 25px 10px 10px;
+  z-index: 1;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.26)
+}
+
+.ctrol-marg {
+  //display: inline-block;
+  //text-align: center;
+  //margin-top: 10px;
+  //margin-bottom: 10px;
+  margin-left: .8rem;
+  cursor: pointer;
+  width: 2rem;
+  border: none;
+  height: 2rem;
+  //background: #fff;
+  //-webkit-border-radius: 1rem;
+  //border-radius: 1rem;
+  //  box-shadow: 0 0 0 5px #99adbd
+}

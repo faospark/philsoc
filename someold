@@ -1,0 +1,78 @@
+<?php
+// Only output Google tag if the environment is NOT 'development'
+if ( ! function_exists( 'wp_get_environment_type' ) || wp_get_environment_type() !== 'development' ) : ?>
+<div id="cookie-banner" class="cookie-banner full-me fixed" role="dialog" aria-labelledby="cookie-title" aria-describedby="cookie-desc" hidden style="bottom: .5rem; z-index:9999; ">
+    <div class="cookie-content pads-1r bords-5 cwhite bpurplight center-me c-shads" style="max-width:600px;filter:drop-shadow(2px 4px 6px black) ">
+        <div id="cookie-title" class="h4">We Value Your Privacy</div>
+        <p id="cookie-desc">
+            We use cookies to improve your experience and analyze site traffic. By clicking "Accept," you consent to the use of these cookies.
+        </p>
+        <div class="cookie-actions">
+            <button class="btn-accept bw" data-consent="accept">Accept</button>
+            <button class="btn-reject bw" data-consent="reject">Reject</button>
+        </div>
+    </div>
+</div>
+<script>
+// Safe localStorage helpers (wrap in try/catch because some browsers block access in private mode)
+function safeGetLS(key) {
+    try {
+        return localStorage.getItem(key);
+    } catch (e) {
+        return null;
+    }
+}
+
+function safeSetLS(key, value) {
+    try {
+        localStorage.setItem(key, value);
+    } catch (e) {
+        // ignore storage errors
+    }
+}
+
+const consent = safeGetLS('cookieConsent');
+
+if (!consent) {
+    const banner = document.getElementById('cookie-banner');
+    if (banner) {
+        banner.hidden = false;
+    }
+}
+
+document.querySelectorAll('[data-consent]').forEach(btn => {
+    btn.addEventListener('click', e => {
+        // Use the iterated button element to reliably read the attribute
+        const choice = btn.getAttribute('data-consent');
+        safeSetLS('cookieConsent', choice);
+
+        if (choice === 'accept') {
+            loadGA();
+        }
+
+        const banner = document.getElementById('cookie-banner');
+        if (banner) {
+            banner.hidden = true;
+        }
+    });
+});
+
+function loadGA() {
+    const script = document.createElement('script');
+    script.src = 'https://www.googletagmanager.com/gtag/js?id=G-ZBQJ73EGD4';
+    script.async = true;
+    document.head.appendChild(script);
+
+    window.dataLayer = window.dataLayer || [];
+
+    function gtag() {
+        window.dataLayer.push(arguments);
+    }
+    gtag('js', new Date());
+    gtag('config', 'G-ZBQJ73EGD4', {
+        anonymize_ip: true,
+        allow_ad_personalization_signals: false
+    });
+}
+</script>
+<?php endif; ?>

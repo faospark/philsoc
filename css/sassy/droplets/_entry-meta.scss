@@ -1,0 +1,31 @@
+.single .byline,
+.group-blog .byline,
+.bypostauthor {
+	display: inline
+}
+
+.entry-meta {
+	font-size: .7rem;
+	//color: #6e90b4 !important;
+	color: #39516b !important;
+
+	a,
+	a:hover,
+	a:visited {
+		//color: #6e90b4 !important
+		color: #39516b !important;
+	}
+}
+
+.posted-on,
+.byline,
+.tar-post-cats,
+.tar-post-tags {
+	margin-right: 1rem;
+}
+
+//.tar-post-user a::before {content: "\f007"}
+//.tar-post-date a::before {content: "\f017"}
+//.tar-post-cats a::before {content: "\f07b"}
+//.tar-post-tags a::before {content: "\f02b"}
+//.tar-post-edit a::before {content: "\f044"}

@@ -1,0 +1,69 @@
+.widget {
+	margin: 0 0 2rem;
+
+	select {
+		max-width: 100%;
+		display: block;
+		width: 85%;
+		margin: 0 auto !important;
+		//		padding: .5rem;
+		//		font-family: inherit;
+		//		border-color: aliceblue !important;
+	}
+}
+
+.widget a::before {
+	display: block;
+	position: absolute;
+}
+.philsoc-recent{
+	list-style: none !important;
+	li { padding-left: 0 !important;}
+}
+.widget_recent_entries,
+.widget_archive,
+.widget_categories {
+	li {
+		padding-left: 2rem
+	}
+
+}
+
+.widget_search .search-submit {
+	display: none
+}
+
+.widget_search label {
+	width: 100%
+}
+
+.widget_search .search-form {
+	padding: 0 20px;
+	position: relative
+}
+
+.widget_search .search-field {
+	border: 0;
+	font-family: inherit;
+}
+
+.search-form label {
+	display: block
+}
+
+.search-form .fa-search {
+	line-height: 2.2rem;
+	background-color: #90caf9;
+	width: 40px;
+	text-align: center;
+	font-size: .9rem;
+	padding: .2rem
+}
+
+.search-field {
+	width: calc(100% - 3rem);
+	display: block;
+	line-height: 2.2rem !important;
+	padding: .2rem .5rem !important;
+	border-radius: 0 !important;
+}

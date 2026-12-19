@@ -1,0 +1,63 @@
+.psm-cookie-banner {
+	position: fixed;
+	left: 1rem;
+	right: 1rem;
+	bottom: 1rem;
+	z-index: 9998;
+	max-width: 520px;
+	margin-inline: auto;
+	padding: 0.9rem 1.1rem;
+	background: #0b1c26;
+	color: #e6eef2;
+	border: 1px solid #1f4b63;
+	border-radius: 10px;
+	box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+	font-size: 0.875rem;
+	line-height: 1.45;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.75rem 1rem;
+}
+
+.psm-cookie-banner[hidden] {
+	display: none;
+}
+
+.psm-cookie-text {
+	flex: 1 1 240px;
+	margin: 0;
+}
+
+.psm-cookie-actions {
+	display: flex;
+	gap: 0.5rem;
+	flex-shrink: 0;
+}
+
+.psm-cookie-btn {
+	appearance: none;
+	border: 1px solid #356680;
+	border-radius: 6px;
+	padding: 0.45rem 0.9rem;
+	font-size: 0.85rem;
+	font-weight: 600;
+	cursor: pointer;
+	background: #132d3c;
+	color: #f0f6f9;
+	transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.psm-cookie-btn:hover,
+.psm-cookie-btn:focus-visible {
+	background: #1b4056;
+	border-color: #03a9f4;
+	outline: 2px solid #03a9f4;
+	outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.psm-cookie-btn {
+		transition: none;
+	}
+}
