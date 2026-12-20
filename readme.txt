@@ -3,7 +3,7 @@ Contributors: faospark
 Requires at least: 6.8
 Tested up to: 6.8
 Requires PHP: 8.1
-Stable tag: 2026.12
+Stable tag: 2026.12.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/old-licenses/gpl-2.0.html
 Tags: accessibility-ready, custom-background, custom-colors, custom-logo, custom-menu, dark-mode, microdata, responsive-design, rtl-language-support, theme-options, threaded-comments, translation-ready
@@ -59,6 +59,12 @@ Absolutely! The theme includes extensive customization options in the WordPress 
 Yes, Philsoc uses a mobile-first responsive design approach that works seamlessly across all device sizes.
 
 == Changelog ==
+
+
+= 2026.12.1 (December 2026) =
+* Redesigned 404 page with a canvas-powered petri dish featuring animated microbes (respects `prefers-reduced-motion`)
+* Removed the "Most Used Categories" widget from the 404 page
+* Made the Recent Posts widget on the 404 page horizontal using a responsive grid
 
 
 = 2026.12 (December 2026) =

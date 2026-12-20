@@ -60,7 +60,7 @@ if (empty($slider)) { ?>
 }
 </style>
 <section id="top-banner" class="full-me tar-limits slidebase" aria-label="Site Banner">
-	<div class="flex-me top-banner tar-limits cwhite bbr pads-bot pads-v-2 justify-content-end align-items-center maibg bbl bbr toph">
+	<div class="flex-me top-banner tar-limits cwhite bbr pads-bot pads-v-2 justify-content-end align-items-center maibg bbl bbr mb-1">
 		<svg class="maibg-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2000 1500" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
 			<defs>
 				<radialGradient id="maibg-a" gradientUnits="objectBoundingBox">
