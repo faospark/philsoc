@@ -342,3 +342,46 @@ function philsoc_maybe_enqueue_slider() {
 }
 add_action('wp_enqueue_scripts', 'philsoc_maybe_enqueue_slider');
 
+/**
+ * Expose the original uploaded image URL on featured and content images
+ * so the lightbox can load the unresized file without -WxH or -scaled suffixes.
+ */
+function philsoc_get_original_url($attachment_id) {
+	$attachment_id = absint($attachment_id);
+	if (!$attachment_id) {
+		return '';
+	}
+	$url = function_exists('wp_get_original_image_url') ? wp_get_original_image_url($attachment_id) : '';
+	if (!$url) {
+		$url = wp_get_attachment_image_url($attachment_id, 'full');
+	}
+	if (!$url) {
+		return '';
+	}
+	return function_exists('wp_make_link_relative') ? wp_make_link_relative($url) : $url;
+}
+
+function philsoc_add_full_src_attr($attr, $attachment) {
+	if (is_admin() || !empty($attr['data-full-src']) || !is_object($attachment) || empty($attachment->ID)) {
+		return $attr;
+	}
+	$url = philsoc_get_original_url($attachment->ID);
+	if ($url) {
+		$attr['data-full-src'] = esc_url($url);
+	}
+	return $attr;
+}
+add_filter('wp_get_attachment_image_attributes', 'philsoc_add_full_src_attr', 10, 2);
+
+function philsoc_add_full_src_to_content_img($filtered_image, $context, $attachment_id) {
+	if (is_admin() || strpos($filtered_image, 'data-full-src=') !== false) {
+		return $filtered_image;
+	}
+	$url = philsoc_get_original_url($attachment_id);
+	if (!$url) {
+		return $filtered_image;
+	}
+	return preg_replace('/<img\b/i', '<img data-full-src="' . esc_url($url) . '"', $filtered_image, 1);
+}
+add_filter('wp_content_img_tag', 'philsoc_add_full_src_to_content_img', 10, 3);
+

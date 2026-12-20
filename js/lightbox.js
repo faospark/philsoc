@@ -3,7 +3,7 @@ document.addEventListener('DOMContentLoaded', function () {
 	if (!mainElement) return;
 
 	const images = Array.from(
-		mainElement.querySelectorAll('.entry-content img[itemprop="image"]:not(.avatar):not(.icon), img.wp-post-image')
+		mainElement.querySelectorAll('.entry-content img[itemprop="image"]:not(.avatar):not(.icon)')
 	);
 	if (images.length === 0) return;
 
@@ -44,17 +44,51 @@ document.addEventListener('DOMContentLoaded', function () {
 
 	const imageExtPattern = /\.(jpe?g|png|gif|webp|avif|svg)(\?.*)?$/i;
 
+	function getLargestFromSrcset(srcset) {
+		if (!srcset) return '';
+		let bestUrl = '';
+		let bestWidth = 0;
+		for (const candidate of srcset.split(',')) {
+			const parts = candidate.trim().split(/\s+/);
+			const url = parts[0];
+			const descriptor = parts[1] || '';
+			const width = descriptor.endsWith('w') ? parseInt(descriptor, 10) : 0;
+			if (url && width >= bestWidth) {
+				bestWidth = width;
+				bestUrl = url;
+			}
+		}
+		return bestUrl;
+	}
+
+	function stripWpSizeSuffix(url) {
+		if (!url) return '';
+		return url.replace(/(?:-\d+x\d+|-scaled)(?=\.[a-z0-9]+(?:\?.*)?$)/i, '');
+	}
+
 	function getFullImageSrc(img) {
+		if (img.dataset.fullSrc) {
+			return stripWpSizeSuffix(img.dataset.fullSrc);
+		}
 		const parentAnchor = img.closest('a');
 		if (parentAnchor && parentAnchor.href && imageExtPattern.test(parentAnchor.href)) {
-			return parentAnchor.href;
+			return stripWpSizeSuffix(parentAnchor.href);
 		}
-		return img.currentSrc || img.dataset.src || img.src;
+		const base = getLargestFromSrcset(img.srcset) || img.dataset.src || img.currentSrc || img.src;
+		return stripWpSizeSuffix(base);
 	}
 
 	function updateLightbox() {
 		const img = images[currentIndex];
-		lightboxImg.src = getFullImageSrc(img);
+		const fullSrc = getFullImageSrc(img);
+		const fallbackSrc = img.currentSrc || img.dataset.src || img.src;
+		lightboxImg.onerror = () => {
+			if (fallbackSrc && lightboxImg.src !== fallbackSrc) {
+				lightboxImg.onerror = null;
+				lightboxImg.src = fallbackSrc;
+			}
+		};
+		lightboxImg.src = fullSrc;
 		lightboxImg.alt = img.alt || '';
 		counter.textContent = `${currentIndex + 1} / ${images.length}`;
 	}

@@ -9,7 +9,7 @@
  */
 ?>
 <?php if (get_theme_mod('countdown_display', 'hide-me') !== 'hide-me') : ?>
-	<section id="clock-section" style="margin-top: 2rem;" class="fhome tar-limits block-me" role="region" aria-label="Event countdown timer"> 
+	<section id="clock-section" style="margin-top: 1rem;" class="fhome tar-limits block-me" role="region" aria-label="Event countdown timer"> 
 <?php
 	$countdown_date = get_theme_mod('countdown_date');
 	$countdown_time = get_theme_mod('countdown_time', '00:00:00');
