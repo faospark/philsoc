@@ -63,7 +63,14 @@ document.addEventListener('DOMContentLoaded', function () {
 
 	function stripWpSizeSuffix(url) {
 		if (!url) return '';
-		return url.replace(/(?:-\d+x\d+|-scaled)(?=\.[a-z0-9]+(?:\?.*)?$)/i, '');
+		const stripped = url.replace(/(?:-\d+x\d+|-scaled)(?=\.[a-z0-9]+(?:\?.*)?$)/i, '');
+		try {
+			const parsed = new URL(stripped, window.location.origin);
+			if (parsed.pathname.includes('/uploads/')) {
+				return parsed.pathname;
+			}
+		} catch (e) {}
+		return stripped;
 	}
 
 	function getFullImageSrc(img) {
