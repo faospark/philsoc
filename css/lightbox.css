@@ -44,7 +44,7 @@
 	background: rgba(255, 255, 255, 0.1);
 	border: 2px solid rgba(255, 255, 255, 0.3);
 	color: white;
-	font-size: 2rem;
+	font-size: 2rem !important;
 	cursor: pointer;
 	padding: 10px 20px;
 	transition: all 0.3s ease;
@@ -61,7 +61,7 @@
 .lightbox-close {
 	top: 20px;
 	right: 20px;
-	font-size: 3rem;
+	font-size: 3rem !important;
 	line-height: 1;
 	padding: 5px 15px;
 }
