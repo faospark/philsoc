@@ -1,4 +1,4 @@
-push cor gitub<?php
+<?php
 
 /**
  * Local (client-side) search: builds a static JSON index and loads Lunr in the browser.
