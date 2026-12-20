@@ -107,6 +107,22 @@ body.darkmode {
 		color: #ff8b8b !important;
 		/* change to whatever darkmode color you want */
 	}
+	*[style*="color: #be123c"],
+	*[style*="color:#be123c"] {
+		color: #fda4af !important;
+	}
+	.balice[style*="box-shadow"] {
+		box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35) !important;
+	}
+	div[style*="rgba(229, 162, 30, 0.14)"] {
+		background-color: rgba(229, 162, 30, 0.18) !important;
+	}
+	div[style*="rgba(1, 144, 230, 0.10)"] {
+		background-color: rgba(1, 144, 230, 0.16) !important;
+	}
+	div[style*="rgba(0, 121, 60, 0.12)"] {
+		background-color: rgba(0, 121, 60, 0.22) !important;
+	}
 
 
 

@@ -1686,7 +1686,6 @@ a.read-more {
     height: 0;
   }
 }
-
 .glider-prev, .glider-next {
   -webkit-user-select: none;
      -moz-user-select: none;
@@ -4666,6 +4665,22 @@ body.darkmode *[style*="color: #ff0000"],
 body.darkmode *[style*="color:#ff0000"] {
   color: #ff8b8b !important;
   /* change to whatever darkmode color you want */
+}
+body.darkmode *[style*="color: #be123c"],
+body.darkmode *[style*="color:#be123c"] {
+  color: #fda4af !important;
+}
+body.darkmode .balice[style*=box-shadow] {
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35) !important;
+}
+body.darkmode div[style*="rgba(229, 162, 30, 0.14)"] {
+  background-color: rgba(229, 162, 30, 0.18) !important;
+}
+body.darkmode div[style*="rgba(1, 144, 230, 0.10)"] {
+  background-color: rgba(1, 144, 230, 0.16) !important;
+}
+body.darkmode div[style*="rgba(0, 121, 60, 0.12)"] {
+  background-color: rgba(0, 121, 60, 0.22) !important;
 }
 body.darkmode .bfade-blue {
   background: #03172c;

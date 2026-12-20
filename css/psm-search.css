@@ -27,3 +27,21 @@
 .psm-pager .is-cur{background:#04293d;border-color:#04293d;color:#fff}
 .psm-pager .is-off{opacity:.4}
 .psm-pager .gap{border:0;background:none;min-width:0;padding:.5rem .2rem}
+body.darkmode .psm-search-dd{background:var(--form-bg,#06151d);border-color:var(--fbox-border,#155691);box-shadow:0 6px 18px rgba(0,0,0,.5)}
+body.darkmode .psm-search-dd a,body.darkmode .psm-search-dd span{color:var(--fg,#e5e7eb)!important;border-bottom-color:rgba(21,86,145,.5)}
+body.darkmode .psm-search-dd a:hover,body.darkmode .psm-search-dd a:focus{background:var(--card-bg,#124472)}
+body.darkmode .psm-search-dd small{background:var(--card-bg,#124472);color:var(--fg,#e5e7eb);opacity:.9}
+body.darkmode #psm-results .psm-count{color:#9aa1ab}
+body.darkmode #psm-results .psm-none{background:#0c2239;border-left-color:var(--accent,#8ab4f8);color:var(--fg,#e5e7eb)}
+body.darkmode #psm-results .psm-result{background:#061b29;border-color:var(--fbox-border,#155691);border-left-color:var(--accent,#8ab4f8)}
+body.darkmode #psm-results .psm-result:hover{box-shadow:0 6px 18px rgba(0,0,0,.45)}
+body.darkmode #psm-results .psm-meta{color:#9aa1ab}
+body.darkmode #psm-results .psm-badge{background:var(--card-bg,#124472);color:var(--text-white,#fff)}
+body.darkmode #psm-results .psm-result h2 a{color:var(--text-white,#fff)!important}
+body.darkmode #psm-results .psm-result h2 a:hover{color:var(--accent,#8ab4f8)!important}
+body.darkmode #psm-results .psm-result p{color:var(--fg,#e5e7eb)}
+body.darkmode #psm-results .psm-more{color:var(--accent,#8ab4f8)!important}
+body.darkmode #psm-results mark{background:#4d3b00;color:#fff3a8}
+body.darkmode .psm-pager a,body.darkmode .psm-pager span{background:#061b29;border-color:var(--fbox-border,#155691);color:var(--fg,#e5e7eb)!important}
+body.darkmode .psm-pager a:hover,body.darkmode .psm-pager a:focus{background:var(--card-bg,#124472);border-color:var(--accent,#8ab4f8)}
+body.darkmode .psm-pager .is-cur{background:var(--card-bg,#124472);border-color:var(--accent,#8ab4f8);color:var(--text-white,#fff)!important}

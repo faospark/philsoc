@@ -7,6 +7,7 @@
 - **Search stays in the theme:** Local Lunr search (`inc/search-index.php`, `js/psm-search.js`, `css/psm-search.css`) belongs in the `philsoc` theme so its UI and logic ship together.
 - **No dead code or legacy assets:** Remove unused inline CSS, dead transient flushers, and superseded template parts when replacing features.
 - **Verify edits:** Run `php -l` on modified PHP files and `node --check` on modified JS files.
+- **Compile SCSS:** After editing any file under `css/sassy/` or `css/*.scss`, recompile all 5 theme stylesheets using the global `sass` CLI: `sass css/tar-ps.scss:css/tar-ps.css css/tar-ps-archive.scss:css/tar-ps-archive.css css/tar-ps-blankcanvas.scss:css/tar-ps-blankcanvas.css css/tar-ps-prime.scss:css/tar-ps-prime.css css/tar-ps-withslider.scss:css/tar-ps-withslider.css --style=compressed`.
 
 ## Modern Web Guidance
 - For any HTML, CSS, or client-side JS changes in this theme, run the `modern-web-guidance` skill (`npx -y modern-web-guidance@latest search "<query>"`) before writing code, and prefer Baseline web platform features (native `<dialog>`, `commandfor`/`command`, `scrollbar-width`, `aria-live`, `prefers-reduced-motion`).
