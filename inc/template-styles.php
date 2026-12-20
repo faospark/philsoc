@@ -31,21 +31,11 @@ function philsoc_styles(){
 	if ( is_search() || is_404() ) {
 		echo '
 <style>
-.gsc-control-cse { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif !important; }
-.gsc-control-cse .gsc-table-result { border: 0 !important; }
-.gs-snippet { padding-left: 10px; }
-.gsc-above-wrapper-area-container, .cse .gsc-resultsHeader, .gsc-resultsHeader { display: none }
-.gsc-table-cell-snippet-close, .gsc-table-cell-snippet-open { border: 0 }
-.gsc-control-cse .gs-spelling, .gsc-control-cse .gs-result .gs-title, .gsc-control-cse .gs-result .gs-title * { line-height: 16px; text-decoration: none }
-.gsc-results .gsc-cursor-box .gsc-cursor-page { border-color: #CCCCCC !important; background-color: #03A9F4 !important; padding: 10px 14px !important; color: white !important; border-radius: 50% !important; }
-.gs-no-results-result .gs-snippet, .gs-error-result .gs-snippet { padding: 5px !important; margin: 5px !important;; border: 1px solid #FFF8E1 !important;; background-color: #FFECB3 !important;; }
 .search-field { border: 1px solid #90caf9; }
-/*// search page customs*/ 
+/* search page customs */
 .search-page.content-wide { max-width: 960px; margin: auto; padding-top: 3em; position: relative; }
 .search-page.content-wide .search-submit { display: none }
 .search-page.content-wide .search-form { margin: 0 auto; position: relative }
-.gsc-result .gs-title { text-align: left }
-.gsc-control-cse { padding: 0 }
 </style>
 	';
 	}

@@ -6,7 +6,7 @@
 				<use xlink:href="#icon-search"></use>
 			</svg>
 		</div>
-		<input id="psm-search" class="search-field" name="s" placeholder="<?php echo esc_attr_x('Search powered by Google', 'placeholder', 'philsoc') ?>" title="<?php echo esc_attr_x('Search for:', 'label', 'philsoc') ?>" type="search" value="<?php echo get_search_query() ?>" />
+		<input id="psm-search" class="search-field" name="s" placeholder="<?php echo esc_attr_x('Search', 'placeholder', 'philsoc') ?>" title="<?php echo esc_attr_x('Search for:', 'label', 'philsoc') ?>" type="search" value="<?php echo get_search_query() ?>" />
 		<input type="submit" class="search-submit sr-only" value="<?php echo esc_attr_x('Search', 'submit button', 'philsoc') ?>" />
 	</form>
 </search>

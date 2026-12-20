@@ -57,3 +57,8 @@ require get_template_directory() . '/inc/walker.php';
  * Load Walker functions
  */
 require get_template_directory() . '/inc/breadcrumb.php';
+
+/**
+ * Local client-side search (Lunr)
+ */
+require get_template_directory() . '/inc/search-index.php';

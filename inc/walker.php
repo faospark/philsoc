@@ -225,7 +225,7 @@ class Philsco_Walker_Nav_Menu extends Walker {
 		$item_output .= $args->link_before . $title . $args->link_after;
 		// Add indicator if the item has children
 		if (in_array('menu-item-has-children', $classes)) {
-			$item_output .= ' <span class="submenu-indicator" aria-hidden="true"><svg class="icon icon-chevron-down" style=" height: 2em; width: 2em; " fill="current" aria-hidden="true"><use xlink:href="#icon-chevron-down"></use></svg></span>';
+			$item_output .= ' <span class="submenu-indicator" aria-hidden="true"><svg class="icon icon-chevron-down" style=" height: 2em; width: 2em; " fill="currentColor" aria-hidden="true"><use xlink:href="#icon-chevron-down"></use></svg></span>';
 		}
 		$item_output .= '</a>';
 		$item_output .= $args->after;

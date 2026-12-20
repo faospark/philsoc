@@ -7,7 +7,7 @@
  * @package psm
  */
 
-get_header(); ?>
+?>
 <form role="search" method="get" class="search-form dflex " action="<?php echo esc_html(home_url( '/', 'https' )); ?>">
 	<label for="psm-search" class="sr-only"><?php echo esc_html_x( 'Search for:', 'label', 'philsoc' ) ?>    </label>
 	<i class="fa fa-search cwhite" aria-hidden="true"></i>

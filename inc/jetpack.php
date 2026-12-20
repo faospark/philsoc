@@ -8,7 +8,7 @@
  * @package psm
  */
 
-require 'featured-content.php';
+// Featured content is now handled in inc/philsoc-setup.php (philsoc_get_featured_posts).
 
 /**
  * Add theme support for Infinite Scroll.
@@ -22,11 +22,6 @@ function philsoc_jetpack_setup() {
 //		'render'    => 'philsoc_infinite_scroll_render',
 //		'footer'    => 'content',
 //	) );
-	add_theme_support( 'featured-content', [
-		'filter'     => 'philsoc_get_featured_posts',
-		'max_posts'  => 6,
-		'post_types' => [ 'post', 'page' ],
-	] );
 } // end function philsoc_jetpack_setup
 
 add_action( 'after_setup_theme', 'philsoc_jetpack_setup' );

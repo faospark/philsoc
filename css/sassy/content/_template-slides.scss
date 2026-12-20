@@ -356,9 +356,14 @@
 .glider-slide img {
 	max-width: 100%;
 }
-.glider::-webkit-scrollbar {
-	opacity: 0;
-	height: 0;
+.glider {
+	scrollbar-width: none;
+}
+@supports not (scrollbar-width: none) {
+	.glider::-webkit-scrollbar {
+		opacity: 0;
+		height: 0;
+	}
 }
 .glider-prev,.glider-next {
 	user-select: none;

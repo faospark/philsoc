@@ -13,17 +13,16 @@
 function philsoc_customize_register($wp_customize) {
 	$wp_customize->get_section('title_tagline')->title = __('Organization Identity','philsoc');
 	// Site short hand name
-	$wp_customize->get_setting('blogname')->transport   = 'refresh';
+	$wp_customize->get_setting('blogname')->transport   = 'postMessage';
 	$wp_customize->get_control('blogname')->label       = __('Site Shortname','philsoc');
 	$wp_customize->get_control('blogname')->description = __('Please provide a short concise name preferably an acronym','philsoc');
 	// Site Full Name
-	$wp_customize->get_setting('blogdescription')->transport   = 'refresh';
+	$wp_customize->get_setting('blogdescription')->transport   = 'postMessage';
 	$wp_customize->get_control('blogdescription')->label       = __('Site Full Name','philsoc');
 	$wp_customize->get_control('blogdescription')->description = __('The Full Name of the given shortname','philsoc');
 	$wp_customize->get_section('static_front_page')->title     = __('Homepage Preferences','philsoc');
 	$wp_customize->get_section('static_front_page')->priority  = 20;
 	$wp_customize->get_section('static_front_page')->panel     = 'philsoc_design_settings';
-	$wp_customize->get_section('featured_content')->panel      = 'philsoc_design_settings';
 	$wp_customize->get_section('custom_css')->panel            = 'philsoc_color_settings';
 	$wp_customize->get_section('title_tagline')->panel         = 'philsoc_design_settings';
 	$wp_customize->get_control('show_on_front')->label         = __('Choose Type of Homepage','philsoc');
@@ -33,15 +32,14 @@ function philsoc_customize_register($wp_customize) {
 	$wp_customize->get_control('page_for_posts')->description  = __('This will display recent posts','philsoc');
 
 
+	// Remove core sections this theme does not use
+	$wp_customize->remove_section('colors');
+	$wp_customize->remove_section('background_image');
+	$wp_customize->remove_section('header_image');
+
 	// Custom Section
 
-	$wp_customize->selective_refresh->add_partial('blogname', [
-		'selector' => '.t-s-title a',
-		'container_inclusive' => false,
-		'render_callback' => function () {
-			return get_bloginfo('name', 'display');
-		},
-	]);
+	// Live preview for title/description is handled in js/customizer.js (postMessage).
 
 
 
@@ -52,7 +50,7 @@ function philsoc_customize_register($wp_customize) {
 			'default'   => 'hide-me',
 			'transport' => 'refresh',
 			'type'      => 'theme_mod', //Is this an 'option' or a 'theme_mod'?
-			'sanitize_callback' => 'sanitize_html_class'
+			'sanitize_callback' => 'philsoc_sanitize_countdown_display'
 		]
 	);
 
@@ -61,8 +59,8 @@ function philsoc_customize_register($wp_customize) {
 		'countdown_display_con', //Set a unique ID for the control
 		[
 			'settings'    => 'countdown_display',
-			'label'       => __('Standard Select Control','philsoc'),
-			'description' => __('Sample description','philsoc'),
+			'label'       => __('Countdown Visibility','philsoc'),
+			'description' => __('Show or hide the event countdown on the homepage.','philsoc'),
 			'section'     => 'philsoc_datetime_section',
 			'priority'    => 5, // Optional. Order priority to load the control. Default: 10
 			'type'        => 'select',
@@ -77,7 +75,7 @@ function philsoc_customize_register($wp_customize) {
 	$wp_customize->add_setting(
 		'countdown_date',
 		[
-			'default'           => date('Y-m-d'),
+			'default'           => '',
 			'transport'         => 'refresh',
 			'type'              => 'theme_mod', // theme_mod or option
 			'sanitize_callback' => 'philsoc_sanitize_date'
@@ -90,7 +88,8 @@ function philsoc_customize_register($wp_customize) {
 			'settings' => 'countdown_date',
 			'priority' => 10,
 			'type'     => 'date',
-			'section'  => 'philsoc_datetime_section' // change it your requirements
+			'section'  => 'philsoc_datetime_section',
+			'active_callback' => 'philsoc_countdown_is_visible',
 		]
 	);
 	$wp_customize->add_setting(
@@ -111,7 +110,8 @@ function philsoc_customize_register($wp_customize) {
 			'settings' => 'countdown_time',
 			'priority' => 20,
 			'type'     => 'time',
-			'section'  => 'philsoc_datetime_section' // change it your requirements
+			'section'  => 'philsoc_datetime_section',
+			'active_callback' => 'philsoc_countdown_is_visible',
 		]
 	);
 	$wp_customize->add_setting(
@@ -126,9 +126,10 @@ function philsoc_customize_register($wp_customize) {
 	);
 	$wp_customize->add_control('countdown_timer_text_box', [
 		'label'       => __('Event Name to Display','philsoc'),
-		'description' => __('what event you want to be said or describt','philsoc'),
+		'description' => __('The event name shown next to the countdown.','philsoc'),
 		'settings' => 'countdown_timer_text',
 		'priority' => 30,
+		'active_callback' => 'philsoc_countdown_is_visible',
 		'type'        => 'textarea',
 		'section'     => 'philsoc_datetime_section',
 	]);
@@ -144,9 +145,10 @@ function philsoc_customize_register($wp_customize) {
 	);
 	$wp_customize->add_control('countdown_timer_posttext_box', [
 		'label'       => __('Post Event Text','philsoc'),
-		'description' => __('text to display if the event is over','philsoc'),
+		'description' => __('Text to display once the event is over.','philsoc'),
 		'settings' => 'countdown_timer_posttext',
-		'priority' => 30,
+		'priority' => 40,
+		'active_callback' => 'philsoc_countdown_is_visible',
 		'type'        => 'textarea',
 		'section'     => 'philsoc_datetime_section',
 	]);
@@ -179,7 +181,7 @@ function philsoc_customize_register($wp_customize) {
 	// Setting: Store custom CSS entered by the user
 	$wp_customize->add_setting('philsoc_custom_theme_css', [
 		'type'              => 'theme_mod',
-		'transport'         => 'refresh',
+		'transport'         => 'postMessage',
 		'sanitize_callback' => 'philsoc_sanitize_css'
 	]);
 	$wp_customize->add_control('philsoc_custom_theme_css', [
@@ -224,6 +226,27 @@ function philsoc_customize_register($wp_customize) {
 		] );
 	}
 
+	// Section: Featured Content (which tag marks a post/page as featured on the homepage)
+	$wp_customize->add_section('featured_content', [
+		'title'       => __('Featured Content','philsoc'),
+		'description' => __('Posts and pages with this tag appear in the homepage slider (up to 6, featured image required). The tag is hidden from the public site.','philsoc'),
+		'panel'       => 'philsoc_design_settings',
+		'priority'    => 130,
+	]);
+	$wp_customize->add_setting('philsoc_featured_tag', [
+		'default'           => philsoc_featured_tag(),
+		'type'              => 'theme_mod',
+		'capability'        => 'edit_theme_options',
+		'transport'         => 'refresh',
+		'sanitize_callback' => 'philsoc_sanitize_text',
+	]);
+	$wp_customize->add_control('philsoc_featured_tag', [
+		'label'       => __('Tag name','philsoc'),
+		'description' => __('Tag a post or page with this word to feature it.','philsoc'),
+		'section'     => 'featured_content',
+		'type'        => 'text',
+	]);
+
 	// Section: Additional Options (for plugin overrides)
 	$wp_customize->add_section('philsoc_additional_options_section', [
 		'title'       => __('Additional Options','philsoc'),
@@ -261,6 +284,16 @@ function philsoc_customize_css() {
 		echo '<style id="tard-custom-style">' . wp_strip_all_tags($custom_css) . '</style>' . "\n";
 	}
 }
+// Only allow the two known countdown visibility values
+function philsoc_sanitize_countdown_display($value) {
+	return in_array($value, ['hide-me', 'block-me'], true) ? $value : 'hide-me';
+}
+
+// Show countdown detail controls only when the countdown is enabled
+function philsoc_countdown_is_visible($control) {
+	return $control->manager->get_setting('countdown_display')->value() !== 'hide-me';
+}
+
 // Sanitize custom CSS input (strip all tags)
 function philsoc_sanitize_css($css) {
 	return wp_strip_all_tags($css);

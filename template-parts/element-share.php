@@ -8,7 +8,7 @@
  */
 ?>
 
-<button id="share-control" title="Share this" class="tar-icon bw share-anchor bshads tar-share-inline pads-5 ctrol-marg o text-center inline-block-me bnew cwhite" itemprop="potentialAction" itemscope itemtype="https://schema.org/ShareAction" aria-haspopup="dialog" aria-controls="share-dialog">
+<button id="share-control" type="button" commandfor="share-dialog" command="show-modal" title="Share this" class="tar-icon bw share-anchor bshads tar-share-inline pads-5 ctrol-marg o text-center inline-block-me bnew cwhite" itemprop="potentialAction" itemscope itemtype="https://schema.org/ShareAction" aria-haspopup="dialog" aria-controls="share-dialog">
 	<span id="gshare" class="" tabindex="0"><?php echo do_shortcode('[ic icon="share" class="font-1_2"][/ic]'); ?></span>
 	<span class="screen-reader-text">Share Block</span>
 </button>
@@ -46,19 +46,15 @@
 	</div>
 </dialog>
 <script>
-document.addEventListener('DOMContentLoaded', function() {
-	var shareBtn = document.getElementById('share-control');
-	var shareDialog = document.getElementById('share-dialog');
-	if (shareBtn && shareDialog && typeof shareDialog.showModal === 'function') {
-		shareBtn.addEventListener('click', function() {
-			shareDialog.showModal();
-		});
-		shareBtn.addEventListener('keydown', function(e) {
-			if (e.key === 'Enter' || e.key === ' ') {
-				e.preventDefault();
+if (!('commandForElement' in HTMLButtonElement.prototype)) {
+	document.addEventListener('DOMContentLoaded', function() {
+		var shareBtn = document.getElementById('share-control');
+		var shareDialog = document.getElementById('share-dialog');
+		if (shareBtn && shareDialog && typeof shareDialog.showModal === 'function') {
+			shareBtn.addEventListener('click', function() {
 				shareDialog.showModal();
-			}
-		});
-	}
-});
+			});
+		}
+	});
+}
 </script>

@@ -35,7 +35,7 @@ get_header(); ?>
 		<div class="col-12 cnbl center-g mb-3" style="font-size: clamp(3rem, 18vw, 25rem); line-height:1; max-width:100%;">404</div>
 		<div class="full-me tar-limits text-center mb-1"><?php esc_html_e('It looks like nothing was found at this location. Maybe try one of the links below or a search?', 'philsoc'); ?></div>
 		<div class="col-12" style="margin-bottom: 1rem"> <?php get_search_form(); ?></div>
-		<div class="col-md-6 fa-on"><?php the_widget('WP_Widget_Recent_Posts'); ?></div>
+		<div class="col-md-6 fa-on"><?php the_widget('My_Recent_Posts_Widget'); ?></div>
 		<div class="col-md-6">
 			<?php if (philsoc_categorized_blog()) : // Only show the widget if site has multiple categories. 
 			?>

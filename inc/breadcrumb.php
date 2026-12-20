@@ -24,8 +24,10 @@ function philsoc_breadcrumbs() {
             if ($post_type !== 'post') {
                 $post_type_object = get_post_type_object($post_type);
                 $post_type_archive = get_post_type_archive_link($post_type);
-                echo '<li class="inline-me item-cat item-custom-post-type-' . esc_attr($post_type) . '"><a class="bread-cat bread-custom-post-type-' . esc_attr($post_type) . '" href="' . esc_url($post_type_archive) . '" title="' . esc_attr($post_type_object->labels->name) . '">' . esc_html($post_type_object->labels->name) . '</a></li>';
-                echo '<li class="inline-me separator"> ' . $separator . ' </li>';
+                if ($post_type_object && $post_type_archive) {
+                    echo '<li class="inline-me item-cat item-custom-post-type-' . esc_attr($post_type) . '"><a class="bread-cat bread-custom-post-type-' . esc_attr($post_type) . '" href="' . esc_url($post_type_archive) . '" title="' . esc_attr($post_type_object->labels->name) . '">' . esc_html($post_type_object->labels->name) . '</a></li>';
+                    echo '<li class="inline-me separator"> ' . $separator . ' </li>';
+                }
             }
 
             if (is_category()) {
@@ -59,6 +61,7 @@ function philsoc_breadcrumbs() {
                 // Add separator after Home only if there are parent pages
                 echo '<li class="inline-me separator separator-home"> ' . $separator . ' </li>';
 
+                $printed_ancestors = 0;
                 $last_index = count($ancestors) - 1;
                 foreach ($ancestors as $i => $ancestor_id) {
                     $ancestor = get_post($ancestor_id);
@@ -73,6 +76,7 @@ function philsoc_breadcrumbs() {
                     }
 
                     echo '<li class="inline-me item-page item-page-' . $ancestor_id . '"><a class="bread-page bread-page-' . $ancestor_id . '" href="' . esc_url($permalink) . '" title="' . esc_attr($title) . '">' . esc_html($title) . '</a></li>';
+                    $printed_ancestors++;
 
                     // Only add separator if not the last parent (before current page)
                     if ($i !== $last_index) {
@@ -80,8 +84,10 @@ function philsoc_breadcrumbs() {
                     }
                 }
 
-                // Add separator before current page if there are parent pages (and at least one valid ancestor printed)
-                echo '<li class="inline-me separator separator-current"> ' . $separator . ' </li>';
+                // Add separator before current page only if at least one valid ancestor printed
+                if ($printed_ancestors > 0) {
+                    echo '<li class="inline-me separator separator-current"> ' . $separator . ' </li>';
+                }
             } else {
                 // No parent pages, add separator after Home
                 echo '<li class="inline-me separator separator-home"> ' . $separator . ' </li>';

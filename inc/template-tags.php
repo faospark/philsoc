@@ -58,11 +58,11 @@ if (!function_exists('philsoc_entry_footer')) :
 		if ($context === 'archive') {
 			// Archive context: only show cats/tags, no comments/edit link
 			if ('post' === get_post_type()) {
-				$categories_list = get_the_category_list(' , ', esc_html(' , '));
+				$categories_list = get_the_category_list(' , ');
 				if ($categories_list && philsoc_categorized_blog()) {
 					printf('<span class="cat-links tar-post-cats cnbl"><svg class="icon icon-folder icon-text font-1"  aria-hidden="true"><use xlink:href="#icon-folder"></use></svg> %1$s</span>', $categories_list);
 				}
-				$tags_list = get_the_tag_list(' , ', esc_html(' , '));
+				$tags_list = get_the_tag_list('', ' , ');
 				if ($tags_list) {
 					printf('<span class="tags-links tar-post-tags cnbl"><svg class="icon icon-tag icon-text font-1"  aria-hidden="true"><use xlink:href="#icon-tag"></use></svg> %1$s</span>', $tags_list);
 				}
@@ -70,13 +70,13 @@ if (!function_exists('philsoc_entry_footer')) :
 		} else {
 			// Default context: cats/tags/comments/edit link
 			if ('post' === get_post_type()) {
-				$categories_list = get_the_category_list(' , ', esc_html(' , '));
+				$categories_list = get_the_category_list(' , ');
 				if ($categories_list && philsoc_categorized_blog()) {
 					// add classes to category links
 					$categories_list = str_replace('<a ', '<a class="cnbl ml-1" ', $categories_list);
 					printf('<span class="cat-links tar-post-cats cnbl" itemprop="articleSection"><svg class="icon icon-folder icon-text font-1"  aria-hidden="true"><use xlink:href="#icon-folder"></use></svg> %1$s</span>', $categories_list);
 				}
-				$tags_list = get_the_tag_list(' , ', esc_html(', '));
+				$tags_list = get_the_tag_list('', ', ');
 				if ($tags_list) {
 					// add classes to tag links
 					$tags_list = str_replace('<a ', '<a class="cnbl ml-1" ', $tags_list);
@@ -126,7 +126,7 @@ function philsoc_categorized_blog() {
 
 function philsoc_publisher_name() {
 	$site_pubname = esc_html(get_bloginfo('name'));
-	echo '<div itemprop="publisher" itemscope itemtype="http://schema.org/Organization" class="hide-me screen-reader-text" >
+	echo '<div itemprop="publisher" itemscope itemtype="https://schema.org/Organization" class="hide-me screen-reader-text" >
     <span itemprop="name">' . $site_pubname . '</span>
     <img alt="logo" itemprop="image" src="' . esc_url(get_site_icon_url('150')) . '" ></div>';
 }
@@ -144,14 +144,6 @@ function philsoc_category_transient_flusher() {
 
 add_action('edit_category', 'philsoc_category_transient_flusher');
 add_action('save_post', 'philsoc_category_transient_flusher');
-
-/**
- * Flush out the transients used in Page slider.
- */
-add_action('publish_post', 'philsoc_slider_transient_flusher');
-function philsoc_slider_transient_flusher() {
-	delete_transient('latest_featured_home_posts');
-}
 
 //add_action( 'wp_update_nav_menu', 'philsoc_mainmenu_transient_flusher' );
 //function philsoc_mainmenu_transient_flusher() {

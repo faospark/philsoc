@@ -53,7 +53,6 @@ if (! function_exists('philsoc_setup')) :
 			'status',
 			'link',
 		]);
-		add_theme_support('featured-content');
 	}
 endif; // philsoc_setup
 add_action('after_setup_theme', 'philsoc_setup');
@@ -239,6 +238,60 @@ function philsoc_footer_menu() {
 	}
 }
 
+add_action('init', function () {
+	register_taxonomy_for_object_type('post_tag', 'page'); // allow tagging pages as featured
+}, 30);
+
+/**
+ * Featured content: posts/pages carrying the featured tag (default "piled").
+ * The tag word can be changed in Customizer > Site Settings > Featured Content.
+ */
+function philsoc_featured_tag() {
+	// Fall back to the tag previously saved by the old Featured Content setting, then "piled".
+	$old     = (array) get_option('featured-content');
+	$default = !empty($old['tag-name']) ? $old['tag-name'] : 'piled';
+	return trim(sanitize_text_field(get_theme_mod('philsoc_featured_tag', $default)));
+}
+
+function philsoc_get_featured_posts($posts = []) {
+	$tag  = philsoc_featured_tag();
+	$term = $tag !== '' ? get_term_by('name', $tag, 'post_tag') : false;
+	if (!$term) {
+		return [];
+	}
+	$query = new WP_Query([
+		'post_type'           => ['post', 'page'],
+		'post_status'         => 'publish',
+		'posts_per_page'      => 6,
+		'ignore_sticky_posts' => true,
+		'no_found_rows'       => true,
+		'meta_key'            => '_thumbnail_id', // only posts that have a featured image
+		'tax_query'           => [[
+			'taxonomy' => 'post_tag',
+			'field'    => 'term_id',
+			'terms'    => [(int) $term->term_id],
+		]],
+	]);
+	return $query->posts;
+}
+add_filter('philsoc_get_featured_posts', 'philsoc_get_featured_posts');
+
+// Hide the featured tag from the public site (tag lists, post details, tag clouds).
+function philsoc_hide_featured_tag($terms) {
+	if (is_admin() || !is_array($terms)) {
+		return $terms;
+	}
+	$tag = philsoc_featured_tag();
+	foreach ($terms as $key => $term) {
+		if (is_object($term) && isset($term->taxonomy, $term->name) && $term->taxonomy === 'post_tag' && $term->name === $tag) {
+			unset($terms[$key]);
+		}
+	}
+	return array_values($terms);
+}
+add_filter('get_terms', 'philsoc_hide_featured_tag');
+add_filter('get_the_terms', 'philsoc_hide_featured_tag');
+
 /**
  * Apply Filters for Jetpack Slider
  */
@@ -271,21 +324,21 @@ function philsoc_has_featured_posts() {
 function display_old_post_warning() {
 	$post_age = (time() - get_the_time('U')) / (60 * 60 * 24 * 365);
 	if ($post_age > 1) {
-		echo '<div class="bpink3 pads-b cwhite mb-1" style="font-size:small;"> <strong>Note:</strong> This post is over a year old and may contain information that is no longer relevant. Please check the news links for more up to date informaiton as this post is kept for archival purposes only. </div>';
+		echo '<div class="bpink3 pads-b cwhite mb-1" style="font-size:small;"> <strong>Note:</strong> This post is over a year old and may contain information that is no longer relevant. Please check the news links for more up to date information as this post is kept for archival purposes only. </div>';
 	}
 }
 
 // Enqueue slider script when there are featured posts and on slider/prime templates.
 function philsoc_maybe_enqueue_slider() {
-	$slider = philsoc_has_featured_posts();	
-	// If we have no posts, our work is done here
+	if (!is_page_template('page-templates/t-prime.php') && !is_page_template('page-templates/t-slider.php')) {
+		return;
+	}
+	$slider = philsoc_has_featured_posts();
 	if (empty($slider)) {
 		return;
 	}
-	if (is_page_template('page-templates/t-prime.php') || is_page_template('page-templates/t-slider.php')) {
-		wp_enqueue_script('tar-g-slide', get_template_directory_uri() . '/js/glider.min.js', array(), '20191016', true);
-		wp_add_inline_script('tar-g-slide', 'new Glider(document.querySelector(\'.glider\'), { slidesToShow: 1, draggable: false, arrows: { prev: \'.glider-prev\', next: \'.glider-next\' } });');
-	}
+	wp_enqueue_script('tar-g-slide', get_template_directory_uri() . '/js/glider.min.js', array(), '20191016', true);
+	wp_add_inline_script('tar-g-slide', 'new Glider(document.querySelector(\'.glider\'), { slidesToShow: 1, draggable: false, arrows: { prev: \'.glider-prev\', next: \'.glider-next\' } });');
 }
 add_action('wp_enqueue_scripts', 'philsoc_maybe_enqueue_slider');
 
