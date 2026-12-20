@@ -42,9 +42,19 @@ document.addEventListener('DOMContentLoaded', function () {
 		document.body.style.overflow = '';
 	}
 
+	const imageExtPattern = /\.(jpe?g|png|gif|webp|avif|svg)(\?.*)?$/i;
+
+	function getFullImageSrc(img) {
+		const parentAnchor = img.closest('a');
+		if (parentAnchor && parentAnchor.href && imageExtPattern.test(parentAnchor.href)) {
+			return parentAnchor.href;
+		}
+		return img.currentSrc || img.dataset.src || img.src;
+	}
+
 	function updateLightbox() {
 		const img = images[currentIndex];
-		lightboxImg.src = img.currentSrc || img.dataset.src || img.src;
+		lightboxImg.src = getFullImageSrc(img);
 		lightboxImg.alt = img.alt || '';
 		counter.textContent = `${currentIndex + 1} / ${images.length}`;
 	}
