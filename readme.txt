@@ -3,7 +3,7 @@ Contributors: faospark
 Requires at least: 6.8
 Tested up to: 6.8
 Requires PHP: 8.1
-Stable tag: 2025.2
+Stable tag: 2026.12
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/old-licenses/gpl-2.0.html
 Tags: accessibility-ready, custom-background, custom-colors, custom-logo, custom-menu, dark-mode, microdata, responsive-design, rtl-language-support, theme-options, threaded-comments, translation-ready
@@ -59,6 +59,12 @@ Absolutely! The theme includes extensive customization options in the WordPress 
 Yes, Philsoc uses a mobile-first responsive design approach that works seamlessly across all device sizes.
 
 == Changelog ==
+
+
+= 2026.12 (December 2026) =
+* Excluded posts and pages redirected by the Page Links To plugin (`_links_to` post meta) from both native WordPress search and the local Lunr search index
+* Fixed syntax error in `inc/search-index.php`
+* Refined dark mode, forms, media queries, prime template, and search styles and recompiled theme stylesheets
 
 
 = 2025.3 (Unreleased) =

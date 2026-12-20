@@ -34,12 +34,28 @@ function philsoc_search_available_types() {
 }
 
 /**
- * Restrict native WordPress frontend search queries to posts and pages only (excludes attachments & CPTs).
+ * Restrict native WordPress frontend search queries to configured post types
+ * and exclude posts/pages redirected by the Page Links To plugin (_links_to meta).
  */
 add_action('pre_get_posts', 'philsoc_restrict_search_to_posts_and_pages');
 function philsoc_restrict_search_to_posts_and_pages($query) {
 	if (!is_admin() && $query->is_main_query() && $query->is_search()) {
 		$query->set('post_type', philsoc_search_post_types());
+
+		$meta_query = (array) $query->get('meta_query');
+		$meta_query[] = [
+			'relation' => 'OR',
+			[
+				'key'     => '_links_to',
+				'compare' => 'NOT EXISTS',
+			],
+			[
+				'key'     => '_links_to',
+				'value'   => '',
+				'compare' => '=',
+			],
+		];
+		$query->set('meta_query', $meta_query);
 	}
 }
 
@@ -148,6 +164,9 @@ function philsoc_search_build_index() {
 		]);
 		$home_host = wp_parse_url(home_url(), PHP_URL_HOST);
 		foreach ($ids as $id) {
+			if (trim((string) get_post_meta($id, '_links_to', true)) !== '') {
+				continue;
+			}
 			$post = get_post($id);
 			$url  = get_permalink($id);
 			if (empty($url)) {

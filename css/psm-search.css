@@ -17,7 +17,7 @@
 #psm-results .psm-more{font-size:.85rem;color:#1976d2;text-decoration:none}
 #psm-results .psm-more:hover{text-decoration:underline}
 #psm-results mark{background:#fff3a8;color:inherit;padding:0 .1em;border-radius:2px}
-.psm-search-dd{border-radius:0 0 4px 4px;border:1px solid #e3eaf0;border-top:0}
+.psm-search-dd{border-radius:0 0 12px 12px;border:1px solid #e3eaf0;border-top:0}
 .psm-search-dd a{align-items:center}
 .psm-search-dd small{background:#e3f2fd;padding:.1rem .5rem;border-radius:999px;font-size:.65rem}
 .search-page .search-field{padding:.75rem 1rem;font-size:1.05rem}

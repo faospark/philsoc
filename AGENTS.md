@@ -11,3 +11,5 @@
 
 ## Modern Web Guidance
 - For any HTML, CSS, or client-side JS changes in this theme, run the `modern-web-guidance` skill (`npx -y modern-web-guidance@latest search "<query>"`) before writing code, and prefer Baseline web platform features (native `<dialog>`, `commandfor`/`command`, `scrollbar-width`, `aria-live`, `prefers-reduced-motion`).
+- **Inspect plugin CSS before overriding:** When overriding styles for a third-party plugin (including Shadow DOM stylesheets), always read the plugin's actual CSS/JS first to verify selectors, specificity, and containing blocks before writing any override. Never guess CSS rules or modify third-party plugin files directly.
+- **No `border` properties:** Avoid using CSS `border` properties in the `philsoc` theme — prefer spacing, background contrast, and subtle `box-shadow` elevation instead. If you introduce or leave a `border` where it isn't wanted, apologize directly and remove it immediately.

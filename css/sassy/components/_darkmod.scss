@@ -24,6 +24,7 @@ body.darkmode {
 	.share-title {
 		color: var(--text-white)
 	}
+	
 
 	.t-sbar .tar-widget-title__contain::before {
 		background-color: var(--bg);
@@ -70,14 +71,13 @@ body.darkmode {
 
 	#clock-section {
 		> .bfgray {
-			background-color: #0c2239 !important;
+			background: #0c2239 !important;
 			box-shadow: 0.5rem 0.5rem 0 #061b29 !important;
-			border: 1px solid rgba(138, 180, 248, 0.16);
 		}
 
 		.c-c-circle {
 			background-color: var(--bg) !important;
-			border: 1px solid rgba(138, 180, 248, 0.25);
+			box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
 		}
 
 		.c-c-text {
@@ -164,7 +164,7 @@ body.darkmode {
 		box-shadow: 0 0 3px 3px #000000;
 	}
 
-	.site-header, .t-sbar, .tar-footer-sub, .home-select, .tar-main-navigation, .sub-menu {
+	.search-tog,.site-header, .t-sbar, .tar-footer-sub, .home-select, .tar-main-navigation, .sub-menu {
 		background-color: #061b29 !important;
 	}
 
@@ -236,6 +236,17 @@ body.darkmode {
 
 	.tar-ftm {
 		background-color: rgb(0 0 0 / 30%);
+	}
+
+	#search-tog input[type="search"],
+	#search-tog .search-field {
+		background-color: #fff !important;
+		color: #04293d !important;
+	}
+
+	#search-tog input[type="search"]::placeholder,
+	#search-tog .search-field::placeholder {
+		color: #5a6b78 !important;
 	}
 
 }

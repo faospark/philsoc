@@ -50,7 +50,7 @@
 						<?php get_template_part('template-parts/element', 'navfeatures'); ?>
 					</nav> <!-- additional features -->
 				</div>
-				<div id="search-tog" class="search-tog full-me p-abs bblue pads-1r z-2">
+				<div id="search-tog" class="search-tog full-me p-abs bfgray pads-1r z-2">
 					<?php get_template_part('template-parts/fragment', 'searchform'); ?>
 				</div>
 			</div><!-- .site-branding -->
