@@ -68,6 +68,31 @@ body.darkmode {
 		background-color: #0c6aad;
 	}
 
+	#clock-section {
+		> .bfgray {
+			background-color: #0c2239 !important;
+			box-shadow: 0.5rem 0.5rem 0 #061b29 !important;
+			border: 1px solid rgba(138, 180, 248, 0.16);
+		}
+
+		.c-c-circle {
+			background-color: var(--bg) !important;
+			border: 1px solid rgba(138, 180, 248, 0.25);
+		}
+
+		.c-c-text {
+			color: var(--text-white) !important;
+		}
+
+		.c-c-wor {
+			color: #93c5fd;
+		}
+
+		#clock-notice {
+			color: var(--text-white);
+		}
+	}
+
 	.tal-item-h,
 	.cnbl {
 		color: var(--text-white) !important

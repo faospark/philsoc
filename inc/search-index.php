@@ -1,4 +1,4 @@
-<?php
+push cor gitub<?php
 
 /**
  * Local (client-side) search: builds a static JSON index and loads Lunr in the browser.
@@ -146,14 +146,23 @@ function philsoc_search_build_index() {
 			'update_post_term_cache' => false,
 			'suppress_filters'       => true,
 		]);
+		$home_host = wp_parse_url(home_url(), PHP_URL_HOST);
 		foreach ($ids as $id) {
 			$post = get_post($id);
+			$url  = get_permalink($id);
+			if (empty($url)) {
+				continue;
+			}
+			$url_host = wp_parse_url($url, PHP_URL_HOST);
+			if ($url_host && $home_host && strcasecmp($url_host, $home_host) === 0) {
+				$url = wp_make_link_relative($url);
+			}
 			$text = wp_strip_all_tags(strip_shortcodes($post->post_content), true);
 			$text = trim(preg_replace('/\s+/', ' ', html_entity_decode($text, ENT_QUOTES, 'UTF-8')));
 			$docs[] = [
 				'id'    => (string) $id,
 				'title' => html_entity_decode(get_the_title($id), ENT_QUOTES, 'UTF-8'),
-				'url'   => wp_make_link_relative(get_permalink($id)),
+				'url'   => $url,
 				'type'  => $post->post_type,
 				'date'  => get_the_date('M j, Y', $id),
 				'body'  => mb_substr($text, 0, 1500),
