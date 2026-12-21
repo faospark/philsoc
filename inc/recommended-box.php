@@ -1,0 +1,549 @@
+<?php
+/**
+ * Manual Recommended Boxes (up to 3 items via Page Editor meta box, Customizer defaults, and [psm_recommended] shortcode).
+ *
+ * Reuses pcore_icons_get_symbols() and the [ic] shortcode from psm-core.
+ *
+ * @package philsoc
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+const PHILSOC_REC_MAX_ITEMS = 3;
+
+/**
+ * Retrieve available SVG icon IDs from psm-core (or empty array if inactive).
+ *
+ * @return array<int, string>
+ */
+function philsoc_recommended_get_icon_ids(): array {
+	if ( ! function_exists( 'pcore_icons_get_symbols' ) ) {
+		return [];
+	}
+
+	$data    = pcore_icons_get_symbols();
+	$symbols = $data['symbols'] ?? [];
+	$ids     = [];
+
+	foreach ( $symbols as $symbol ) {
+		if ( ! empty( $symbol['id'] ) ) {
+			$ids[] = (string) $symbol['id'];
+		}
+	}
+
+	sort( $ids, SORT_NATURAL | SORT_FLAG_CASE );
+	return $ids;
+}
+
+/**
+ * Normalize a single recommended item array.
+ *
+ * @param array<string, mixed> $item Raw item data.
+ * @return array{page_id:int,url:string,icon:string,title:string,excerpt:string,button:string}
+ */
+function philsoc_recommended_normalize_item( array $item ): array {
+	return [
+		'page_id' => isset( $item['page_id'] ) ? absint( $item['page_id'] ) : 0,
+		'url'     => isset( $item['url'] ) ? esc_url_raw( (string) $item['url'] ) : '',
+		'icon'    => isset( $item['icon'] ) ? sanitize_key( (string) $item['icon'] ) : '',
+		'title'   => isset( $item['title'] ) ? sanitize_text_field( (string) $item['title'] ) : '',
+		'excerpt' => isset( $item['excerpt'] ) ? sanitize_textarea_field( (string) $item['excerpt'] ) : '',
+		'button'  => isset( $item['button'] ) ? sanitize_text_field( (string) $item['button'] ) : '',
+	];
+}
+
+/**
+ * Get the saved per-page recommended items (up to 3), falling back to legacy single-item meta.
+ *
+ * @param int $post_id Page post ID.
+ * @return array<int, array{page_id:int,url:string,icon:string,title:string,excerpt:string,button:string}>
+ */
+function philsoc_recommended_get_page_items( int $post_id ): array {
+	$saved = get_post_meta( $post_id, '_psm_rec_items', true );
+	$items = [];
+
+	if ( is_array( $saved ) ) {
+		foreach ( $saved as $row ) {
+			if ( is_array( $row ) ) {
+				$items[] = philsoc_recommended_normalize_item( $row );
+			}
+		}
+	} else {
+		$items[] = philsoc_recommended_normalize_item(
+			[
+				'page_id' => get_post_meta( $post_id, '_psm_rec_page_id', true ),
+				'url'     => get_post_meta( $post_id, '_psm_rec_url', true ),
+				'icon'    => get_post_meta( $post_id, '_psm_rec_icon', true ),
+				'title'   => get_post_meta( $post_id, '_psm_rec_title', true ),
+				'excerpt' => get_post_meta( $post_id, '_psm_rec_excerpt', true ),
+				'button'  => get_post_meta( $post_id, '_psm_rec_button', true ),
+			]
+		);
+	}
+
+	while ( count( $items ) < PHILSOC_REC_MAX_ITEMS ) {
+		$items[] = philsoc_recommended_normalize_item( [] );
+	}
+
+	return array_slice( $items, 0, PHILSOC_REC_MAX_ITEMS );
+}
+
+/**
+ * Get the Customizer global recommended items (up to 3).
+ *
+ * Slot 1 keeps the original theme_mod keys for backwards compatibility.
+ *
+ * @return array<int, array{page_id:int,url:string,icon:string,title:string,excerpt:string,button:string}>
+ */
+function philsoc_recommended_get_global_items(): array {
+	$items = [];
+
+	for ( $i = 1; $i <= PHILSOC_REC_MAX_ITEMS; $i++ ) {
+		$suffix  = $i === 1 ? '' : '_' . $i;
+		$items[] = philsoc_recommended_normalize_item(
+			[
+				'page_id' => get_theme_mod( 'psm_rec_global_page_id' . $suffix, 0 ),
+				'url'     => get_theme_mod( 'psm_rec_global_url' . $suffix, '' ),
+				'icon'    => get_theme_mod( 'psm_rec_global_icon' . $suffix, 'calendar' ),
+				'title'   => get_theme_mod( 'psm_rec_global_title' . $suffix, '' ),
+				'excerpt' => get_theme_mod( 'psm_rec_global_excerpt' . $suffix, '' ),
+				'button'  => get_theme_mod( 'psm_rec_global_button' . $suffix, __( 'Read More', 'philsoc' ) ),
+			]
+		);
+	}
+
+	return $items;
+}
+
+/**
+ * Register the Recommended Box meta box on pages.
+ */
+add_action( 'add_meta_boxes', 'philsoc_recommended_add_meta_box' );
+function philsoc_recommended_add_meta_box(): void {
+	add_meta_box(
+		'philsoc_recommended_box',
+		__( 'Recommended Boxes (Max 3)', 'philsoc' ),
+		'philsoc_recommended_render_meta_box',
+		'page',
+		'normal',
+		'default'
+	);
+}
+
+/**
+ * Render the Recommended Boxes meta box fields.
+ *
+ * @param WP_Post $post Current page object.
+ */
+function philsoc_recommended_render_meta_box( WP_Post $post ): void {
+	wp_nonce_field( 'philsoc_recommended_save', 'philsoc_recommended_nonce' );
+
+	$enabled  = get_post_meta( $post->ID, '_psm_rec_enabled', true ) === '1';
+	$items    = philsoc_recommended_get_page_items( $post->ID );
+	$icon_ids = philsoc_recommended_get_icon_ids();
+	?>
+	<p>
+		<label>
+			<input type="checkbox" name="psm_rec_enabled" value="1" <?php checked( $enabled ); ?> />
+			<strong><?php esc_html_e( 'Enable Recommended Boxes for this page', 'philsoc' ); ?></strong>
+		</label>
+	</p>
+	<p class="description">
+		<?php esc_html_e( 'Configure up to 3 recommended cards. Empty slots are skipped. Automatically appears below the page content when enabled.', 'philsoc' ); ?>
+	</p>
+
+	<?php if ( ! empty( $icon_ids ) ) : ?>
+		<datalist id="psm_rec_icon_list">
+			<?php foreach ( $icon_ids as $icon_id ) : ?>
+				<option value="<?php echo esc_attr( $icon_id ); ?>"></option>
+			<?php endforeach; ?>
+		</datalist>
+	<?php endif; ?>
+
+	<?php foreach ( $items as $index => $item ) : ?>
+		<?php
+		$num    = $index + 1;
+		$icon   = $item['icon'] !== '' ? $item['icon'] : 'calendar';
+		$button = $item['button'] !== '' ? $item['button'] : __( 'Read More', 'philsoc' );
+		?>
+		<fieldset style="margin-top:16px;padding:12px 16px;background:#f6f7f7;">
+			<legend><strong><?php echo esc_html( sprintf( __( 'Recommendation #%d', 'philsoc' ), $num ) ); ?></strong></legend>
+			<table class="form-table" role="presentation" style="margin-top:0;">
+				<tr>
+					<th scope="row"><label for="<?php echo esc_attr( 'psm_rec_page_id_' . $num ); ?>"><?php esc_html_e( 'Select Page', 'philsoc' ); ?></label></th>
+					<td>
+						<?php
+						wp_dropdown_pages(
+							[
+								'name'              => 'psm_rec_items[' . $index . '][page_id]',
+								'id'                => 'psm_rec_page_id_' . $num,
+								'selected'          => $item['page_id'],
+								'show_option_none'  => __( '— Select a page —', 'philsoc' ),
+								'option_none_value' => '0',
+							]
+						);
+						?>
+					</td>
+				</tr>
+				<tr>
+					<th scope="row"><label for="<?php echo esc_attr( 'psm_rec_url_' . $num ); ?>"><?php esc_html_e( 'Custom URL (optional)', 'philsoc' ); ?></label></th>
+					<td>
+						<input type="url" class="regular-text" id="<?php echo esc_attr( 'psm_rec_url_' . $num ); ?>" name="psm_rec_items[<?php echo esc_attr( (string) $index ); ?>][url]" value="<?php echo esc_attr( $item['url'] ); ?>" placeholder="https://" />
+					</td>
+				</tr>
+				<tr>
+					<th scope="row"><label for="<?php echo esc_attr( 'psm_rec_icon_' . $num ); ?>"><?php esc_html_e( 'Icon', 'philsoc' ); ?></label></th>
+					<td>
+						<input type="text" class="regular-text" id="<?php echo esc_attr( 'psm_rec_icon_' . $num ); ?>" name="psm_rec_items[<?php echo esc_attr( (string) $index ); ?>][icon]" list="psm_rec_icon_list" value="<?php echo esc_attr( $icon ); ?>" placeholder="calendar" />
+					</td>
+				</tr>
+				<tr>
+					<th scope="row"><label for="<?php echo esc_attr( 'psm_rec_title_' . $num ); ?>"><?php esc_html_e( 'Title Override (optional)', 'philsoc' ); ?></label></th>
+					<td>
+						<input type="text" class="large-text" id="<?php echo esc_attr( 'psm_rec_title_' . $num ); ?>" name="psm_rec_items[<?php echo esc_attr( (string) $index ); ?>][title]" value="<?php echo esc_attr( $item['title'] ); ?>" placeholder="<?php esc_attr_e( 'Leave blank to use selected page title', 'philsoc' ); ?>" />
+					</td>
+				</tr>
+				<tr>
+					<th scope="row"><label for="<?php echo esc_attr( 'psm_rec_excerpt_' . $num ); ?>"><?php esc_html_e( 'Excerpt Override (optional)', 'philsoc' ); ?></label></th>
+					<td>
+						<textarea class="large-text" rows="2" id="<?php echo esc_attr( 'psm_rec_excerpt_' . $num ); ?>" name="psm_rec_items[<?php echo esc_attr( (string) $index ); ?>][excerpt]" placeholder="<?php esc_attr_e( 'Leave blank to use selected page excerpt', 'philsoc' ); ?>"><?php echo esc_textarea( $item['excerpt'] ); ?></textarea>
+					</td>
+				</tr>
+				<tr>
+					<th scope="row"><label for="<?php echo esc_attr( 'psm_rec_button_' . $num ); ?>"><?php esc_html_e( 'Button Label', 'philsoc' ); ?></label></th>
+					<td>
+						<input type="text" class="regular-text" id="<?php echo esc_attr( 'psm_rec_button_' . $num ); ?>" name="psm_rec_items[<?php echo esc_attr( (string) $index ); ?>][button]" value="<?php echo esc_attr( $button ); ?>" />
+					</td>
+				</tr>
+			</table>
+		</fieldset>
+	<?php endforeach; ?>
+	<?php
+}
+
+/**
+ * Save Recommended Boxes meta fields.
+ *
+ * @param int $post_id Saved post ID.
+ */
+add_action( 'save_post_page', 'philsoc_recommended_save_meta_box' );
+function philsoc_recommended_save_meta_box( int $post_id ): void {
+	if ( ! isset( $_POST['philsoc_recommended_nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['philsoc_recommended_nonce'] ) ), 'philsoc_recommended_save' ) ) {
+		return;
+	}
+	if ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) {
+		return;
+	}
+	if ( wp_is_post_revision( $post_id ) ) {
+		return;
+	}
+	if ( ! current_user_can( 'edit_page', $post_id ) ) {
+		return;
+	}
+
+	$enabled = ! empty( $_POST['psm_rec_enabled'] ) ? '1' : '0';
+	update_post_meta( $post_id, '_psm_rec_enabled', $enabled );
+
+	$raw_items = isset( $_POST['psm_rec_items'] ) && is_array( $_POST['psm_rec_items'] )
+		? wp_unslash( $_POST['psm_rec_items'] )
+		: [];
+
+	$clean_items = [];
+	for ( $i = 0; $i < PHILSOC_REC_MAX_ITEMS; $i++ ) {
+		$row           = isset( $raw_items[ $i ] ) && is_array( $raw_items[ $i ] ) ? $raw_items[ $i ] : [];
+		$clean_items[] = philsoc_recommended_normalize_item( $row );
+	}
+
+	update_post_meta( $post_id, '_psm_rec_items', $clean_items );
+}
+
+/**
+ * Render a single recommended card HTML.
+ *
+ * @param array{page_id:int,url:string,icon:string,title:string,excerpt:string,button:string} $item Item data.
+ * @return string Card HTML, or empty string if missing required url/title.
+ */
+function philsoc_recommended_render_card( array $item ): string {
+	$target_id = $item['page_id'];
+	$url       = $item['url'];
+	$icon      = $item['icon'];
+	$title     = $item['title'];
+	$excerpt   = $item['excerpt'];
+	$button    = $item['button'];
+
+	if ( $target_id > 0 ) {
+		if ( $url === '' ) {
+			$url = (string) get_permalink( $target_id );
+		}
+		if ( $title === '' ) {
+			$title = get_the_title( $target_id );
+		}
+		if ( $excerpt === '' ) {
+			$raw_excerpt = get_post_field( 'post_excerpt', $target_id );
+			if ( $raw_excerpt !== '' ) {
+				$excerpt = $raw_excerpt;
+			} else {
+				$raw_content = get_post_field( 'post_content', $target_id );
+				$excerpt     = wp_trim_words( wp_strip_all_tags( strip_shortcodes( $raw_content ) ), 20, '…' );
+			}
+		}
+	}
+
+	if ( $url === '' || $title === '' ) {
+		return '';
+	}
+
+	if ( $icon === '' ) {
+		$icon = 'calendar';
+	}
+	if ( $button === '' ) {
+		$button = __( 'Read More', 'philsoc' );
+	}
+
+	$icon_html = shortcode_exists( 'ic' )
+		? do_shortcode( '[ic icon="' . esc_attr( $icon ) . '" class="font-i"][/ic]' )
+		: '';
+
+	ob_start();
+	?>
+	<div class="fbox mb-2 ovfh tall-me cnbl pads-2r p-rel bboffwhite bords-pill" itemprop="significantLink">
+		<?php if ( $icon_html !== '' ) : ?>
+			<div class="b-icon square-me o p-abs text-center pull-right center-g">
+				<?php echo $icon_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- output of trusted [ic] shortcode. ?>
+			</div>
+		<?php endif; ?>
+		<h3 class="inline-block-me black-me title" itemprop="name"><?php echo esc_html( $title ); ?></h3>
+		<?php if ( $excerpt !== '' ) : ?>
+			<div class="mb-1"><?php echo esc_html( $excerpt ); ?></div>
+		<?php endif; ?>
+		<a itemprop="url" href="<?php echo esc_url( $url ); ?>" class="inline-block-me bshads cwhite font-d8">
+			<span class="inline-block-me psm51blue pads-b bw pads-b bords-pill"><?php echo esc_html( $button ); ?></span>
+		</a>
+	</div>
+	<?php
+	return (string) ob_get_clean();
+}
+
+/**
+ * Render the Recommended Boxes shortcode [psm_recommended].
+ *
+ * Supports page meta / Customizer defaults (up to 3 cards) or inline single-card attributes:
+ * [psm_recommended id="123" url="" icon="calendar" title="" excerpt="" button="See Events"]
+ *
+ * @param array<string, mixed>|string $atts Shortcode attributes.
+ * @return string HTML markup.
+ */
+add_shortcode( 'psm_recommended', 'philsoc_recommended_shortcode' );
+function philsoc_recommended_shortcode( $atts = [] ): string {
+	$atts = shortcode_atts(
+		[
+			'id'      => '',
+			'url'     => '',
+			'icon'    => '',
+			'title'   => '',
+			'excerpt' => '',
+			'button'  => '',
+		],
+		is_array( $atts ) ? $atts : [],
+		'psm_recommended'
+	);
+
+	$has_inline = ( $atts['id'] !== '' || $atts['url'] !== '' );
+
+	if ( $has_inline ) {
+		$items = [
+			philsoc_recommended_normalize_item(
+				[
+					'page_id' => $atts['id'],
+					'url'     => $atts['url'],
+					'icon'    => $atts['icon'],
+					'title'   => $atts['title'],
+					'excerpt' => $atts['excerpt'],
+					'button'  => $atts['button'],
+				]
+			),
+		];
+	} else {
+		$post_id      = get_the_ID();
+		$page_enabled = $post_id && get_post_meta( $post_id, '_psm_rec_enabled', true ) === '1';
+
+		if ( $page_enabled ) {
+			$items = philsoc_recommended_get_page_items( (int) $post_id );
+		} elseif ( get_theme_mod( 'psm_rec_global_enabled', false ) ) {
+			$items = philsoc_recommended_get_global_items();
+		} else {
+			return '';
+		}
+	}
+
+	$cards = '';
+	foreach ( $items as $item ) {
+		$cards .= philsoc_recommended_render_card( $item );
+	}
+
+	return $cards;
+}
+
+/**
+ * Register Customizer defaults for up to 3 Recommended Boxes.
+ *
+ * @param WP_Customize_Manager $wp_customize Customizer instance.
+ */
+add_action( 'customize_register', 'philsoc_recommended_customize_register' );
+function philsoc_recommended_customize_register( WP_Customize_Manager $wp_customize ): void {
+	$wp_customize->add_section(
+		'philsoc_recommended_section',
+		[
+			'title'       => __( 'Recommended Boxes (Max 3)', 'philsoc' ),
+			'description' => __( 'Global defaults shown below pages unless overridden in the Page Editor. Empty slots are skipped.', 'philsoc' ),
+			'priority'    => 130,
+		]
+	);
+
+	$wp_customize->add_setting(
+		'psm_rec_global_enabled',
+		[
+			'default'           => false,
+			'type'              => 'theme_mod',
+			'sanitize_callback' => 'rest_sanitize_boolean',
+		]
+	);
+	$wp_customize->add_control(
+		'psm_rec_global_enabled',
+		[
+			'label'   => __( 'Enable globally on pages', 'philsoc' ),
+			'section' => 'philsoc_recommended_section',
+			'type'    => 'checkbox',
+		]
+	);
+
+	for ( $i = 1; $i <= PHILSOC_REC_MAX_ITEMS; $i++ ) {
+		$suffix = $i === 1 ? '' : '_' . $i;
+		$label  = sprintf( __( 'Box %d: ', 'philsoc' ), $i );
+
+		$wp_customize->add_setting(
+			'psm_rec_global_page_id' . $suffix,
+			[
+				'default'           => 0,
+				'type'              => 'theme_mod',
+				'sanitize_callback' => 'absint',
+			]
+		);
+		$wp_customize->add_control(
+			'psm_rec_global_page_id' . $suffix,
+			[
+				'label'   => $label . __( 'Select Page', 'philsoc' ),
+				'section' => 'philsoc_recommended_section',
+				'type'    => 'dropdown-pages',
+			]
+		);
+
+		$wp_customize->add_setting(
+			'psm_rec_global_url' . $suffix,
+			[
+				'default'           => '',
+				'type'              => 'theme_mod',
+				'sanitize_callback' => 'esc_url_raw',
+			]
+		);
+		$wp_customize->add_control(
+			'psm_rec_global_url' . $suffix,
+			[
+				'label'   => $label . __( 'Custom URL (optional)', 'philsoc' ),
+				'section' => 'philsoc_recommended_section',
+				'type'    => 'url',
+			]
+		);
+
+		$wp_customize->add_setting(
+			'psm_rec_global_icon' . $suffix,
+			[
+				'default'           => 'calendar',
+				'type'              => 'theme_mod',
+				'sanitize_callback' => 'sanitize_key',
+			]
+		);
+		$wp_customize->add_control(
+			'psm_rec_global_icon' . $suffix,
+			[
+				'label'       => $label . __( 'Icon', 'philsoc' ),
+				'description' => __( 'SVG icon ID from psm-core (e.g. calendar, book, link).', 'philsoc' ),
+				'section'     => 'philsoc_recommended_section',
+				'type'        => 'text',
+			]
+		);
+
+		$wp_customize->add_setting(
+			'psm_rec_global_title' . $suffix,
+			[
+				'default'           => '',
+				'type'              => 'theme_mod',
+				'sanitize_callback' => 'sanitize_text_field',
+			]
+		);
+		$wp_customize->add_control(
+			'psm_rec_global_title' . $suffix,
+			[
+				'label'   => $label . __( 'Title Override (optional)', 'philsoc' ),
+				'section' => 'philsoc_recommended_section',
+				'type'    => 'text',
+			]
+		);
+
+		$wp_customize->add_setting(
+			'psm_rec_global_excerpt' . $suffix,
+			[
+				'default'           => '',
+				'type'              => 'theme_mod',
+				'sanitize_callback' => 'sanitize_textarea_field',
+			]
+		);
+		$wp_customize->add_control(
+			'psm_rec_global_excerpt' . $suffix,
+			[
+				'label'   => $label . __( 'Excerpt Override (optional)', 'philsoc' ),
+				'section' => 'philsoc_recommended_section',
+				'type'    => 'textarea',
+			]
+		);
+
+		$wp_customize->add_setting(
+			'psm_rec_global_button' . $suffix,
+			[
+				'default'           => __( 'Read More', 'philsoc' ),
+				'type'              => 'theme_mod',
+				'sanitize_callback' => 'sanitize_text_field',
+			]
+		);
+		$wp_customize->add_control(
+			'psm_rec_global_button' . $suffix,
+			[
+				'label'   => $label . __( 'Button Label', 'philsoc' ),
+				'section' => 'philsoc_recommended_section',
+				'type'    => 'text',
+			]
+		);
+	}
+}
+
+/**
+ * Automatically append the Recommended Boxes after page content when enabled.
+ *
+ * @param string $content Page content HTML.
+ * @return string
+ */
+add_filter( 'the_content', 'philsoc_recommended_append_to_content', 20 );
+function philsoc_recommended_append_to_content( string $content ): string {
+	if ( is_admin() || ! is_page() || ! in_the_loop() || ! is_main_query() ) {
+		return $content;
+	}
+
+	if ( has_shortcode( $content, 'psm_recommended' ) ) {
+		return $content;
+	}
+
+	$boxes = philsoc_recommended_shortcode();
+	return $boxes !== '' ? $content . "\n" . $boxes : $content;
+}

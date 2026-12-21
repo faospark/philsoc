@@ -62,3 +62,13 @@ require get_template_directory() . '/inc/breadcrumb.php';
  * Local client-side search (Lunr)
  */
 require get_template_directory() . '/inc/search-index.php';
+
+/**
+ * Manual Recommended Box (meta box + [psm_recommended] shortcode)
+ */
+require get_template_directory() . '/inc/recommended-box.php';
+
+/**
+ * SVG icon shortcode ([ic]) — coexists with psm-core
+ */
+require get_template_directory() . '/inc/icon-shortcode.php';

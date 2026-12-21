@@ -112,3 +112,20 @@
 .ccalmblue  {color: #0071af}
 .cnbl       {color: var(--cnbl)  !important }
 .cneoa 		{color: #0c202f !important;}
+.bdanger    {background-color: #be123c}
+.cdanger    {color: #be123c}
+.chd        {color: var(--text-white, var(--psm51blue))}
+.c51blue    {color: var(--psm51blue)}
+.c51cyan    {color: var(--psm51cyan)}
+.c51green   {color: var(--psm51green)}
+.c51yellow  {color: var(--psm51yellow)}
+.bg-tint-yellow {background-color: rgba(229, 162, 30, 0.14)}
+.bg-tint-cyan   {background-color: rgba(1, 144, 230, 0.10)}
+.bg-tint-green  {background-color: rgba(0, 121, 60, 0.12)}
+.accent-l-blue   {box-shadow: inset 5px 0 0 var(--psm51blue)}
+.accent-l-cyan   {box-shadow: inset 4px 0 0 var(--psm51cyan)}
+.accent-l-yellow {box-shadow: inset 4px 0 0 var(--psm51yellow)}
+.accent-l-green  {box-shadow: inset 4px 0 0 var(--psm51green)}
+.accent-t-blue   {box-shadow: inset 0 4px 0 var(--psm51blue)}
+.accent-t-cyan   {box-shadow: inset 0 4px 0 var(--psm51cyan)}
+.accent-t-green  {box-shadow: inset 0 4px 0 var(--psm51green)}

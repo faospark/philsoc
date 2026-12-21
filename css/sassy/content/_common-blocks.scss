@@ -276,3 +276,50 @@ p:empty {
 		transition: none;
 	}
 }
+
+/* Vertical Stepper & Alert Badge Dot (utility-friendly, zero CSS border) */
+.psm-stepper {
+	position: relative;
+	padding-left: 1.5rem;
+	margin-left: 1rem;
+	margin-bottom: 1.875rem;
+
+	&::before {
+		content: "";
+		position: absolute;
+		left: 0;
+		top: 0;
+		bottom: 0;
+		width: 3px;
+		border-radius: 999px;
+		background: repeating-linear-gradient(
+			to bottom,
+			rgba(1, 144, 230, 0.35) 0 8px,
+			transparent 8px 14px
+		);
+	}
+}
+
+.psm-step-num {
+	position: absolute;
+	left: calc(-1.5rem - 17.5px);
+	top: 1.125rem;
+	width: 38px;
+	height: 38px;
+	box-shadow: 0 3px 8px rgba(0, 71, 122, 0.28);
+}
+
+.psm-badge-dot {
+	width: 42px;
+	height: 42px;
+
+	&.sm {
+		width: 24px;
+		height: 24px;
+	}
+}
+
+.psm-notice-list {
+	padding: 1rem 1.25rem 1rem 2.25rem;
+	list-style-type: disc;
+}
