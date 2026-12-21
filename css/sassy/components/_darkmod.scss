@@ -14,6 +14,10 @@ body.darkmode {
 	--form-placeholder: #9aa1ab;
 	--ring: rgba(138, 180, 248, 0.35);
 	--accent: #8ab4f8;
+	--scrollbar-thumb: rgba(1, 144, 230, 0.45);
+	--scrollbar-thumb-hover: rgba(1, 144, 230, 0.72);
+	--scrollbar-track: var(--bg);
+	scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
 	background: var(--bg);
 	color: var(--fg);
 
@@ -252,6 +256,61 @@ body.darkmode {
 	#search-tog input[type="search"]::placeholder,
 	#search-tog .search-field::placeholder {
 		color: #5a6b78 !important;
+	}
+
+	/* Autoptimize admin bar & loading modal dark theme */
+	.autoptimize-loading {
+		background-color: rgba(4, 20, 31, 0.85);
+	}
+
+	#wp-admin-bar-autoptimize {
+		.ab-sub-wrapper {
+			background-color: #061b29 !important;
+			box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+		}
+
+		.ab-submenu {
+			background-color: #061b29 !important;
+		}
+
+		td {
+			background-color: #061b29 !important;
+			color: var(--fg) !important;
+		}
+
+		.white {
+			color: var(--text-white);
+		}
+	}
+
+	#wp-admin-bar-autoptimize-cache-info {
+		.ab-item,
+		.ab-item:hover {
+			color: var(--fg) !important;
+		}
+	}
+
+	#wp-admin-bar-autoptimize-delete-cache .ab-item {
+		background-color: var(--card-bg) !important;
+		color: var(--text-white) !important;
+
+		&:hover {
+			background-color: #8f3d47 !important;
+			color: var(--text-white) !important;
+		}
+	}
+
+	.autoptimize-radial-bar {
+		background-color: #132e4a;
+
+		.inset {
+			background-color: #061b29;
+			box-shadow: 3px 3px 5px rgba(0, 0, 0, 0.45) !important;
+		}
+
+		.shadow {
+			box-shadow: 3px 3px 5px rgba(0, 0, 0, 0.45) inset !important;
+		}
 	}
 
 }
