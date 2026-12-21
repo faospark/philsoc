@@ -25,6 +25,20 @@ body.darkmode {
 		border: 0.5px solid rgb(68 136 183 / 38%);
 	}
 
+	.table-po {
+		color: var(--fg);
+
+		tr td:nth-child(1) {
+			background: var(--form-bg);
+			color: var(--fg);
+		}
+
+		tr:nth-child(1) {
+			background: var(--card-bg);
+			color: var(--text-white);
+		}
+	}
+
 	.share-title {
 		color: var(--text-white)
 	}
