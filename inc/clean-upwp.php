@@ -149,3 +149,27 @@ function remove_post_classes($classes, $class, $post_id): array {
 	}
 	return $classes;
 }
+
+/**
+ * Fallback removal of the 32px WordPress admin bar bump when psm-core is not active.
+ */
+if ( ! function_exists( 'Pcore_remove_admin_login_header' ) ) {
+	function philsoc_remove_admin_bar_bump(): void {
+		remove_action( 'wp_head', '_admin_bar_bump_cb' );
+	}
+	add_action( 'get_header', 'philsoc_remove_admin_bar_bump' );
+}
+
+/**
+ * Dequeue unused WordPress block editor stylesheets on the front end.
+ */
+add_action( 'wp_enqueue_scripts', 'philsoc_dequeue_block_assets', 100 );
+function philsoc_dequeue_block_assets(): void {
+	if ( is_admin() ) {
+		return;
+	}
+	wp_dequeue_style( 'wp-block-library' );
+	wp_dequeue_style( 'wp-block-library-theme' );
+	wp_dequeue_style( 'global-styles' );
+	wp_dequeue_style( 'classic-theme-styles' );
+}

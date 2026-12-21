@@ -140,10 +140,139 @@ function philsoc_recommended_add_meta_box(): void {
 function philsoc_recommended_render_meta_box( WP_Post $post ): void {
 	wp_nonce_field( 'philsoc_recommended_save', 'philsoc_recommended_nonce' );
 
-	$enabled  = get_post_meta( $post->ID, '_psm_rec_enabled', true ) === '1';
-	$items    = philsoc_recommended_get_page_items( $post->ID );
-	$icon_ids = philsoc_recommended_get_icon_ids();
+	$enabled = get_post_meta( $post->ID, '_psm_rec_enabled', true ) === '1';
+	$heading = (string) get_post_meta( $post->ID, '_psm_rec_heading', true );
+	$items   = philsoc_recommended_get_page_items( $post->ID );
+	$symbols = function_exists( 'pcore_icons_get_symbols' ) ? ( pcore_icons_get_symbols()['symbols'] ?? [] ) : [];
+	$sym_map = [];
+	foreach ( $symbols as $sym ) {
+		if ( ! empty( $sym['id'] ) ) {
+			$sym_map[ (string) $sym['id'] ] = $sym;
+		}
+	}
+	uksort( $sym_map, 'strnatcasecmp' );
 	?>
+	<style>
+		.psm-icon-picker-row {
+			display: flex;
+			align-items: center;
+			gap: 10px;
+			flex-wrap: wrap;
+		}
+		.psm-icon-picker-preview {
+			width: 34px;
+			height: 34px;
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			border-radius: 6px;
+			background: rgba(128, 128, 128, 0.14);
+			color: inherit;
+			flex-shrink: 0;
+		}
+		.psm-icon-picker-preview svg {
+			width: 20px;
+			height: 20px;
+			fill: currentColor;
+		}
+		dialog.psm-icon-dialog {
+			width: min(860px, 92vw);
+			max-height: 84vh;
+			padding: 0;
+			border: 0;
+			border-radius: 12px;
+			background: #161b26;
+			color: #e5e7eb;
+			box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+			overflow: hidden;
+		}
+		dialog.psm-icon-dialog::backdrop {
+			background: rgba(0, 0, 0, 0.65);
+		}
+		dialog.psm-icon-dialog[open] {
+			display: flex;
+			flex-direction: column;
+		}
+		.psm-icon-dialog-head {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: 12px;
+			padding: 14px 18px;
+			background: #111622;
+		}
+		.psm-icon-dialog-head h2 {
+			margin: 0;
+			font-size: 16px;
+			font-weight: 600;
+			color: #fff;
+		}
+		.psm-icon-dialog-toolbar {
+			display: flex;
+			align-items: center;
+			gap: 12px;
+			padding: 12px 18px;
+			background: #161b26;
+		}
+		.psm-icon-dialog-toolbar input[type="search"] {
+			flex: 1 1 auto;
+			max-width: 380px;
+			background: #0d111a;
+			color: #f3f4f6;
+			border: 0;
+			border-radius: 6px;
+			padding: 6px 10px;
+			box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+		}
+		.psm-icon-dialog-grid {
+			display: grid;
+			grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+			gap: 10px;
+			padding: 14px 18px 20px;
+			overflow-y: auto;
+			scrollbar-width: thin;
+		}
+		.psm-icon-tile {
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			justify-content: center;
+			gap: 8px;
+			padding: 12px 8px;
+			border: 0;
+			border-radius: 8px;
+			background: rgba(255, 255, 255, 0.05);
+			color: #e5e7eb;
+			cursor: pointer;
+			text-align: center;
+			transition: background-color 0.15s ease, transform 0.15s ease;
+		}
+		.psm-icon-tile:hover,
+		.psm-icon-tile:focus-visible {
+			background: #1e4e79;
+			color: #fff;
+			outline: none;
+		}
+		.psm-icon-tile.is-selected {
+			background: #2f88b9;
+			color: #fff;
+			box-shadow: 0 0 0 2px #90caf9;
+		}
+		.psm-icon-tile[hidden] {
+			display: none;
+		}
+		.psm-icon-tile svg {
+			width: 24px;
+			height: 24px;
+			fill: currentColor;
+		}
+		.psm-icon-tile-label {
+			font-size: 11px;
+			line-height: 1.25;
+			word-break: break-word;
+		}
+	</style>
+
 	<p>
 		<label>
 			<input type="checkbox" name="psm_rec_enabled" value="1" <?php checked( $enabled ); ?> />
@@ -153,23 +282,41 @@ function philsoc_recommended_render_meta_box( WP_Post $post ): void {
 	<p class="description">
 		<?php esc_html_e( 'Configure up to 4 recommended cards. Empty slots are skipped. Automatically appears below the page content when enabled.', 'philsoc' ); ?>
 	</p>
+	<table class="form-table" role="presentation" style="margin-top:8px;">
+		<tr>
+			<th scope="row"><label for="psm_rec_heading"><?php esc_html_e( 'Group Label (optional)', 'philsoc' ); ?></label></th>
+			<td>
+				<input type="text" class="large-text" id="psm_rec_heading" name="psm_rec_heading" value="<?php echo esc_attr( $heading ); ?>" placeholder="<?php esc_attr_e( 'e.g. Recommended Pages', 'philsoc' ); ?>" />
+			</td>
+		</tr>
+	</table>
 
-	<?php if ( ! empty( $icon_ids ) ) : ?>
-		<datalist id="psm_rec_icon_list">
-			<?php foreach ( $icon_ids as $icon_id ) : ?>
-				<option value="<?php echo esc_attr( $icon_id ); ?>"></option>
-			<?php endforeach; ?>
-		</datalist>
-	<?php endif; ?>
+	<?php
+	$last_filled_index = 0;
+	foreach ( $items as $idx => $it ) {
+		if ( $it['page_id'] > 0 || $it['url'] !== '' || $it['title'] !== '' || $it['excerpt'] !== '' ) {
+			$last_filled_index = $idx;
+		}
+	}
+	$has_hidden_slots = $last_filled_index < ( count( $items ) - 1 );
+	?>
 
+	<div id="psmRecSlots">
 	<?php foreach ( $items as $index => $item ) : ?>
 		<?php
-		$num    = $index + 1;
-		$icon   = $item['icon'] !== '' ? $item['icon'] : 'calendar';
-		$button = $item['button'] !== '' ? $item['button'] : __( 'Read More', 'philsoc' );
+		$num         = $index + 1;
+		$icon        = $item['icon'] !== '' ? $item['icon'] : 'calendar';
+		$button      = $item['button'] !== '' ? $item['button'] : __( 'Read More', 'philsoc' );
+		$current_sym = $sym_map[ $icon ] ?? null;
+		$is_hidden   = $index > $last_filled_index;
 		?>
-		<fieldset style="margin-top:16px;padding:12px 16px;background:rgba(128,128,128,0.08);border-radius:6px;">
-			<legend><strong><?php echo esc_html( sprintf( __( 'Recommendation #%d', 'philsoc' ), $num ) ); ?></strong></legend>
+		<fieldset class="psm-rec-slot" style="margin-top:16px;padding:12px 16px;background:rgba(128,128,128,0.08);border-radius:6px;"<?php echo $is_hidden ? ' hidden' : ''; ?>>
+			<legend style="display:flex;align-items:center;gap:10px;">
+				<strong><?php echo esc_html( sprintf( __( 'Recommendation #%d', 'philsoc' ), $num ) ); ?></strong>
+				<button type="button" class="button-link button-link-delete psm-rec-remove" data-slot-index="<?php echo esc_attr( (string) $index ); ?>">
+					<?php esc_html_e( 'Remove', 'philsoc' ); ?>
+				</button>
+			</legend>
 			<table class="form-table" role="presentation" style="margin-top:0;">
 				<tr>
 					<th scope="row"><label for="<?php echo esc_attr( 'psm_rec_page_id_' . $num ); ?>"><?php esc_html_e( 'Select Page', 'philsoc' ); ?></label></th>
@@ -196,7 +343,19 @@ function philsoc_recommended_render_meta_box( WP_Post $post ): void {
 				<tr>
 					<th scope="row"><label for="<?php echo esc_attr( 'psm_rec_icon_' . $num ); ?>"><?php esc_html_e( 'Icon', 'philsoc' ); ?></label></th>
 					<td>
-						<input type="text" class="regular-text" id="<?php echo esc_attr( 'psm_rec_icon_' . $num ); ?>" name="psm_rec_items[<?php echo esc_attr( (string) $index ); ?>][icon]" list="psm_rec_icon_list" value="<?php echo esc_attr( $icon ); ?>" placeholder="calendar" />
+						<div class="psm-icon-picker-row">
+							<span class="psm-icon-picker-preview" data-preview-for="<?php echo esc_attr( 'psm_rec_icon_' . $num ); ?>" aria-hidden="true">
+								<?php if ( $current_sym ) : ?>
+									<svg viewBox="<?php echo esc_attr( $current_sym['viewBox'] ); ?>"><?php echo $current_sym['inner']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></svg>
+								<?php endif; ?>
+							</span>
+							<input type="text" class="regular-text" id="<?php echo esc_attr( 'psm_rec_icon_' . $num ); ?>" name="psm_rec_items[<?php echo esc_attr( (string) $index ); ?>][icon]" value="<?php echo esc_attr( $icon ); ?>" placeholder="calendar" />
+							<?php if ( ! empty( $sym_map ) ) : ?>
+								<button type="button" class="button psm-icon-picker-open" data-target="<?php echo esc_attr( 'psm_rec_icon_' . $num ); ?>">
+									<?php esc_html_e( 'Choose Icon…', 'philsoc' ); ?>
+								</button>
+							<?php endif; ?>
+						</div>
 					</td>
 				</tr>
 				<tr>
@@ -220,6 +379,187 @@ function philsoc_recommended_render_meta_box( WP_Post $post ): void {
 			</table>
 		</fieldset>
 	<?php endforeach; ?>
+	</div>
+
+	<p style="margin-top:12px;">
+		<button type="button" class="button" id="psmRecAddSlot"<?php echo ! $has_hidden_slots ? ' hidden' : ''; ?>>
+			<?php esc_html_e( '+ Add Recommendation', 'philsoc' ); ?>
+		</button>
+	</p>
+	<script>
+		(function () {
+			var addBtn = document.getElementById('psmRecAddSlot');
+			var container = document.getElementById('psmRecSlots');
+			if (!addBtn || !container) {
+				return;
+			}
+			function syncAddBtn() {
+				addBtn.hidden = !container.querySelector('.psm-rec-slot[hidden]');
+			}
+			addBtn.addEventListener('click', function () {
+				var nextHidden = container.querySelector('.psm-rec-slot[hidden]');
+				if (nextHidden) {
+					nextHidden.hidden = false;
+				}
+				syncAddBtn();
+			});
+			container.addEventListener('click', function (e) {
+				var btn = e.target.closest('.psm-rec-remove');
+				if (!btn) {
+					return;
+				}
+				var slot = btn.closest('.psm-rec-slot');
+				if (!slot) {
+					return;
+				}
+				var select = slot.querySelector('select');
+				if (select) { select.value = '0'; }
+				slot.querySelectorAll('input[type="url"], input[type="text"], textarea').forEach(function (el) {
+					if (el.name && el.name.indexOf('[button]') !== -1) {
+						el.value = 'Read More';
+					} else if (el.name && el.name.indexOf('[icon]') !== -1) {
+						el.value = 'calendar';
+					} else {
+						el.value = '';
+					}
+				});
+				if (parseInt(btn.getAttribute('data-slot-index'), 10) > 0) {
+					slot.hidden = true;
+				}
+				syncAddBtn();
+			});
+		})();
+	</script>
+
+	<?php if ( ! empty( $sym_map ) ) : ?>
+		<dialog id="psmRecIconDialog" class="psm-icon-dialog" aria-labelledby="psmRecIconDialogTitle">
+			<div class="psm-icon-dialog-head">
+				<h2 id="psmRecIconDialogTitle"><?php esc_html_e( 'Select an Icon', 'philsoc' ); ?></h2>
+				<button type="button" class="button psm-icon-dialog-close" aria-label="<?php esc_attr_e( 'Close icon picker', 'philsoc' ); ?>">&times;</button>
+			</div>
+			<div class="psm-icon-dialog-toolbar">
+				<input type="search" id="psmRecIconSearch" placeholder="<?php esc_attr_e( 'Search icons…', 'philsoc' ); ?>" autocomplete="off" />
+				<span id="psmRecIconCount" aria-live="polite"><?php echo esc_html( sprintf( __( '%d icons', 'philsoc' ), count( $sym_map ) ) ); ?></span>
+			</div>
+			<div class="psm-icon-dialog-grid" id="psmRecIconGrid">
+				<?php foreach ( $sym_map as $sym_id => $sym ) : ?>
+					<button type="button" class="psm-icon-tile" data-icon-id="<?php echo esc_attr( $sym_id ); ?>">
+						<svg viewBox="<?php echo esc_attr( $sym['viewBox'] ); ?>" aria-hidden="true"><?php echo $sym['inner']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></svg>
+						<span class="psm-icon-tile-label"><?php echo esc_html( $sym_id ); ?></span>
+					</button>
+				<?php endforeach; ?>
+			</div>
+		</dialog>
+		<script>
+			(function () {
+				var dialog = document.getElementById('psmRecIconDialog');
+				if (!dialog || typeof dialog.showModal !== 'function') {
+					return;
+				}
+				var searchInput = document.getElementById('psmRecIconSearch');
+				var countEl = document.getElementById('psmRecIconCount');
+				var grid = document.getElementById('psmRecIconGrid');
+				var tiles = Array.prototype.slice.call(grid.querySelectorAll('.psm-icon-tile'));
+				var closeBtn = dialog.querySelector('.psm-icon-dialog-close');
+				var activeInput = null;
+				var activeTrigger = null;
+
+				function updateCount(n) {
+					countEl.textContent = n + (n === 1 ? ' icon' : ' icons');
+				}
+
+				function markSelected(currentId) {
+					tiles.forEach(function (tile) {
+						tile.classList.toggle('is-selected', tile.getAttribute('data-icon-id') === currentId);
+					});
+				}
+
+				document.querySelectorAll('.psm-icon-picker-open').forEach(function (btn) {
+					btn.addEventListener('click', function () {
+						var targetId = btn.getAttribute('data-target');
+						activeInput = document.getElementById(targetId);
+						activeTrigger = btn;
+						if (!activeInput) {
+							return;
+						}
+						searchInput.value = '';
+						tiles.forEach(function (tile) { tile.hidden = false; });
+						updateCount(tiles.length);
+						markSelected(activeInput.value.trim());
+						dialog.showModal();
+						searchInput.focus();
+					});
+				});
+
+				searchInput.addEventListener('input', function () {
+					var q = searchInput.value.trim().toLowerCase();
+					var visible = 0;
+					tiles.forEach(function (tile) {
+						var match = !q || tile.getAttribute('data-icon-id').toLowerCase().indexOf(q) !== -1;
+						tile.hidden = !match;
+						if (match) { visible++; }
+					});
+					updateCount(visible);
+				});
+
+				grid.addEventListener('click', function (e) {
+					var tile = e.target.closest('.psm-icon-tile');
+					if (!tile) {
+						return;
+					}
+					var id = tile.getAttribute('data-icon-id');
+					if (dialog.dataset.mode === 'editor') {
+						if (typeof window.send_to_editor === 'function') {
+							window.send_to_editor('[ic icon="' + id + '" class="font-i"][/ic]');
+						}
+						dialog.dataset.mode = '';
+						dialog.close();
+						if (activeTrigger) {
+							activeTrigger.focus();
+						}
+						return;
+					}
+					if (!activeInput) {
+						return;
+					}
+					activeInput.value = id;
+					var preview = document.querySelector('[data-preview-for="' + activeInput.id + '"]');
+					var svg = tile.querySelector('svg');
+					if (preview && svg) {
+						preview.innerHTML = svg.outerHTML;
+					}
+					dialog.close();
+					if (activeTrigger) {
+						activeTrigger.focus();
+					}
+				});
+
+				var editorInsertBtn = document.getElementById('psmInsertIconBtn');
+				if (editorInsertBtn) {
+					editorInsertBtn.addEventListener('click', function () {
+						activeInput = null;
+						activeTrigger = editorInsertBtn;
+						dialog.dataset.mode = 'editor';
+						searchInput.value = '';
+						tiles.forEach(function (tile) { tile.hidden = false; });
+						updateCount(tiles.length);
+						dialog.showModal();
+						searchInput.focus();
+					});
+				}
+
+				closeBtn.addEventListener('click', function () {
+					dialog.close();
+				});
+
+				dialog.addEventListener('click', function (e) {
+					if (e.target === dialog) {
+						dialog.close();
+					}
+				});
+			})();
+		</script>
+	<?php endif; ?>
 	<?php
 }
 
@@ -244,7 +584,9 @@ function philsoc_recommended_save_meta_box( int $post_id ): void {
 	}
 
 	$enabled = ! empty( $_POST['psm_rec_enabled'] ) ? '1' : '0';
+	$heading = isset( $_POST['psm_rec_heading'] ) ? sanitize_text_field( wp_unslash( $_POST['psm_rec_heading'] ) ) : '';
 	update_post_meta( $post_id, '_psm_rec_enabled', $enabled );
+	update_post_meta( $post_id, '_psm_rec_heading', $heading );
 
 	$raw_items = isset( $_POST['psm_rec_items'] ) && is_array( $_POST['psm_rec_items'] )
 		? wp_unslash( $_POST['psm_rec_items'] )
@@ -351,6 +693,7 @@ function philsoc_recommended_shortcode( $atts = [] ): string {
 	);
 
 	$has_inline = ( $atts['id'] !== '' || $atts['url'] !== '' );
+	$heading    = '';
 
 	if ( $has_inline ) {
 		$items = [
@@ -370,9 +713,11 @@ function philsoc_recommended_shortcode( $atts = [] ): string {
 		$page_enabled = $post_id && get_post_meta( $post_id, '_psm_rec_enabled', true ) === '1';
 
 		if ( $page_enabled ) {
-			$items = philsoc_recommended_get_page_items( (int) $post_id );
+			$heading = (string) get_post_meta( (int) $post_id, '_psm_rec_heading', true );
+			$items   = philsoc_recommended_get_page_items( (int) $post_id );
 		} elseif ( get_theme_mod( 'psm_rec_global_enabled', false ) ) {
-			$items = philsoc_recommended_get_global_items();
+			$heading = (string) get_theme_mod( 'psm_rec_global_heading', '' );
+			$items   = philsoc_recommended_get_global_items();
 		} else {
 			return '';
 		}
@@ -400,7 +745,11 @@ function philsoc_recommended_shortcode( $atts = [] ): string {
 		$column_class = ' g-4-columns';
 	}
 
-	return '<div class="d-grid grid-12' . esc_attr( $column_class ) . ' gap-2 mb-2">' . implode( '', $cards ) . '</div>';
+	$heading_html = $heading !== ''
+		? '<h2 class="mb-2">' . esc_html( $heading ) . '</h2>'
+		: '';
+
+	return '<section class="psm-recommended-section" style="margin-top:2.5rem;">' . $heading_html . '<div class="d-grid grid-12' . esc_attr( $column_class ) . ' gap-2 mb-2">' . implode( '', $cards ) . '</div></section>';
 }
 
 /**
@@ -414,7 +763,7 @@ function philsoc_recommended_customize_register( WP_Customize_Manager $wp_custom
 		'philsoc_recommended_section',
 		[
 			'title'       => __( 'Recommended Boxes (Max 4)', 'philsoc' ),
-			'description' => __( 'Global defaults shown below pages unless overridden in the Page Editor. Empty slots are skipped.', 'philsoc' ),
+			'description' => __( 'Global fallback defaults shown below pages that do not have per-page recommendations enabled. Empty slots are skipped. To set custom cards for a specific page (with the visual SVG icon picker), use the "Recommended Boxes (Max 4)" meta box in the Page Editor — per-page settings are saved separately and override these defaults.', 'philsoc' ),
 			'priority'    => 130,
 		]
 	);
@@ -433,6 +782,24 @@ function philsoc_recommended_customize_register( WP_Customize_Manager $wp_custom
 			'label'   => __( 'Enable globally on pages', 'philsoc' ),
 			'section' => 'philsoc_recommended_section',
 			'type'    => 'checkbox',
+		]
+	);
+
+	$wp_customize->add_setting(
+		'psm_rec_global_heading',
+		[
+			'default'           => '',
+			'type'              => 'theme_mod',
+			'sanitize_callback' => 'sanitize_text_field',
+		]
+	);
+	$wp_customize->add_control(
+		'psm_rec_global_heading',
+		[
+			'label'       => __( 'Group Label (optional)', 'philsoc' ),
+			'description' => __( 'Shown above the recommended cards.', 'philsoc' ),
+			'section'     => 'philsoc_recommended_section',
+			'type'        => 'text',
 		]
 	);
 
@@ -557,10 +924,155 @@ function philsoc_recommended_append_to_content( string $content ): string {
 		return $content;
 	}
 
-	if ( has_shortcode( $content, 'psm_recommended' ) ) {
+	if ( has_shortcode( $content, 'psm_recommended' ) || ( function_exists( 'has_block' ) && has_block( 'philsoc/recommended-boxes', $content ) ) ) {
 		return $content;
 	}
 
 	$boxes = philsoc_recommended_shortcode();
 	return $boxes !== '' ? $content . "\n" . $boxes : $content;
+}
+
+/**
+ * Register the Recommended Boxes block entry for the Block Editor (zero-build dynamic block).
+ */
+add_action( 'init', 'philsoc_recommended_register_block' );
+function philsoc_recommended_register_block(): void {
+	if ( ! function_exists( 'register_block_type' ) ) {
+		return;
+	}
+
+	register_block_type(
+		'philsoc/recommended-boxes',
+		[
+			'api_version'     => 2,
+			'title'           => __( 'Recommended Boxes', 'philsoc' ),
+			'description'     => __( 'Displays the Recommended Boxes configured for this page (or global defaults).', 'philsoc' ),
+			'category'        => 'widgets',
+			'icon'            => 'grid-view',
+			'render_callback' => 'philsoc_recommended_shortcode',
+		]
+	);
+}
+
+/**
+ * Register the lightweight editor-side definition for philsoc/recommended-boxes.
+ */
+add_action( 'enqueue_block_editor_assets', 'philsoc_recommended_enqueue_block_editor' );
+function philsoc_recommended_enqueue_block_editor(): void {
+	$js = <<<'JS'
+( function ( blocks, element, blockEditor ) {
+	if ( ! blocks || ! element || ! blockEditor ) {
+		return;
+	}
+	blocks.registerBlockType( 'philsoc/recommended-boxes', {
+		apiVersion: 2,
+		title: 'Recommended Boxes',
+		description: 'Displays the Recommended Boxes configured for this page (or global defaults).',
+		category: 'widgets',
+		icon: 'grid-view',
+		supports: { html: false, multiple: false },
+		edit: function () {
+			var blockProps = blockEditor.useBlockProps( {
+				style: {
+					padding: '12px 16px',
+					background: 'rgba(128,128,128,0.1)',
+					borderRadius: '6px'
+				}
+			} );
+			return element.createElement(
+				'div',
+				blockProps,
+				element.createElement( 'strong', null, 'Recommended Boxes' ),
+				element.createElement(
+					'p',
+					{ style: { margin: '4px 0 0', opacity: 0.8 } },
+					'Outputs the cards configured in the "Recommended Boxes (Max 4)" meta box below (or Customizer defaults).'
+				)
+			);
+		},
+		save: function () {
+			return null;
+		}
+	} );
+} )( window.wp.blocks, window.wp.element, window.wp.blockEditor );
+JS;
+
+	wp_register_script(
+		'philsoc-recommended-block',
+		'',
+		[ 'wp-blocks', 'wp-element', 'wp-block-editor' ],
+		null,
+		true
+	);
+	wp_enqueue_script( 'philsoc-recommended-block' );
+	wp_add_inline_script( 'philsoc-recommended-block', $js );
+}
+
+/**
+ * Add an "Insert Icon" button beside Add Media in the Classic Editor on pages.
+ */
+add_action( 'media_buttons', 'philsoc_recommended_media_button', 15 );
+function philsoc_recommended_media_button(): void {
+	$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+	if ( ! $screen || $screen->post_type !== 'page' ) {
+		return;
+	}
+	if ( ! function_exists( 'pcore_icons_get_symbols' ) ) {
+		return;
+	}
+	echo '<button type="button" id="psmInsertIconBtn" class="button" style="display:inline-flex;align-items:center;gap:5px;vertical-align:top;margin-left:6px;"><span class="dashicons dashicons-star-filled" style="font-size:16px;width:16px;height:16px;line-height:1;"></span>' . esc_html__( 'Insert Icon', 'philsoc' ) . '</button>';
+}
+
+/**
+ * Add "Template" and "Recommended" status columns to the Pages list table.
+ *
+ * @param array<string, string> $columns Existing columns.
+ * @return array<string, string>
+ */
+add_filter( 'manage_pages_columns', 'philsoc_pages_add_admin_columns' );
+function philsoc_pages_add_admin_columns( array $columns ): array {
+	$columns['psm_template']    = __( 'Template', 'philsoc' );
+	$columns['psm_recommended'] = __( 'Recommended', 'philsoc' );
+	return $columns;
+}
+
+/**
+ * Render custom column content in the Pages list table.
+ *
+ * @param string $column  Column key.
+ * @param int    $post_id Page ID.
+ */
+add_action( 'manage_pages_custom_column', 'philsoc_pages_render_admin_columns', 10, 2 );
+function philsoc_pages_render_admin_columns( string $column, int $post_id ): void {
+	if ( $column === 'psm_template' ) {
+		$slug = get_page_template_slug( $post_id );
+		if ( ! $slug ) {
+			echo '<span style="opacity:0.55;">' . esc_html__( 'Default', 'philsoc' ) . '</span>';
+			return;
+		}
+		$templates = wp_get_theme()->get_page_templates();
+		$label     = $templates[ $slug ] ?? basename( $slug );
+		echo esc_html( $label );
+		return;
+	}
+
+	if ( $column === 'psm_recommended' ) {
+		$enabled = get_post_meta( $post_id, '_psm_rec_enabled', true ) === '1';
+		if ( ! $enabled ) {
+			echo '<span style="opacity:0.45;">—</span>';
+			return;
+		}
+		$items = philsoc_recommended_get_page_items( $post_id );
+		$count = 0;
+		foreach ( $items as $item ) {
+			if ( $item['page_id'] > 0 || ( $item['url'] !== '' && $item['title'] !== '' ) ) {
+				$count++;
+			}
+		}
+		if ( $count > 0 ) {
+			echo '<strong>' . esc_html( sprintf( _n( '%d card', '%d cards', $count, 'philsoc' ), $count ) ) . '</strong>';
+		} else {
+			echo '<span style="opacity:0.6;">' . esc_html__( 'Enabled (empty)', 'philsoc' ) . '</span>';
+		}
+	}
 }
