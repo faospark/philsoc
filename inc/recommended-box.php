@@ -1,6 +1,6 @@
 <?php
 /**
- * Manual Recommended Boxes (up to 3 items via Page Editor meta box, Customizer defaults, and [psm_recommended] shortcode).
+ * Manual Recommended Boxes (up to 4 items via Page Editor meta box, Customizer defaults, and [psm_recommended] shortcode).
  *
  * Reuses pcore_icons_get_symbols() and the [ic] shortcode from psm-core.
  *
@@ -11,7 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-const PHILSOC_REC_MAX_ITEMS = 3;
+const PHILSOC_REC_MAX_ITEMS = 4;
 
 /**
  * Retrieve available SVG icon IDs from psm-core (or empty array if inactive).
@@ -55,7 +55,7 @@ function philsoc_recommended_normalize_item( array $item ): array {
 }
 
 /**
- * Get the saved per-page recommended items (up to 3), falling back to legacy single-item meta.
+ * Get the saved per-page recommended items (up to 4), falling back to legacy single-item meta.
  *
  * @param int $post_id Page post ID.
  * @return array<int, array{page_id:int,url:string,icon:string,title:string,excerpt:string,button:string}>
@@ -91,7 +91,7 @@ function philsoc_recommended_get_page_items( int $post_id ): array {
 }
 
 /**
- * Get the Customizer global recommended items (up to 3).
+ * Get the Customizer global recommended items (up to 4).
  *
  * Slot 1 keeps the original theme_mod keys for backwards compatibility.
  *
@@ -124,7 +124,7 @@ add_action( 'add_meta_boxes', 'philsoc_recommended_add_meta_box' );
 function philsoc_recommended_add_meta_box(): void {
 	add_meta_box(
 		'philsoc_recommended_box',
-		__( 'Recommended Boxes (Max 3)', 'philsoc' ),
+		__( 'Recommended Boxes (Max 4)', 'philsoc' ),
 		'philsoc_recommended_render_meta_box',
 		'page',
 		'normal',
@@ -151,7 +151,7 @@ function philsoc_recommended_render_meta_box( WP_Post $post ): void {
 		</label>
 	</p>
 	<p class="description">
-		<?php esc_html_e( 'Configure up to 3 recommended cards. Empty slots are skipped. Automatically appears below the page content when enabled.', 'philsoc' ); ?>
+		<?php esc_html_e( 'Configure up to 4 recommended cards. Empty slots are skipped. Automatically appears below the page content when enabled.', 'philsoc' ); ?>
 	</p>
 
 	<?php if ( ! empty( $icon_ids ) ) : ?>
@@ -168,7 +168,7 @@ function philsoc_recommended_render_meta_box( WP_Post $post ): void {
 		$icon   = $item['icon'] !== '' ? $item['icon'] : 'calendar';
 		$button = $item['button'] !== '' ? $item['button'] : __( 'Read More', 'philsoc' );
 		?>
-		<fieldset style="margin-top:16px;padding:12px 16px;background:#f6f7f7;">
+		<fieldset style="margin-top:16px;padding:12px 16px;background:rgba(128,128,128,0.08);border-radius:6px;">
 			<legend><strong><?php echo esc_html( sprintf( __( 'Recommendation #%d', 'philsoc' ), $num ) ); ?></strong></legend>
 			<table class="form-table" role="presentation" style="margin-top:0;">
 				<tr>
@@ -308,7 +308,7 @@ function philsoc_recommended_render_card( array $item ): string {
 
 	ob_start();
 	?>
-	<div class="fbox mb-2 ovfh tall-me cnbl pads-2r p-rel bboffwhite bords-pill" itemprop="significantLink">
+	<div class="fbox ovfh tall-me cnbl pads-2r p-rel bboffwhite bords-pill" itemprop="significantLink">
 		<?php if ( $icon_html !== '' ) : ?>
 			<div class="b-icon square-me o p-abs text-center pull-right center-g">
 				<?php echo $icon_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- output of trusted [ic] shortcode. ?>
@@ -329,7 +329,7 @@ function philsoc_recommended_render_card( array $item ): string {
 /**
  * Render the Recommended Boxes shortcode [psm_recommended].
  *
- * Supports page meta / Customizer defaults (up to 3 cards) or inline single-card attributes:
+ * Supports page meta / Customizer defaults (up to 4 cards) or inline single-card attributes:
  * [psm_recommended id="123" url="" icon="calendar" title="" excerpt="" button="See Events"]
  *
  * @param array<string, mixed>|string $atts Shortcode attributes.
@@ -378,16 +378,33 @@ function philsoc_recommended_shortcode( $atts = [] ): string {
 		}
 	}
 
-	$cards = '';
+	$cards = [];
 	foreach ( $items as $item ) {
-		$cards .= philsoc_recommended_render_card( $item );
+		$card = philsoc_recommended_render_card( $item );
+		if ( $card !== '' ) {
+			$cards[] = $card;
+		}
 	}
 
-	return $cards;
+	if ( empty( $cards ) ) {
+		return '';
+	}
+
+	$count        = count( $cards );
+	$column_class = '';
+	if ( $count === 2 ) {
+		$column_class = ' g-half-columns';
+	} elseif ( $count === 3 ) {
+		$column_class = ' g-3-columns';
+	} elseif ( $count >= 4 ) {
+		$column_class = ' g-4-columns';
+	}
+
+	return '<div class="d-grid grid-12' . esc_attr( $column_class ) . ' gap-2 mb-2">' . implode( '', $cards ) . '</div>';
 }
 
 /**
- * Register Customizer defaults for up to 3 Recommended Boxes.
+ * Register Customizer defaults for up to 4 Recommended Boxes.
  *
  * @param WP_Customize_Manager $wp_customize Customizer instance.
  */
@@ -396,7 +413,7 @@ function philsoc_recommended_customize_register( WP_Customize_Manager $wp_custom
 	$wp_customize->add_section(
 		'philsoc_recommended_section',
 		[
-			'title'       => __( 'Recommended Boxes (Max 3)', 'philsoc' ),
+			'title'       => __( 'Recommended Boxes (Max 4)', 'philsoc' ),
 			'description' => __( 'Global defaults shown below pages unless overridden in the Page Editor. Empty slots are skipped.', 'philsoc' ),
 			'priority'    => 130,
 		]
