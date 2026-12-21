@@ -169,6 +169,10 @@ function philsoc_scripts() {
 	//}
 	if (! is_admin()) {
 		wp_dequeue_script('jquery-migrate');
+		if (! is_user_logged_in()) {
+			wp_dequeue_script('jquery');
+			wp_deregister_script('jquery');
+		}
 		//wp_enqueue_script( 'admin-bar', [ 'jquery-migrate' ], true );
 
 	}

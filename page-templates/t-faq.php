@@ -19,11 +19,12 @@ get_header(); ?>
 		</header><!-- .entry-header -->
 
 		<section id="primary" <?php post_class( 'tar-entry tar-limits font-d9' ); ?>>
-			<div class="row flex-me">
+			<div class="row flex-me mb-3">
 				<?php get_template_part( 'template-parts/element', 'breadcrumb' ); ?>
 				<?php get_template_part( 'template-parts/element', 'content-control' ); ?>
 			</div>
 
+			<div class="max-980 center-me">
 			<div class="mb-3">
 				<label for="psm-faq-filter" class="screen-reader-text"><?php esc_html_e( 'Search frequently asked questions', 'philsoc' ); ?></label>
 				<input type="search" id="psm-faq-filter" class="full-me pads-1r" placeholder="<?php esc_attr_e( 'Search questions…', 'philsoc' ); ?>" autocomplete="off" />
@@ -31,8 +32,13 @@ get_header(); ?>
 			</div>
 
 			<div class="entry-content tar-post-zoom" itemprop="text" role="article" tabindex="0" aria-label="<?php esc_attr_e( 'Main page content', 'philsoc' ); ?>">
-				<?php the_content(); ?>
+				<?php
+				// Temporarily hidden while previewing static FAQ partial.
+				// the_content();
+				get_template_part( 'template-parts/element', 'faq' );
+				?>
 			</div><!-- .entry-content -->
+			</div>
 
 			<footer class="entry-footer clear" role="contentinfo" aria-label="<?php esc_attr_e( 'Page footer information', 'philsoc' ); ?>"></footer><!-- .entry-footer -->
 		</section><!-- #primary -->
@@ -57,8 +63,14 @@ get_header(); ?>
 			for (var i = 0; i < items.length; i++) {
 				var text = (items[i].textContent || '').toLowerCase();
 				var match = !q || text.indexOf(q) !== -1;
-				items[i].hidden = !match;
+				items[i].style.display = match ? '' : 'none';
 				if (match) visible++;
+			}
+
+			var groups = Array.prototype.slice.call(document.querySelectorAll('.psm-faq > section, .psm-faq > div'));
+			for (var g = 0; g < groups.length; g++) {
+				var anyVisible = groups[g].querySelector('details:not([style*="display: none"])');
+				groups[g].style.display = anyVisible ? '' : 'none';
 			}
 
 			if (empty) {
