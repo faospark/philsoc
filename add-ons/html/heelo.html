@@ -3,72 +3,233 @@
 
 <head>
 	<meta charset="UTF-8">
-	<title>Title</title>
-	<link rel="stylesheet" href="../../tar-ps-blankcanvas.css">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Frequently Asked Questions — PSM</title>
+	<link rel="stylesheet" href="../../css/tar-ps.css">
 </head>
 
 <body>
-	<main id="primary" class="site-main flex-me full-me" >
-		<div class="tar-limits flex-me">
-			<article id="post-2397" class="tar-entry font-d9 content-area" itemprop="mainEntity" itemscope="" itemtype="https://schema.org/WebPage" itemid="post-2397">
-				<div class="row flex-me">
-					<div class="tar-top-content p-rel col-sm-12 col-md-4 col-lg-4 flex-item-right text-right">
-						<div id="font-control" class="font-control inline-me"> <button onclick="increaseFontSize()" id="incfont" class="fc-toggle incfont inline-block-me cwhite bporange mars-o bw text-right waves-effect" title="Increase Text Size" rel="nofollow">A +</button><button onclick="decreaseFontSize()" id="decfont" class="fc-toggle decfont inline-block-me cwhite bporange mars-o bw text-left waves-effect" title="Decrease Text Size" rel="nofollow">A -</button></div> <button id="translate-control" title="translate This" class="tar-icon bw cshads translate-anchor tar-translate-inline pads-5 ctrol-marg o text-center inline-block-me btranslate cwhite waves-effect"> <span id="gtranslate" tabindex="0"><svg class="icon icon-g_translate font-1_2 ">
-									<use xlink:href="#icon-g_translate"></use>
-								</svg></span> <span class="screen-reader-text">Translate Block</span> </button> <button id="share-control" title="Share this" class="tar-icon bw share-anchor cshads tar-share-inline pads-5 ctrol-marg o text-center inline-block-me bcyan cwhite waves-effect"> <span id="gshare" class="" tabindex="0"><svg class="icon icon-share font-1_2 ">
-									<use xlink:href="#icon-share"></use>
-								</svg></span> <span class="screen-reader-text">Share Block</span> </button>
-						<div class="tar-options tar-translate btranslate animated slideInUp fadeIn">
-							<div id="dis-translate" onclick="dismissTranslate()" class="cwhite p-abs fw bcondteal text-center" style="right: 0; top:0; width: 1.2rem;cursor:pointer">x</div>
-							<div class="tar-translate-container p-rel ">
-								<div id="google_translate_element">
-									<div class="block-me bwhite cteal pads-r" onclick="loadGoogleTranslate(); this.remove()"> Translate Content</div>
-								</div>
-							</div>
+	<!-- Inline chevron icon sprite for standalone preview -->
+	<svg xmlns="http://www.w3.org/2000/svg" style="display:none;">
+		<symbol id="icon-chevron-down" viewBox="0 0 32 32">
+			<path d="M22.12 11.453l-6.12 6.107-6.12-6.107-1.88 1.88 8 8 8-8z"></path>
+		</symbol>
+	</svg>
+
+	<main id="main" class="site-main content-area full-me full-width" role="main" aria-labelledby="page-title" itemscope itemtype="https://schema.org/FAQPage">
+		<header class="full-me bc-newheader ccondteal p-rel">
+			<div class="entry-header tar-limits padding">
+				<h1 id="page-title" class="entry-title tar-page-title" itemprop="name headline">Frequently Asked Questions</h1>
+			</div>
+		</header>
+
+		<section id="primary" class="tar-entry tar-limits font-d9">
+			<div class="mb-3">
+				<label for="psm-faq-filter" class="screen-reader-text">Search frequently asked questions</label>
+				<input type="search" id="psm-faq-filter" class="full-me pads-1r" placeholder="Search questions…" autocomplete="off" />
+				<p id="psm-faq-empty" class="pads-1r" hidden aria-live="polite">No matching questions found.</p>
+			</div>
+
+			<div class="entry-content tar-post-zoom" itemprop="text">
+				<div class="psm-faq">
+					<details class="balice cshads mb-3" name="psm-faq">
+						<summary class="bblue cwhite pads-1r flex-me justify-content-between">
+							<span>1. How do I become a member of PSM?</span>
+							<svg class="icon font-1_2" aria-hidden="true"><use xlink:href="#icon-chevron-down"></use></svg>
+						</summary>
+						<div class="pads-1r">
+							<p>TBD</p>
 						</div>
-						<div class="tar-options tar-share-showcase bcyan animated slideInUp fadeIn">
-							<div id="dis-share" onclick="dismissSocial()" class="cwhite p-abs fw bblue text-center" style="right: 0; top:0; width: 1.2rem;cursor: pointer">x</div>
-							<div class="tar-translate-container p-rel share-neo bwhite flex-me justify-content-between"> <a href="https://www.facebook.com/sharer/sharer.php?u=&amp;t=" title="Share on Facebook" target="_blank" onclick="window.open('https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(document.URL) + '&amp;t=' + encodeURIComponent(document.URL)); return false;" class="sh-block block-me cwhite sh-block-fb" rel="noopener noreferrer nofollow"> <svg class="icon icon-brand-facebook font-1_5 ">
-										<use xlink:href="#icon-brand-facebook"></use>
-									</svg> </a> <a href="https://www.linkedin.com/sharing/share-offsite/?url=" title="Share on LinkedIn" target="_blank" onclick="window.open('https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(document.URL)); return false;" class="sh-block block-me cwhite sh-block-linkedin bdeepblue" rel="noopener noreferrer nofollow"> <svg class="icon icon-brand-linkedin font-1_5 ">
-										<use xlink:href="#icon-brand-linkedin"></use>
-									</svg> </a> <a href="https://www.threads.net/intent/post" title="Share on Threads" target="_blank" onclick="window.open('https://www.threads.net/intent/post?url=' + encodeURIComponent(document.URL) + '&amp;text=' + encodeURIComponent(document.title)); return false;" class="sh-block block-me cwhite sh-block-threads bblue" rel="noopener noreferrer nofollow"> <svg class="icon icon-brand-threads font-1_5 ">
-										<use xlink:href="#icon-brand-threads"></use>
-									</svg> </a> <a href="mailto:?subject=&amp;body=:%20" target="_blank" title="Send email" onclick="window.open('mailto:?subject=' + encodeURIComponent(document.title) + '&amp;body=' +  encodeURIComponent(document.URL)); return false;" class="sh-block block-me cwhite sh-block-ml" rel="noopener"> <svg class="icon icon-email font-1_5 ">
-										<use xlink:href="#icon-email"></use>
-									</svg> </a></div>
+					</details>
+
+					<details class="balice cshads mb-3" name="psm-faq">
+						<summary class="bblue cwhite pads-1r flex-me justify-content-between">
+							<span>2. How much is the membership application fee for PSM?</span>
+							<svg class="icon font-1_2" aria-hidden="true"><use xlink:href="#icon-chevron-down"></use></svg>
+						</summary>
+						<div class="pads-1r">
+							<p>TBD</p>
 						</div>
-					</div>
+					</details>
+
+					<details class="balice cshads mb-3" name="psm-faq">
+						<summary class="bblue cwhite pads-1r flex-me justify-content-between">
+							<span>3. What events does PSM host?</span>
+							<svg class="icon font-1_2" aria-hidden="true"><use xlink:href="#icon-chevron-down"></use></svg>
+						</summary>
+						<div class="pads-1r">
+							<p>TBD</p>
+						</div>
+					</details>
+
+					<details class="balice cshads mb-3" name="psm-faq">
+						<summary class="bblue cwhite pads-1r flex-me justify-content-between">
+							<span>4. What is the cost of the National Convention?</span>
+							<svg class="icon font-1_2" aria-hidden="true"><use xlink:href="#icon-chevron-down"></use></svg>
+						</summary>
+						<div class="pads-1r">
+							<p>TBD</p>
+						</div>
+					</details>
+
+					<details class="balice cshads mb-3" name="psm-faq">
+						<summary class="bblue cwhite pads-1r flex-me justify-content-between">
+							<span>5. What is the cost of the Cluster Symposia?</span>
+							<svg class="icon font-1_2" aria-hidden="true"><use xlink:href="#icon-chevron-down"></use></svg>
+						</summary>
+						<div class="pads-1r">
+							<p>TBD</p>
+						</div>
+					</details>
+
+					<details class="balice cshads mb-3" name="psm-faq">
+						<summary class="bblue cwhite pads-1r flex-me justify-content-between">
+							<span>6. How do I submit abstracts to PSM?</span>
+							<svg class="icon font-1_2" aria-hidden="true"><use xlink:href="#icon-chevron-down"></use></svg>
+						</summary>
+						<div class="pads-1r">
+							<p>TBD</p>
+						</div>
+					</details>
+
+					<details class="balice cshads mb-3" name="psm-faq">
+						<summary class="bblue cwhite pads-1r flex-me justify-content-between">
+							<span>7. If I am a student, do you offer student rates?</span>
+							<svg class="icon font-1_2" aria-hidden="true"><use xlink:href="#icon-chevron-down"></use></svg>
+						</summary>
+						<div class="pads-1r">
+							<p>TBD</p>
+						</div>
+					</details>
+
+					<details class="balice cshads mb-3" name="psm-faq">
+						<summary class="bblue cwhite pads-1r flex-me justify-content-between">
+							<span>8. If I am a senior citizen, can I avail of the discount mandated by Philippine law?</span>
+							<svg class="icon font-1_2" aria-hidden="true"><use xlink:href="#icon-chevron-down"></use></svg>
+						</summary>
+						<div class="pads-1r">
+							<p>TBD</p>
+						</div>
+					</details>
+
+					<details class="balice cshads mb-3" name="psm-faq">
+						<summary class="bblue cwhite pads-1r flex-me justify-content-between">
+							<span>9. Do you have a contact number for PSM?</span>
+							<svg class="icon font-1_2" aria-hidden="true"><use xlink:href="#icon-chevron-down"></use></svg>
+						</summary>
+						<div class="pads-1r">
+							<p>TBD</p>
+						</div>
+					</details>
+
+					<details class="balice cshads mb-3" name="psm-faq">
+						<summary class="bblue cwhite pads-1r flex-me justify-content-between">
+							<span>10. How do I contact PSM?</span>
+							<svg class="icon font-1_2" aria-hidden="true"><use xlink:href="#icon-chevron-down"></use></svg>
+						</summary>
+						<div class="pads-1r">
+							<p>TBD</p>
+						</div>
+					</details>
+
+					<details class="balice cshads mb-3" name="psm-faq">
+						<summary class="bblue cwhite pads-1r flex-me justify-content-between">
+							<span>11. How do I request a refund if I need to cancel an event registration?</span>
+							<svg class="icon font-1_2" aria-hidden="true"><use xlink:href="#icon-chevron-down"></use></svg>
+						</summary>
+						<div class="pads-1r">
+							<p>TBD</p>
+						</div>
+					</details>
+
+					<details class="balice cshads mb-3" name="psm-faq">
+						<summary class="bblue cwhite pads-1r flex-me justify-content-between">
+							<span>12. Who are the previous officers of PSM?</span>
+							<svg class="icon font-1_2" aria-hidden="true"><use xlink:href="#icon-chevron-down"></use></svg>
+						</summary>
+						<div class="pads-1r">
+							<p>TBD</p>
+						</div>
+					</details>
+
+					<details class="balice cshads mb-3" name="psm-faq">
+						<summary class="bblue cwhite pads-1r flex-me justify-content-between">
+							<span>13. Who are the current officers of PSM?</span>
+							<svg class="icon font-1_2" aria-hidden="true"><use xlink:href="#icon-chevron-down"></use></svg>
+						</summary>
+						<div class="pads-1r">
+							<p>TBD</p>
+						</div>
+					</details>
+
+					<details class="balice cshads mb-3" name="psm-faq">
+						<summary class="bblue cwhite pads-1r flex-me justify-content-between">
+							<span>14. When is the acceptance date for abstract submissions?</span>
+							<svg class="icon font-1_2" aria-hidden="true"><use xlink:href="#icon-chevron-down"></use></svg>
+						</summary>
+						<div class="pads-1r">
+							<p>TBD</p>
+						</div>
+					</details>
+
+					<details class="balice cshads mb-3" name="psm-faq">
+						<summary class="bblue cwhite pads-1r flex-me justify-content-between">
+							<span>15. How can I communicate with the evaluators of my abstract?</span>
+							<svg class="icon font-1_2" aria-hidden="true"><use xlink:href="#icon-chevron-down"></use></svg>
+						</summary>
+						<div class="pads-1r">
+							<p>TBD</p>
+						</div>
+					</details>
+
+					<details class="balice cshads mb-3" name="psm-faq">
+						<summary class="bblue cwhite pads-1r flex-me justify-content-between">
+							<span>16. How do I upgrade my membership status in the dashboard?</span>
+							<svg class="icon font-1_2" aria-hidden="true"><use xlink:href="#icon-chevron-down"></use></svg>
+						</summary>
+						<div class="pads-1r">
+							<p>TBD</p>
+						</div>
+					</details>
+
+					<details class="balice cshads mb-3" name="psm-faq">
+						<summary class="bblue cwhite pads-1r flex-me justify-content-between">
+							<span>17. How do I become a Life Member?</span>
+							<svg class="icon font-1_2" aria-hidden="true"><use xlink:href="#icon-chevron-down"></use></svg>
+						</summary>
+						<div class="pads-1r">
+							<p>TBD</p>
+						</div>
+					</details>
 				</div>
-				<header class="entry-header">
-					<h1 class="entry-title tar-page-title" itemprop="headline">PSM 43</h1>
-					<div class="entry-meta"> <span class="posted-on tar-post-date"><svg class="icon icon-clock icon-text font-1" aria-hidden="true">
-								<use xlink:href="#icon-clock"></use>
-							</svg> <a class="" href="/psm-events/psm-43/" rel="bookmark" itemprop="url"><time class="entry-date updated hide-me" itemprop="dateModified" datetime="2017-02-02T16:05:26+08:00">02/02/2017</time><time class="entry-date published updated" itemprop="datePublished" datetime="2014-11-02T20:24:17+08:00">11/02/2014</time></a></span><span class="byline bypostauthor tar-post-user author vcard" itemprop="author" itemscope="" itemtype="https://schema.org/Person"><svg class="icon icon-person icon-text font-1" aria-hidden="true">
-								<use xlink:href="#icon-person"></use>
-							</svg> <span itemprop="name"><a class="url fn n" href="https://www.psm.org.ph/author/thennek/">Sysadmin</a></span></span></div>
-				</header>
-				<div class="entry-content tar-post-zoom" itemprop="text">
-					<p>In this decade of the Third Millennium of the&nbsp;Common Era in the Gregorian calendar, we have&nbsp;witnessed economic upheavals, political shifts,&nbsp;evolving educational systems, climate change,&nbsp;political controversies, and many others. Being&nbsp;flexible, innovative and creative are important traits&nbsp;to survive during these trying times. In 2014, the&nbsp;Philippine Society for Microbiology shall hold a convention that will focus on these very things. The&nbsp;theme for this convention will be:</p>
-					<blockquote>
-							</div>
-				<footer class="entry-footer clear"></footer>
-			</article>
-			<aside id="site-secondary" class="widget-area t-sbar tar-site-sidebar font-d8 order-2">
-				<h6 class="screen-reader-text">Site Sidebar</h6>
-				<div id="custom_html-3" class="widget_text widget mb-3 p-rel tar-widget fa-on widget_custom_html">
-					<div class="tar-widget-title__contain">
-						<div class="widget-title tar-widget-title cwhite p-rel inline-block-me inline-radius-more font-1">Partners</div>
-					</div>
-					<div class="textwidget custom-html-widget">
-						<div class="col-12 col-lg-12 bblue hide-me justify-content-center pads-1r" style="padding-top:10px"><a href="/sponsors/" class="align-items-center" title="Proctor and Gamble"><img class="aligncenter size-medium wp-image-5043 lozad animated fadeIn" data-src="/x-container/uploads/2017/06/white-pandg-logo-3-300x131.png" alt="" width="160" height="131"></a></div>
-						<div class="col-12 col-lg-12 bneoa flex-me justify-content-center pads-1r"><a href="/sponsors/" class="align-items-center" title="Esco"><img class="aligncenter size-medium wp-image-5034 lozad animated fadeIn" data-src="/x-container/uploads/2017/06/white-esco-logo-300x96.png" alt="" width="180" height="120" src="/x-container/uploads/2017/06/white-esco-logo-300x96.png" data-loaded="true"></a></div>
-						<div class="col-12 col-lg-12 bblue white flex-me justify-content-center pads-1r"><a href="/sponsors/" class="align-items-center" title="3M"><img data-src="/x-container/uploads/2021/02/Defensil-logo.png" alt="" width="100" height="70" class="aligncenter size-medium wp-image-6715 lozad animated fadeIn" src="/x-container/uploads/2021/02/Defensil-logo.png" data-loaded="true"></a></div>
-					</div>
-				</div>
-			</aside>
-		</div>
+			</div>
+		</section>
 	</main>
+
+	<script>
+	(function () {
+		var input = document.getElementById('psm-faq-filter');
+		var empty = document.getElementById('psm-faq-empty');
+		if (!input) return;
+
+		var items = Array.prototype.slice.call(document.querySelectorAll('.psm-faq details'));
+		input.addEventListener('input', function () {
+			var q = input.value.trim().toLowerCase();
+			var visible = 0;
+
+			for (var i = 0; i < items.length; i++) {
+				var text = (items[i].textContent || '').toLowerCase();
+				var match = !q || text.indexOf(q) !== -1;
+				items[i].hidden = !match;
+				if (match) visible++;
+			}
+
+			if (empty) {
+				empty.hidden = visible > 0;
+			}
+		});
+	})();
+	</script>
 </body>
 
 </html>
