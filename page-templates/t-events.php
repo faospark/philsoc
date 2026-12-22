@@ -92,7 +92,11 @@ $chapters = array(
 					<?php foreach ($conventions as $conv) : ?>
 						<?php
 						$conv_slug  = 'psm-' . $conv['num'];
-						$conv_page  = get_page_by_path($conv_slug);
+						$conv_page  = get_page_by_path('psm-events/' . $conv_slug);
+						if (!$conv_page) {
+							$conv_page = get_page_by_path($conv_slug);
+						}
+						$conv_url   = $conv_page ? get_permalink($conv_page->ID) : $conv['url'];
 						$conv_title = $conv_page ? get_the_title($conv_page->ID) : 'PSM ' . $conv['num'] . ' Annual Convention';
 						$conv_thumb = ($conv_page && has_post_thumbnail($conv_page->ID)) ? get_the_post_thumbnail_url($conv_page->ID, 'medium') : '';
 						?>
@@ -101,7 +105,7 @@ $chapters = array(
 								<div class="tal-item-h bg-alicehf">
 									Annual Convention
 								</div>
-								<a class="center-g full-me ovfh p-rel" style="height:180px;background-color:#0a3a54;" href="<?php echo esc_url($conv['url']); ?>" aria-label="<?php echo esc_attr($conv_title); ?>">
+								<a class="center-g full-me ovfh p-rel" style="height:180px;background-color:#0a3a54;" href="<?php echo esc_url($conv_url); ?>" aria-label="<?php echo esc_attr($conv_title); ?>">
 									<?php if ($conv_thumb) : ?>
 										<figure class="p-abs">
 											<img class="lozad" src="<?php echo esc_url($conv_thumb); ?>" alt="<?php echo esc_attr($conv_title); ?>" loading="lazy" decoding="async">
@@ -114,7 +118,7 @@ $chapters = array(
 									<?php endif; ?>
 								</a>
 								<h3 class="mars-o block-me p-rel tf tfa entry-archive font-w-400 font-1 ovfh bg-alicehf cnbl">
-									<a class="fa-on cnbl inline-block-me ovfh" href="<?php echo esc_url($conv['url']); ?>">
+									<a class="fa-on cnbl inline-block-me ovfh" href="<?php echo esc_url($conv_url); ?>">
 										<?php echo esc_html($conv_title); ?>
 										<div class="square p-abs bblue cwhite center-g o feed-icon-c">
 											<span class="bw full-me o text-center fw-700" style="line-height:2.5rem;">
@@ -124,7 +128,7 @@ $chapters = array(
 									</a>
 								</h3>
 								<footer class="tal-item-f inline-block-me bg-alicehf">
-									<a href="<?php echo esc_url($conv['url']); ?>">View Page &rarr;</a>
+									<a href="<?php echo esc_url($conv_url); ?>">View Page &rarr;</a>
 								</footer>
 							</div>
 						</li>
