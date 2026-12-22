@@ -96,6 +96,15 @@ $chapters = array(
 						if (!$conv_page) {
 							$conv_page = get_page_by_path($conv_slug);
 						}
+						if (!$conv_page) {
+							$matches = get_posts(array(
+								'name'           => $conv_slug,
+								'post_type'      => array('page', 'post'),
+								'post_status'    => 'publish',
+								'posts_per_page' => 1,
+							));
+							$conv_page = $matches ? $matches[0] : null;
+						}
 						$conv_url   = $conv_page ? get_permalink($conv_page->ID) : $conv['url'];
 						$conv_title = $conv_page ? get_the_title($conv_page->ID) : 'PSM ' . $conv['num'] . ' Annual Convention';
 						$conv_thumb = ($conv_page && has_post_thumbnail($conv_page->ID)) ? get_the_post_thumbnail_url($conv_page->ID, 'medium') : '';
