@@ -510,7 +510,7 @@ function philsoc_recommended_render_meta_box( WP_Post $post ): void {
 					var id = tile.getAttribute('data-icon-id');
 					if (dialog.dataset.mode === 'editor') {
 						if (typeof window.send_to_editor === 'function') {
-							window.send_to_editor('[ic icon="' + id + '" class="font-i"][/ic]');
+							window.send_to_editor('[ic icon="' + id.replace(/^icon-/, '') + '" class="font-i"][/ic]');
 						}
 						dialog.dataset.mode = '';
 						dialog.close();
