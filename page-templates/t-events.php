@@ -107,7 +107,7 @@ $chapters = array(
 						}
 						$conv_url   = $conv_page ? get_permalink($conv_page->ID) : $conv['url'];
 						$conv_title = $conv_page ? get_the_title($conv_page->ID) : 'PSM ' . $conv['num'] . ' Annual Convention';
-						$conv_thumb = ($conv_page && has_post_thumbnail($conv_page->ID)) ? get_the_post_thumbnail_url($conv_page->ID, 'medium') : '';
+						$conv_thumb = ($conv_page && has_post_thumbnail($conv_page->ID)) ? get_the_post_thumbnail_url($conv_page->ID, 'full') : '';
 						?>
 						<li class="tal-item dshads mb-2">
 							<div>
