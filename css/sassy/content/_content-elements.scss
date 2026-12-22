@@ -15,17 +15,17 @@
 .page-content, .entry-content, .entry-summary {
   margin: 1.5em 0 0;
 
-  a:not(.button) {
-    color: #1d4ed8;
+  :where(a) {
+    color: var(--link-color, #1d4ed8);
     text-decoration: underline;
     text-decoration-thickness: 1px;
     text-underline-offset: 2px;
     transition: color .15s ease;
+  }
 
-    &:hover,
-    &:focus-visible {
-      color: #1e3a8a;
-    }
+  :where(a:hover),
+  :where(a:focus-visible) {
+    color: var(--link-hover, #1e3a8a);
   }
 
   ul ul {

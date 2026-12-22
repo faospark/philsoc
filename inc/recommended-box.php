@@ -510,7 +510,7 @@ function philsoc_recommended_render_meta_box( WP_Post $post ): void {
 					var id = tile.getAttribute('data-icon-id');
 					if (dialog.dataset.mode === 'editor') {
 						if (typeof window.send_to_editor === 'function') {
-							window.send_to_editor('[ic icon="' + id.replace(/^icon-/, '') + '" class="font-i"][/ic]');
+							window.send_to_editor('[ic icon="' + id + '" class="font-i"][/ic]');
 						}
 						dialog.dataset.mode = '';
 						dialog.close();
@@ -644,7 +644,6 @@ function philsoc_recommended_render_card( array $item ): string {
 		$button = __( 'Read More', 'philsoc' );
 	}
 
-	$icon = preg_replace( '/^icon-/', '', (string) $icon );
 	$icon_html = shortcode_exists( 'ic' )
 		? do_shortcode( '[ic icon="' . esc_attr( $icon ) . '" class="font-i"][/ic]' )
 		: '';

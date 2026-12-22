@@ -265,26 +265,27 @@ embed, iframe, object {
 	max-width: 100%
 }
 
-a {
-	color: #3e566e;
+:where(a) {
+	color: var(--link-color, #2c5282);
 	text-decoration: none !important;
+}
 
-	&:visited {
-		color: #204b70;
-	}
+:where(a:visited) {
+	color: var(--link-color, #2c5282);
+}
 
-	&:hover {
-		color: #01579e
-	}
+:where(a:hover) {
+	color: var(--link-hover, #01579e);
+}
 
-	&:focus {
-		color: firebrick;
-		outline: thin dotted firebrick;
-	}
+:where(a:focus-visible) {
+	outline: 2px solid currentColor;
+	outline-offset: 2px;
+	border-radius: 2px;
+}
 
-	&:active {
-		color: #012d52;
-	}
+:where(a:active) {
+	color: var(--link-active, #012d52);
 }
 
 /* Document
