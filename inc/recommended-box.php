@@ -644,6 +644,7 @@ function philsoc_recommended_render_card( array $item ): string {
 		$button = __( 'Read More', 'philsoc' );
 	}
 
+	$icon = preg_replace( '/^icon-/', '', (string) $icon );
 	$icon_html = shortcode_exists( 'ic' )
 		? do_shortcode( '[ic icon="' . esc_attr( $icon ) . '" class="font-i"][/ic]' )
 		: '';
