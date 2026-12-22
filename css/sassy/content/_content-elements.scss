@@ -13,7 +13,84 @@
 }
 
 .page-content, .entry-content, .entry-summary {
-  margin: 1.5em 0 0
+  margin: 1.5em 0 0;
+
+  a:not(.button) {
+    color: #1d4ed8;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 2px;
+    transition: color .15s ease;
+
+    &:hover,
+    &:focus-visible {
+      color: #1e3a8a;
+    }
+  }
+
+  ul ul {
+    list-style-type: circle;
+  }
+
+  blockquote {
+    margin: 1.5rem 0;
+    padding: 1rem 1.25rem;
+    background-color: rgba(215, 228, 237, 0.25);
+    box-shadow: inset 4px 0 0 #4f46e5;
+    border-radius: 0 6px 6px 0;
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    cite {
+      display: block;
+      margin-top: 0.5rem;
+      font-size: 0.9em;
+      opacity: 0.8;
+    }
+  }
+
+  code {
+    background-color: rgba(215, 228, 237, 0.35);
+    padding: 0.15em 0.35em;
+    border-radius: 4px;
+    font-size: 0.9em;
+  }
+
+  pre {
+    background-color: rgba(215, 228, 237, 0.28);
+    padding: 1rem 1.25rem;
+    border-radius: 6px;
+    overflow-x: auto;
+
+    code {
+      background: transparent;
+      padding: 0;
+      border-radius: 0;
+      font-size: 0.9rem;
+    }
+  }
+
+  table {
+    border: 0;
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+
+    th, td {
+      border: 0;
+      padding: 0.65rem 0.85rem;
+    }
+
+    thead {
+      background-color: rgba(215, 228, 237, 0.45);
+    }
+
+    tbody tr:nth-child(even) {
+      background-color: rgba(215, 228, 237, 0.18);
+    }
+  }
 }
 
 .tar-entry {
@@ -90,4 +167,58 @@
 
   }
 
+}
+
+/* Scoped Cluster Symposia circles & hexagon effect for Events page */
+.tar-event-map {
+  .c-h-normal {
+    min-height: 10rem;
+    max-height: 10rem;
+    max-width: 10rem;
+    line-height: 3rem;
+    overflow: hidden;
+    background-color: #2196F3;
+  }
+
+  .c1 {
+    border: solid 1rem #6ab3da;
+    z-index: 1;
+  }
+
+  .c2 {
+    border: solid 1rem #8BC34A;
+    z-index: 1;
+  }
+
+  .c3 {
+    border: solid 1rem #318bbb;
+    z-index: 1;
+  }
+
+  .panel-effect {
+    &::before,
+    &::after {
+      display: block !important;
+      content: "" !important;
+      position: absolute;
+      background-color: rgba(188, 219, 249, 0.18);
+      z-index: 1;
+      -webkit-clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+      clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+    }
+
+    &::before {
+      height: 6rem;
+      width: 6rem;
+      bottom: 3rem;
+      right: -35px;
+    }
+
+    &::after {
+      height: 6rem;
+      width: 6rem;
+      bottom: -2rem;
+      right: 1rem;
+    }
+  }
 }

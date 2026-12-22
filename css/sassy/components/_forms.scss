@@ -126,30 +126,50 @@ input[type="reset"] {
   align-items: center;
   justify-content: center;
   gap: .5rem;
-  //font: 600 0.95rem/1 var(--form-font);
+  font-size: 0.95rem;
+  font-weight: 500;
+  line-height: 1.25;
+  vertical-align: middle;
   color: #fff;
   background-color: var(--form-border-focus);
-  border: 1px solid var(--form-border-focus);
+  border: 0;
   border-radius: var(--form-radius);
-  padding: .6rem .9rem;
+  padding: .6rem 1.05rem;
   cursor: pointer;
   text-decoration: none;
-  transition: background-color .15s ease, box-shadow .15s ease, border-color .15s ease;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.12);
+  transition: background-color .15s ease, box-shadow .15s ease, transform .1s ease, filter .15s ease;
   -webkit-appearance: none;
   appearance: none;
 }
 .button:hover,
-button:hover {
-  filter: brightness(0.95);
+button:hover,
+input[type="submit"]:hover,
+input[type="button"]:hover,
+input[type="reset"]:hover {
+  color: #fff;
+  filter: brightness(0.9);
+  box-shadow: 0 4px 10px rgba(15, 23, 42, 0.18);
+  text-decoration: none;
+}
+.button:active,
+button:active,
+input[type="submit"]:active,
+input[type="button"]:active,
+input[type="reset"]:active {
+  transform: translateY(1px);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.14);
 }
 .button:focus-visible,
 button:focus-visible {
   box-shadow: 0 0 0 .2rem var(--ring);
+  outline: none;
 }
-.button.secondary { background:#6b7280; border-color:#6b7280; }
-.button.success   { background:#16a34a; border-color:#16a34a; }
-.button.danger    { background:#dc2626; border-color:#dc2626; }
-.button.ghost     { color: var(--form-fg); background:transparent; border-color: var(--form-border); }
+.button.secondary { background:#6b7280; }
+.button.success   { background:#16a34a; }
+.button.danger    { background:#dc2626; }
+.button.ghost     { color: var(--form-fg); background:transparent; box-shadow: inset 0 0 0 1px var(--form-border); }
+.button.ghost:hover { color: var(--form-fg); background: rgba(15, 23, 42, 0.05); filter: none; }
 
 /* Input group (prefix/suffix) */
 .input-group {

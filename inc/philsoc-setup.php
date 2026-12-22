@@ -232,7 +232,7 @@ function philsoc_footer_menu() {
 				'container'       => '',
 				//'container_class' => 'tar-ftmc inline-block-me flex-me col-lg-5 col-xl-4 col-g-fix',
 				//'container_id'    => 'tar-ftmc',
-				'menu_class'      => 'tar-ftm flex-me col-lg-3 justify-content-center justify-content-lg-start pads-o mars-o ',
+				'menu_class'      => 'tar-ftm flex-me justify-content-center justify-content-lg-start pads-o mars-o ',
 				'menu_id'         => 'tar-ftmi',
 				'fallback_cb'     => '',
 				'depth'           => 1,

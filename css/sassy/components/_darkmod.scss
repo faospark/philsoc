@@ -207,10 +207,23 @@ body.darkmode {
 			color: rgb(249, 252, 255);
 		}
 
+		&.cwhite,
+		&.white-me,
+		.cwhite,
+		.white-me {
+			color: #fff !important;
+		}
+	}
+
+	/* Events page dark-mode fixes */
+	.tar-event-map [style*="border: 10px solid white"],
+	.tar-event-map [style*="border:10px solid white"] {
+		border-color: #061b29 !important;
 	}
 
 	.bc-newheader .entry-title {
-		background-color: rgba(0, 0, 0, 0.5);
+		background-color: rgba(4, 20, 31, 0.55);
+		backdrop-filter: blur(4px);
 		color: #fff;
 	}
 
@@ -324,6 +337,135 @@ body.darkmode {
 
 		.shadow {
 			box-shadow: 3px 3px 5px rgba(0, 0, 0, 0.45) inset !important;
+		}
+	}
+
+	/* Table modifier dark-mode overrides */
+	.table-zeb,
+	.table-zeb-blue,
+	.table46 {
+		color: var(--fg);
+
+		thead,
+		thead tr,
+		th {
+			background-color: var(--card-bg) !important;
+			color: var(--text-white) !important;
+		}
+
+		tbody tr:nth-child(odd) {
+			background-color: #061b29 !important;
+			color: var(--fg) !important;
+		}
+
+		tbody tr:nth-child(even) {
+			background-color: #0c2239 !important;
+			color: var(--fg) !important;
+		}
+
+		td {
+			color: var(--fg) !important;
+		}
+	}
+
+	/* Light surface swatches */
+	.boffwhite,
+	.bboffwhite,
+	.bsgray,
+	.bfgray,
+	.bdalice {
+		background-color: #0c2239 !important;
+		color: var(--fg) !important;
+	}
+
+	/* Low-contrast text color utilities */
+	.cneoa {
+		color: #bae6fd !important;
+	}
+
+	.c51blue,
+	.cdeepblue {
+		color: #60a5fa !important;
+	}
+
+	.csubtle,
+	.caside,
+	.cedgray,
+	.cbgray {
+		color: #cbd5e1 !important;
+	}
+
+	.cdarkteal,
+	.cteal,
+	.ccondteal,
+	.cconlteal,
+	.c47blue,
+	.cblue,
+	.cmerc,
+	.cnew,
+	.cblusky {
+		color: #93c5fd !important;
+	}
+
+	.c47gold2,
+	.c47gold3 {
+		color: #fcd34d !important;
+	}
+
+	.c48pink3 {
+		color: #f9a8d4 !important;
+	}
+
+	.cpurplight {
+		color: #d8b4fe !important;
+	}
+
+	/* Hardcoded light dividers, borders & code */
+	.vhrb {
+		background-color: #155691;
+	}
+
+	.border-top {
+		border-top-color: rgba(148, 163, 184, 0.25);
+	}
+
+	.message-content {
+		border-left-color: #0e7490;
+	}
+
+	.inline-header {
+		box-shadow: 0 1px 0 0 rgba(148, 163, 184, 0.25);
+	}
+
+	.page-content,
+	.entry-content,
+	.entry-summary {
+		code {
+			background-color: rgba(148, 163, 184, 0.18);
+			color: #e2e8f0;
+		}
+
+		pre {
+			background-color: rgba(15, 23, 42, 0.65);
+
+			code {
+				background: transparent;
+				color: #e2e8f0;
+			}
+		}
+
+		a:not(.button) {
+			color: #93c5fd !important;
+
+			&:hover,
+			&:focus-visible {
+				color: #bfdbfe !important;
+			}
+		}
+
+		blockquote {
+			background-color: rgba(12, 34, 57, 0.75);
+			box-shadow: inset 4px 0 0 #60a5fa;
 		}
 	}
 

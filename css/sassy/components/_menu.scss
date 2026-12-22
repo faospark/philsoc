@@ -213,6 +213,40 @@
 	width: 4rem;
 }
 
+/* Keep header dark-mode & search icon hovers strictly circular (no bleeding button box) */
+.site-features button.psm-darkmode,
+.site-features button.psm-search {
+	background: transparent;
+	border: 0;
+	padding: 0;
+	box-shadow: none;
+	border-radius: 50%;
+	line-height: 1;
+
+	&:hover,
+	&:active,
+	&:focus-visible {
+		background: transparent;
+		box-shadow: none;
+		filter: none;
+		transform: none;
+	}
+
+	.o {
+		transition: filter 0.15s ease, box-shadow 0.15s ease, transform 0.1s ease;
+	}
+
+	&:hover .o {
+		filter: brightness(1.12);
+		box-shadow: 0 3px 10px rgba(4, 41, 61, 0.28);
+	}
+
+	&:focus-visible .o {
+		outline: 2px solid #03a9f4;
+		outline-offset: 2px;
+	}
+}
+
 .screen-reader-text {
 	clip: rect(1px, 1px, 1px, 1px);
 	position: absolute !important;

@@ -396,4 +396,64 @@ $psm_faq_chevron = do_shortcode( '[ic icon="chevron-down" class="font-1_2"]' );
 		</details>
 	</section>
 
+	<!-- PSM Online Account -->
+	<section class="mb-4" aria-labelledby="faq-online-account">
+		<div class="dflex align-items-center justify-content-between fgap-2 mb-2">
+			<h3 id="faq-online-account" class="mars-o font-alt font-1_2 fw-700 chd">PSM Online Account</h3>
+			<span class="bords-pill pill-sm psm51blue cwhite fs-xs fw-700 upper track-wide">4</span>
+		</div>
+
+		<details class="balice bords-5 card-shads mb-2" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+			<summary class="balice chd pads-b dflex no-wrap align-items-center justify-content-between fgap-2">
+				<span class="dflex no-wrap align-items-center fgap-2 f-fill">
+					<span class="circle center-f f-noshrink psm51blue cwhite fs-xs fw-700 width-2" aria-hidden="true">24</span>
+					<span class="f-fill fw-600" itemprop="name">What is a PSM Online Account?</span>
+				</span>
+				<span class="f-noshrink"><?php echo $psm_faq_chevron; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
+			</summary>
+			<div class="pads-c lh-relaxed" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+				<p class="mars-o" itemprop="text">A PSM Online Account serves as your digital ID for events held by the PSM national board. It was introduced starting with the 44th Annual Convention to streamline online registration for membership and event participation.</p>
+			</div>
+		</details>
+
+		<details class="balice bords-5 card-shads mb-2" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+			<summary class="balice chd pads-b dflex no-wrap align-items-center justify-content-between fgap-2">
+				<span class="dflex no-wrap align-items-center fgap-2 f-fill">
+					<span class="circle center-f f-noshrink psm51blue cwhite fs-xs fw-700 width-2" aria-hidden="true">25</span>
+					<span class="f-fill fw-600" itemprop="name">Does having a PSM Online Account mean I am an official PSM member?</span>
+				</span>
+				<span class="f-noshrink"><?php echo $psm_faq_chevron; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
+			</summary>
+			<div class="pads-c lh-relaxed" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+				<p class="mars-o" itemprop="text">No. Having a PSM Online Account does <strong>not</strong> constitute official PSM membership. PSM maintains its official member database separately offline. To apply for membership, please visit the <a href="/membership/" class="fw-700 u-link">Membership</a> page.</p>
+			</div>
+		</details>
+
+		<details class="balice bords-5 card-shads mb-2" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+			<summary class="balice chd pads-b dflex no-wrap align-items-center justify-content-between fgap-2">
+				<span class="dflex no-wrap align-items-center fgap-2 f-fill">
+					<span class="circle center-f f-noshrink psm51blue cwhite fs-xs fw-700 width-2" aria-hidden="true">26</span>
+					<span class="f-fill fw-600" itemprop="name">What can I do with a PSM Online Account?</span>
+				</span>
+				<span class="f-noshrink"><?php echo $psm_faq_chevron; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
+			</summary>
+			<div class="pads-c lh-relaxed" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+				<p class="mars-o" itemprop="text">You can register for events, submit abstracts, process payments, generate invitation letters, and access exclusive downloads. Services tied to the account are currently limited to PSM national conventions and cluster symposia.</p>
+			</div>
+		</details>
+
+		<details class="balice bords-5 card-shads mb-2" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+			<summary class="balice chd pads-b dflex no-wrap align-items-center justify-content-between fgap-2">
+				<span class="dflex no-wrap align-items-center fgap-2 f-fill">
+					<span class="circle center-f f-noshrink psm51blue cwhite fs-xs fw-700 width-2" aria-hidden="true">27</span>
+					<span class="f-fill fw-600" itemprop="name">How do I create a PSM Online Account?</span>
+				</span>
+				<span class="f-noshrink"><?php echo $psm_faq_chevron; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
+			</summary>
+			<div class="pads-c lh-relaxed" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+				<p class="mars-o" itemprop="text">All you need is a valid email address. You can sign up or log in anytime through the <a href="https://registration.psm.org.ph/" class="fw-700 u-link">registration portal</a>.</p>
+			</div>
+		</details>
+	</section>
+
 </div>
